@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { COMPONENT_LABEL } from '../engine/explain';
 import { COMFORT_WEIGHT_WITH_ACCOUNT, DEFAULT_WEIGHTS, WEIGHT_MAX } from '../engine/weights';
 import { BRACKET_LABEL, POS_LABEL } from '../i18n/ru';
-import { useData } from '../state/dataStore';
+import { refreshOnNextOpen, useData } from '../state/dataStore';
 import { useSettings } from '../state/settingsStore';
 import type { Bracket, Component, Pos } from '../types';
 import { BRACKETS, POSITIONS } from '../types';
@@ -94,10 +94,14 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
     onClose();
   };
   const refreshNow = () => {
-    // A new token reloads the data by itself (the app reopens the dataset); only force it otherwise.
-    const tokenChanged = token.trim() !== settings.token;
-    save();
-    if (!tokenChanged) void refresh(settings.bracket, settings.token);
+    // A new token makes the app reopen the data: tell that reopen to download, so there is one download, not two.
+    if (token.trim() !== settings.token) {
+      refreshOnNextOpen();
+      save();
+    } else {
+      save();
+      void refresh(settings.bracket, settings.token);
+    }
   };
 
   return (

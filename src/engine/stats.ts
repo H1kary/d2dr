@@ -35,16 +35,24 @@ function cell(arr: number[], size: number, a: HeroId, b: HeroId): number {
 
 const marginals = new WeakMap<MatchupMatrix, { vs: Float64Array; with: Float64Array }>();
 
-function rowRates(m: MatchupMatrix, nArr: number[], wArr: number[]): Float64Array {
+function rowRates(m: MatchupMatrix, nArr: number[], wArr: number[], kind: 'vs' | 'with'): Float64Array {
   const wr = new Float64Array(m.size).fill(0.5);
   for (let a = 0; a < m.size; a++) {
     let n = 0;
     let w = 0;
+    let colN = 0;
+    let colW = 0;
     for (let b = 0; b < m.size; b++) {
       n += nArr[a * m.size + b] ?? 0;
       w += wArr[a * m.size + b] ?? 0;
+      const games = nArr[b * m.size + a] ?? 0;
+      colN += games;
+      // Seen from the other side: opponents' wins are this hero's losses, teammates share the result.
+      colW += kind === 'vs' ? games - (wArr[b * m.size + a] ?? 0) : (wArr[b * m.size + a] ?? 0);
     }
+    // A hero whose own records failed to download still has everyone else's records about him.
     if (n > 0) wr[a] = (w + 50) / (n + 100);
+    else if (colN > 0) wr[a] = (colW + 50) / (colN + 100);
   }
   return wr;
 }
@@ -58,7 +66,7 @@ function rowRates(m: MatchupMatrix, nArr: number[], wArr: number[]): Float64Arra
 export function pairBaseline(m: MatchupMatrix, id: HeroId, kind: 'vs' | 'with' = 'vs'): number {
   let rates = marginals.get(m);
   if (!rates) {
-    rates = { vs: rowRates(m, m.vsN, m.vsW), with: rowRates(m, m.withN, m.withW) };
+    rates = { vs: rowRates(m, m.vsN, m.vsW, 'vs'), with: rowRates(m, m.withN, m.withW, 'with') };
     marginals.set(m, rates);
   }
   return id < m.size ? rates[kind][id]! : 0.5;

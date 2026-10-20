@@ -21,6 +21,19 @@ describe('pair statistics', () => {
     expect(pairBaseline(zeusStrongInMeta.matchups!, ZEUS)).toBeCloseTo(0.5, 9);
   });
 
+  it('falls back to other heroes’ records when a hero’s own row is missing', () => {
+    // Zeus's own download failed (empty row), but everyone else lost 60% of their games to him.
+    const ds = miniDataset({ vs: [AM, AXE, CM, LION, PA].map((x) => [ZEUS, x, 2000, 1200] as [number, number, number, number]) });
+    const m = ds.matchups!;
+    for (let b = 0; b < m.size; b++) {
+      m.vsN[ZEUS * m.size + b] = 0;
+      m.vsW[ZEUS * m.size + b] = 0;
+    }
+    expect(pairBaseline(m, ZEUS)).toBeGreaterThan(0.55);
+    // AM lost 60% to Zeus: that is what a 60%-winrate hero should do to an average one, so no counter signal.
+    expect(Math.abs(counterAdv(ds, AM, ZEUS).value)).toBeLessThan(2);
+  });
+
   it('returns zero for pairs without games and without a matrix', () => {
     const ds = miniDataset({ vs: [[AM, ZEUS, 0, 0]] });
     expect(counterAdv(ds, AM, ZEUS)).toEqual({ value: 0, n: 0 });

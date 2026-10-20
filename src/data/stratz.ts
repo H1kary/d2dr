@@ -38,6 +38,29 @@ function isCloudflareBlock(res: Response, text: string): boolean {
   return res.headers.get('cf-mitigated') === 'challenge' || /<html|just a moment|cf-chl|cloudflare/i.test(text);
 }
 
+/** POST with one deadline covering both the response headers and the body. */
+async function post(client: StratzClient, query: string): Promise<{ res: Response; text: string }> {
+  const abort = new AbortController();
+  const timer = setTimeout(() => abort.abort(), client.timeoutMs ?? 30_000);
+  try {
+    const res = await client.fetcher(client.url, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${client.token}`,
+        'Content-Type': 'application/json',
+        'User-Agent': 'STRATZ_API',
+        // Dropped by the desktop http plugin: Cloudflare in front of STRATZ dislikes app origins.
+        Origin: '',
+      },
+      body: JSON.stringify({ query }),
+      signal: abort.signal,
+    });
+    return { res, text: await res.text() };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 /** One GraphQL request with retries on rate limits and server hiccups. */
 export async function stratzQuery(client: StratzClient, query: string): Promise<unknown> {
   const sleep = client.sleep ?? realSleep;
@@ -52,33 +75,18 @@ export async function stratzQuery(client: StratzClient, query: string): Promise<
     lastCall.set(limiterKey, Date.now());
 
     let res: Response;
-    const abort = new AbortController();
-    const timer = setTimeout(() => abort.abort(), client.timeoutMs ?? 30_000);
+    let text: string;
     try {
-      res = await client.fetcher(client.url, {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${client.token}`,
-          'Content-Type': 'application/json',
-          'User-Agent': 'STRATZ_API',
-          // Dropped by the desktop http plugin: Cloudflare in front of STRATZ dislikes app origins.
-          Origin: '',
-        },
-        body: JSON.stringify({ query }),
-        signal: abort.signal,
-      });
+      ({ res, text } = await post(client, query));
     } catch (e) {
       if (netTries++ < 2) {
         await sleep(1000 * netTries);
         continue;
       }
       throw new StratzError(`Нет связи со STRATZ: ${short((e as Error).message)}`, 'network');
-    } finally {
-      clearTimeout(timer);
     }
 
     if (res.status === 401 || res.status === 403) {
-      const text = await res.text().catch(() => '');
       if (isCloudflareBlock(res, text)) {
         throw new StratzError('Cloudflare не пропускает запрос к STRATZ (токен тут ни при чём). Попробуйте позже', 'network');
       }
@@ -102,7 +110,6 @@ export async function stratzQuery(client: StratzClient, query: string): Promise<
       throw new StratzError(`STRATZ: ошибка сервера ${res.status}`, 'server');
     }
 
-    const text = await res.text();
     let body: z.infer<typeof gqlEnvelope>;
     try {
       body = gqlEnvelope.parse(JSON.parse(text));

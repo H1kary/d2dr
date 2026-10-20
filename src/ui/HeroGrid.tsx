@@ -96,8 +96,9 @@ export const HeroGrid = forwardRef<HTMLInputElement, Props>(function HeroGrid({ 
             } else if (e.key === 'Escape') {
               setQuery('');
               e.currentTarget.blur();
-            } else if (!query) {
+            } else if (!query && !e.repeat) {
               // After "name + Enter" focus stays here: with an empty box the draft shortcuts still work.
+              // Auto-repeat is ignored so holding Backspace to clear the box never removes picks.
               const d = useDraft.getState();
               if (/^[1-5]$/.test(e.key)) {
                 e.preventDefault();

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { COMPONENT_LABEL } from '../engine/explain';
 import { POS_LABEL } from '../i18n/ru';
 import { heroes } from '../state/dataStore';
@@ -106,11 +106,7 @@ export function Suggestions({ engine }: { engine: EngineResult | null }) {
   // One scale per list so bar lengths compare across rows.
   const scale = Math.max(4, ...shown.map((s) => COMPONENTS.reduce((sum, c) => sum + Math.abs(s.parts[c]), 0)));
 
-  const lastPickAt = useRef(0);
   const pick = (s: Suggestion) => {
-    const now = Date.now();
-    if (now - lastPickAt.current < 400) return;
-    lastPickAt.current = now;
     if (active === 'bans') add(s.hero, 'ban');
     else add(s.hero, 'ally', active === 'me' ? s.pos : null);
   };

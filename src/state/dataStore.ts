@@ -45,6 +45,12 @@ interface DataStore {
 // Ignores answers to requests that were superseded (e.g. the rank was switched mid-download).
 let generation = 0;
 let comfortGeneration = 0;
+/** Set before a settings change that reopens the data: the reopen then downloads even if the cache is fresh. */
+let forceNextOpen = false;
+
+export function refreshOnNextOpen(): void {
+  forceNextOpen = true;
+}
 
 export const useData = create<DataStore>((set, get) => ({
   loaded: null,
@@ -64,8 +70,10 @@ export const useData = create<DataStore>((set, get) => ({
     }
     const cached = await loadCached(await deps(), bracket, token || null);
     if (gen !== generation) return;
+    const force = forceNextOpen;
+    forceNextOpen = false;
     set({ loaded: cached });
-    if (cached.status.stale) await get().refresh(bracket, token);
+    if (cached.status.stale || force) await get().refresh(bracket, token);
   },
 
   async refresh(bracket, token) {
