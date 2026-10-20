@@ -1,0 +1,164 @@
+import { useEffect, useRef, useState } from 'react';
+import { COMPONENT_LABEL } from '../engine/explain';
+import { DEFAULT_WEIGHTS, WEIGHT_MAX } from '../engine/weights';
+import { BRACKET_LABEL, POS_LABEL } from '../i18n/ru';
+import { useData } from '../state/dataStore';
+import { useSettings } from '../state/settingsStore';
+import type { Bracket, Component, Pos } from '../types';
+import { BRACKETS, POSITIONS } from '../types';
+
+function Dialog({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    ref.current?.querySelector<HTMLElement>('input, select, button')?.focus();
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+  return (
+    <div className="backdrop" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+      <div className="dialog" role="dialog" aria-modal="true" aria-label={title} ref={ref}>
+        <h2>{title}</h2>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function TokenField({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  const checkToken = useData((s) => s.checkToken);
+  const [state, setState] = useState<{ kind: 'idle' | 'checking' | 'ok' | 'error'; text?: string }>({ kind: 'idle' });
+  return (
+    <>
+      <label htmlFor="token">Токен STRATZ</label>
+      <div className="row">
+        <input
+          id="token"
+          className="text-input"
+          type="password"
+          autoComplete="off"
+          spellCheck={false}
+          placeholder="eyJhbGciOi…"
+          value={value}
+          onChange={(e) => {
+            onChange(e.target.value);
+            setState({ kind: 'idle' });
+          }}
+        />
+        <button
+          className="btn"
+          disabled={!value.trim() || state.kind === 'checking'}
+          onClick={async () => {
+            setState({ kind: 'checking' });
+            const r = await checkToken(value);
+            setState(r.ok ? { kind: 'ok', text: 'Токен работает' } : { kind: 'error', text: r.message });
+          }}
+        >
+          {state.kind === 'checking' ? 'Проверяем…' : 'Проверить'}
+        </button>
+      </div>
+      {state.kind === 'ok' && <p className="ok-text">{state.text}</p>}
+      {state.kind === 'error' && <p className="err-text">{state.text}</p>}
+      <p className="hint">
+        Бесплатно: войдите через Steam на stratz.com/api и скопируйте токен из раздела My Tokens. Без токена контрпики
+        берутся из общего снимка пабов, а позиции оцениваются по ролям героя. Токен хранится только на этом компьютере.
+      </p>
+    </>
+  );
+}
+
+export function SettingsDialog({ onClose }: { onClose: () => void }) {
+  const settings = useSettings((s) => s.settings);
+  const update = useSettings((s) => s.update);
+  const clear = useData((s) => s.clear);
+  const refresh = useData((s) => s.refresh);
+  const comfortError = useData((s) => s.comfortError);
+  const comfort = useData((s) => s.comfort);
+  const [token, setToken] = useState(settings.token);
+  const [steamId, setSteamId] = useState(settings.steamId);
+
+  const close = () => {
+    if (token.trim() !== settings.token || steamId.trim() !== settings.steamId) update({ token, steamId });
+    onClose();
+  };
+
+  return (
+    <Dialog title="Настройки" onClose={close}>
+      <h3>Данные</h3>
+      <TokenField value={token} onChange={setToken} />
+      <label htmlFor="bracket">Ранг для статистики</label>
+      <select id="bracket" className="select" value={settings.bracket} onChange={(e) => update({ bracket: e.target.value as Bracket })}>
+        {BRACKETS.map((b) => <option key={b} value={b}>{BRACKET_LABEL[b]}</option>)}
+      </select>
+      <div className="row" style={{ marginTop: 12 }}>
+        <button className="btn" onClick={() => { update({ token, steamId }); void refresh(settings.bracket, token); }}>Обновить данные</button>
+        <button className="btn" onClick={() => void clear()}>Очистить кэш</button>
+      </div>
+
+      <h3>Игрок</h3>
+      <label htmlFor="steam">Steam ID или ссылка на профиль (необязательно)</label>
+      <input id="steam" className="text-input" value={steamId} onChange={(e) => setSteamId(e.target.value)} placeholder="76561198…" spellCheck={false} />
+      {comfortError ? <p className="err-text">{comfortError}</p> : comfort ? <p className="ok-text">Ваша статистика загружена: {Object.keys(comfort).length} героев</p> : (
+        <p className="hint">Тогда в советах учитываются герои, на которых вы много и успешно играли (данные OpenDota).</p>
+      )}
+      <label className="check">
+        <input type="checkbox" checked={settings.showOffRole} onChange={(e) => update({ showOffRole: e.target.checked })} />
+        Показывать героев на непривычных позициях
+      </label>
+
+      <h3>Что важнее в советах</h3>
+      {(Object.keys(DEFAULT_WEIGHTS) as Component[]).map((c) => (
+        <div key={c} className="slider-row">
+          <label htmlFor={`w-${c}`} style={{ margin: 0 }}>{COMPONENT_LABEL[c]}</label>
+          <input
+            id={`w-${c}`}
+            type="range"
+            min={0}
+            max={WEIGHT_MAX}
+            step={0.1}
+            value={settings.weights[c]}
+            onChange={(e) => update({ weights: { ...settings.weights, [c]: Number(e.target.value) } })}
+          />
+          <span className="muted">{settings.weights[c].toFixed(1).replace('.', ',')}</span>
+        </div>
+      ))}
+      <button className="link-btn" onClick={() => update({ weights: DEFAULT_WEIGHTS })}>Вернуть по умолчанию</button>
+
+      <div className="btn-row">
+        <button className="btn primary" onClick={close}>Готово</button>
+      </div>
+    </Dialog>
+  );
+}
+
+export function Onboarding({ onDone }: { onDone: () => void }) {
+  const settings = useSettings((s) => s.settings);
+  const update = useSettings((s) => s.update);
+  const [bracket, setBracket] = useState<Bracket>(settings.bracket);
+  const [myPos, setMyPos] = useState<Pos | null>(settings.myPos);
+  const [token, setToken] = useState(settings.token);
+  const finish = () => {
+    update({ bracket, myPos, token, onboarded: true });
+    onDone();
+  };
+  return (
+    <Dialog title="d2dr: советник драфта" onClose={finish}>
+      <p>Вносите пики и баны по ходу драфта — d2dr подскажет, кого взять и кого забанить, и объяснит почему.</p>
+      <label htmlFor="ob-bracket">Ваш ранг</label>
+      <select id="ob-bracket" className="select" value={bracket} onChange={(e) => setBracket(e.target.value as Bracket)}>
+        {BRACKETS.map((b) => <option key={b} value={b}>{BRACKET_LABEL[b]}</option>)}
+      </select>
+      <label>На какой позиции вы обычно играете</label>
+      <div className="segmented" role="group" aria-label="Позиция">
+        <button aria-pressed={myPos === null} onClick={() => setMyPos(null)}>Разные</button>
+        {POSITIONS.map((p) => (
+          <button key={p} aria-pressed={myPos === p} onClick={() => setMyPos(p)} title={POS_LABEL[p]}>{p}</button>
+        ))}
+      </div>
+      <TokenField value={token} onChange={setToken} />
+      <div className="btn-row">
+        <button className="btn primary" onClick={finish}>Начать</button>
+      </div>
+    </Dialog>
+  );
+}
