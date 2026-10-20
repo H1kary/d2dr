@@ -96,7 +96,7 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
   const refreshNow = () => {
     // A new token makes the app reopen the data: tell that reopen to download, so there is one download, not two.
     if (token.trim() !== settings.token) {
-      refreshOnNextOpen();
+      refreshOnNextOpen(token);
       save();
     } else {
       save();
