@@ -163,7 +163,7 @@ describe('draft evaluation', () => {
     expect(a.winProb).toBeGreaterThan(50);
     expect(a.winProb + b.winProb).toBeCloseTo(100, 6);
     expect(a.matrix[0]![0]!.adv).toBeGreaterThan(5);
-    const extreme = miniDataset({ vs: [[AXE, PA, 100000, 90000], [AXE, AM, 100000, 90000], [TIDE, PA, 100000, 90000], [TIDE, AM, 100000, 90000]] });
+    const extreme = miniDataset({ vs: [[AXE, PA, 2000, 1800], [AXE, AM, 2000, 1800], [TIDE, PA, 2000, 1800], [TIDE, AM, 2000, 1800]] });
     expect(evaluateDraft(extreme, draft([AXE, TIDE], [PA, AM])).winProb).toBe(80);
     expect(evaluateDraft(extreme, draft([PA, AM], [AXE, TIDE])).winProb).toBe(20);
   });

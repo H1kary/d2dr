@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { useDraft } from '../state/draftStore';
 import type { Hero, HeroId } from '../types';
 
 export function Portrait({ hero, small = false }: { hero: Hero; small?: boolean }) {
@@ -46,14 +47,21 @@ export const useHover = create<HoverStore>((set) => ({
   rect: null,
   show(hero, el) {
     clearTimeout(timer);
-    const rect = el.getBoundingClientRect();
-    timer = setTimeout(() => set({ hero, rect }), 350);
+    timer = setTimeout(() => {
+      // The element may have been removed while the pointer rested on it.
+      if (el.isConnected) set({ hero, rect: el.getBoundingClientRect() });
+    }, 350);
   },
   hide() {
     clearTimeout(timer);
     set({ hero: null, rect: null });
   },
 }));
+
+// Removing an element under the pointer never fires mouseleave: close the card on every draft change.
+useDraft.subscribe((s, prev) => {
+  if (s.draft !== prev.draft) useHover.getState().hide();
+});
 
 /** Props that make an element open the hero card on hover. */
 export function hoverProps(hero: HeroId) {

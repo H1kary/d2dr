@@ -44,6 +44,7 @@ interface DataStore {
 
 // Ignores answers to requests that were superseded (e.g. the rank was switched mid-download).
 let generation = 0;
+let comfortGeneration = 0;
 
 export const useData = create<DataStore>((set, get) => ({
   loaded: null,
@@ -54,6 +55,9 @@ export const useData = create<DataStore>((set, get) => ({
 
   async open(bracket, token) {
     const gen = ++generation;
+    // A download for the previous rank or token may still be running: its result will be ignored,
+    // so its progress must not keep the spinner alive.
+    set({ refreshing: false, progress: null });
     if (MOCK) {
       set({ loaded: mockLoaded(heroes, traits, bracket) });
       return;
@@ -88,6 +92,7 @@ export const useData = create<DataStore>((set, get) => ({
   },
 
   async loadComfort(steamId) {
+    const gen = ++comfortGeneration;
     const id = parseAccountId(steamId);
     if (!steamId.trim()) {
       set({ comfort: null, comfortError: null });
@@ -97,23 +102,25 @@ export const useData = create<DataStore>((set, get) => ({
       set({ comfort: null, comfortError: 'Не похоже на Steam ID: вставьте число или ссылку на профиль' });
       return;
     }
+    // Answers for a Steam ID the user has since changed are dropped.
+    const apply = (patch: Pick<DataStore, 'comfort' | 'comfortError'>) => gen === comfortGeneration && set(patch);
     const kv = await getKV('cache');
     const key = `comfort:${id}`;
     const cached = await kv.get<{ at: number; stats: Record<HeroId, ComfortStat> }>(key);
     if (cached && Date.now() - cached.at < COMFORT_TTL) {
-      set({ comfort: cached.stats, comfortError: null });
+      apply({ comfort: cached.stats, comfortError: null });
       return;
     }
     try {
       const stats = await fetchPlayerHeroes(await getFetcher(), id);
       if (!Object.keys(stats).length) {
-        set({ comfort: null, comfortError: 'Матчей не найдено: откройте в Dota 2 «Общедоступные данные матчей»' });
+        apply({ comfort: null, comfortError: 'Матчей не найдено: откройте в Dota 2 «Общедоступные данные матчей»' });
         return;
       }
       await kv.set(key, { at: Date.now(), stats });
-      set({ comfort: stats, comfortError: null });
+      apply({ comfort: stats, comfortError: null });
     } catch (e) {
-      set({ comfort: cached?.stats ?? null, comfortError: `Не удалось загрузить статистику: ${(e as Error).message}` });
+      apply({ comfort: cached?.stats ?? null, comfortError: `Не удалось загрузить статистику: ${(e as Error).message.slice(0, 200)}` });
     }
   },
 }));

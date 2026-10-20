@@ -31,6 +31,11 @@ export interface DraftEvaluation {
 
 const fmt = (x: number) => x.toFixed(1).replace('.', ',');
 
+/** When a hero or a team is strongest; one definition for the checklist and the UI. */
+export function timingLabel(lateness: number): string {
+  return lateness > 0.2 ? 'поздняя игра' : lateness < -0.2 ? 'ранняя игра' : 'середина игры';
+}
+
 function teamMeta(ds: Dataset, slots: DraftState['ally']): number {
   const plan = inferPositions(ds, slots);
   let sum = 0;
@@ -64,7 +69,7 @@ export function checklist(team: TeamProfile, enemy: TeamProfile): CheckItem[] {
     items.push({ key: 'bkb', label: 'Контроль сквозь BKB', ok: team.bkbPierce >= 1.5, detail: `${fmt(team.bkbPierce)} из 1,5` });
   }
   if (team.size >= 3) {
-    items.push({ key: 'timing', label: 'Единый тайминг', ok: team.latenessSpread <= 0.4, detail: team.lateness > 0.2 ? 'поздняя игра' : team.lateness < -0.2 ? 'ранняя игра' : 'середина игры' });
+    items.push({ key: 'timing', label: 'Единый тайминг', ok: team.latenessSpread <= 0.4, detail: timingLabel(team.lateness) });
   }
   return items;
 }

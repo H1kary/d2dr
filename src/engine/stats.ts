@@ -1,4 +1,4 @@
-import type { Dataset, HeroId, Pos } from '../types';
+import type { Dataset, HeroId, MatchupMatrix, Pos } from '../types';
 
 /** Pseudo-games that pull small pair samples toward "no effect". */
 export const PAIR_PRIOR = 300;
@@ -33,6 +33,37 @@ function cell(arr: number[], size: number, a: HeroId, b: HeroId): number {
   return arr[a * size + b] ?? 0;
 }
 
+const marginals = new WeakMap<MatchupMatrix, { vs: Float64Array; with: Float64Array }>();
+
+function rowRates(m: MatchupMatrix, nArr: number[], wArr: number[]): Float64Array {
+  const wr = new Float64Array(m.size).fill(0.5);
+  for (let a = 0; a < m.size; a++) {
+    let n = 0;
+    let w = 0;
+    for (let b = 0; b < m.size; b++) {
+      n += nArr[a * m.size + b] ?? 0;
+      w += wArr[a * m.size + b] ?? 0;
+    }
+    if (n > 0) wr[a] = (w + 50) / (n + 100);
+  }
+  return wr;
+}
+
+/**
+ * A hero's overall win rate inside the matchup sample itself (from the same matrix the pair
+ * record comes from). Pair expectations must come from the same games as the pair records:
+ * the bracket meta can be a different slice (e.g. the bundled all-ranks snapshot vs a Divine
+ * meta), and mixing them biases every matchup.
+ */
+export function pairBaseline(m: MatchupMatrix, id: HeroId, kind: 'vs' | 'with' = 'vs'): number {
+  let rates = marginals.get(m);
+  if (!rates) {
+    rates = { vs: rowRates(m, m.vsN, m.vsW), with: rowRates(m, m.withN, m.withW) };
+    marginals.set(m, rates);
+  }
+  return id < m.size ? rates[kind][id]! : 0.5;
+}
+
 export interface PairStat {
   /** Shrunk effect in win-rate percentage points. */
   value: number;
@@ -47,7 +78,7 @@ export function counterAdv(ds: Dataset, a: HeroId, e: HeroId): PairStat {
   const n = cell(m.vsN, m.size, a, e);
   const w = cell(m.vsW, m.size, a, e);
   if (n === 0) return { value: 0, n: 0 };
-  const expected = expectedVs(winrate(ds, a), winrate(ds, e));
+  const expected = expectedVs(pairBaseline(m, a), pairBaseline(m, e));
   return { value: (100 * (w - n * expected)) / (n + PAIR_PRIOR), n };
 }
 
@@ -58,7 +89,7 @@ export function synergy(ds: Dataset, a: HeroId, b: HeroId): PairStat {
   const n = cell(m.withN, m.size, a, b);
   const w = cell(m.withW, m.size, a, b);
   if (n === 0) return { value: 0, n: 0 };
-  const expected = expectedWith(winrate(ds, a), winrate(ds, b));
+  const expected = expectedWith(pairBaseline(m, a, 'with'), pairBaseline(m, b, 'with'));
   return { value: (100 * (w - n * expected)) / (n + PAIR_PRIOR), n };
 }
 

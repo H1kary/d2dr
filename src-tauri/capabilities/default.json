@@ -10,8 +10,7 @@
       "identifier": "http:default",
       "allow": [
         { "url": "https://api.stratz.com/*" },
-        { "url": "https://api.opendota.com/*" },
-        { "url": "https://www.dota2.com/*" }
+        { "url": "https://api.opendota.com/*" }
       ]
     }
   ]

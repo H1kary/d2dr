@@ -87,11 +87,17 @@ describe('repository', () => {
     expect(await d.kv.get(cacheKey('LEGEND_ANCIENT', false))).not.toBeNull();
   });
 
-  it('falls back to OpenDota when STRATZ rejects the token', async () => {
+  it('falls back to OpenDota when STRATZ rejects the token, and starts from that fallback next time', async () => {
     const d = deps({ stratz: () => new Response('', { status: 403 }) });
     const r = await refresh(d, 'ALL', 'bad');
     expect(r.status.source).toBe('opendota');
     expect(r.status.error).toMatch(/токен.*Показаны данные OpenDota/);
+    const next = await loadCached(d, 'ALL', 'bad');
+    expect(next.status.source).toBe('opendota');
+    // STRATZ is retried, but not on every start within the hour.
+    expect(next.status.stale).toBe(false);
+    const later = await loadCached({ ...d, now: () => NOW + 3_600_000 }, 'ALL', 'bad');
+    expect(later.status.stale).toBe(true);
   });
 
   it('prefers an older STRATZ download over fresh OpenDota data when STRATZ fails', async () => {

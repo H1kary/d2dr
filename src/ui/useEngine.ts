@@ -3,7 +3,6 @@ import { suggestBans } from '../engine/bans';
 import { evaluateDraft } from '../engine/evaluate';
 import { inferPositions } from '../engine/positions';
 import { suggest, type SuggestOptions } from '../engine/score';
-import { COMFORT_WEIGHT_WITH_ACCOUNT } from '../engine/weights';
 import { useData } from '../state/dataStore';
 import { useDraft } from '../state/draftStore';
 import { useSettings } from '../state/settingsStore';
@@ -17,10 +16,7 @@ export function useEngine() {
 
   return useMemo(() => {
     if (!ds) return null;
-    const weights = comfort && settings.weights.comfort === 0
-      ? { ...settings.weights, comfort: COMFORT_WEIGHT_WITH_ACCOUNT }
-      : settings.weights;
-    const base: SuggestOptions = { mode: 'team', myPos: settings.myPos, weights, showOffRole: settings.showOffRole, comfort };
+    const base: SuggestOptions = { mode: 'team', myPos: settings.myPos, weights: settings.weights, showOffRole: settings.showOffRole, comfort };
     const allyReserve = settings.myPos !== null && !draft.ally.some((s) => s.hero !== null && s.pos === settings.myPos) ? settings.myPos : null;
     return {
       ds,

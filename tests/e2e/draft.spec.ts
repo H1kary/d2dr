@@ -69,6 +69,27 @@ test('clicking a suggestion picks it and positions can be locked', async ({ page
   await expect(slot.getByRole('button', { name: '1', exact: true })).toHaveAttribute('aria-pressed', 'true');
 });
 
+test('keyboard right after "name + Enter": position, undo, remove', async ({ page }) => {
+  await start(page);
+  await addBySearch(page, 'pudge');
+  // Focus is still in the empty search box.
+  await page.keyboard.press('3');
+  const slot = page.locator('.team.ally .slot.filled').first();
+  await expect(slot.getByRole('button', { name: '3', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(search(page)).toHaveValue('');
+  await page.keyboard.press('Control+z');
+  // Unlocked again: the chip shows the inferred position («~3»).
+  await expect(slot.getByRole('button', { name: /^~?3$/ })).toHaveAttribute('aria-pressed', 'false');
+  await page.keyboard.press('Backspace');
+  await expect(page.locator('.team.ally .slot.filled')).toHaveCount(0);
+});
+
+test('double click on a suggestion picks one hero', async ({ page }) => {
+  await start(page);
+  await page.locator('.sugg').first().dblclick();
+  await expect(page.locator('.team.ally .slot.filled')).toHaveCount(1);
+});
+
 test('keyboard: undo, remove last, new draft', async ({ page }) => {
   await start(page);
   await addBySearch(page, 'lion');
@@ -82,6 +103,28 @@ test('keyboard: undo, remove last, new draft', async ({ page }) => {
   await expect(allies).toHaveCount(2);
   await page.keyboard.press('Control+n');
   await expect(allies).toHaveCount(0);
+});
+
+test('typing in settings keeps focus in the field being typed', async ({ page }) => {
+  await start(page);
+  await page.getByRole('button', { name: 'Настройки' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Настройки' });
+  const steam = dialog.getByLabel('Steam ID или ссылка на профиль (необязательно)');
+  await steam.click();
+  await steam.pressSequentially('12345');
+  await expect(steam).toHaveValue('12345');
+  await expect(dialog.getByLabel('Токен STRATZ')).toHaveValue('');
+});
+
+test('first run: typing a token does not change the rank', async ({ page }) => {
+  await page.goto('/');
+  const dialog = page.getByRole('dialog', { name: 'd2dr: советник драфта' });
+  await dialog.getByRole('button', { name: '3', exact: true }).click();
+  const token = dialog.getByLabel('Токен STRATZ');
+  await token.click();
+  await token.pressSequentially('abc');
+  await expect(token).toHaveValue('abc');
+  await expect(dialog.getByLabel('Ваш ранг')).toHaveValue('ALL');
 });
 
 test('settings: weights and token check', async ({ page }) => {

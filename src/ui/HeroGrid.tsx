@@ -1,9 +1,9 @@
-import { forwardRef, useMemo, useState } from 'react';
+import { forwardRef, useEffect, useMemo, useRef, useState } from 'react';
 import { buildIndex, searchHeroes } from '../engine/search';
 import { ATTR_LABEL } from '../i18n/ru';
 import { heroes } from '../state/dataStore';
 import { type Target, useDraft } from '../state/draftStore';
-import type { Attr, Hero, HeroId } from '../types';
+import type { Attr, Hero, HeroId, Pos } from '../types';
 import { hoverProps, Portrait } from './common';
 import { Bans } from './DraftBoard';
 
@@ -35,11 +35,26 @@ export const HeroGrid = forwardRef<HTMLInputElement, Props>(function HeroGrid({ 
   }, [draft]);
 
   const results = useMemo(() => (query.trim() ? searchHeroes(index, query) : null), [query]);
+  const [notice, setNotice] = useState<string | null>(null);
+  const noticeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(noticeTimer.current), []);
+
+  const tryAdd = (hero: HeroId, where: Target) => {
+    const result = add(hero, where);
+    if (result === 'ok') {
+      setQuery('');
+      setNotice(null);
+      return;
+    }
+    const why = result === 'taken' ? 'Этот герой уже выбран или забанен' : where === 'ban' ? 'Банов уже максимум' : `${where === 'ally' ? 'Союзники' : 'Враги'}: уже 5 героев`;
+    setNotice(why);
+    clearTimeout(noticeTimer.current);
+    noticeTimer.current = setTimeout(() => setNotice(null), 2500);
+  };
 
   const pick = (hero: Hero, e: React.MouseEvent) => {
     if (owner.has(hero.id)) return;
-    const where: Target = e.ctrlKey || e.metaKey ? 'ban' : e.button === 2 ? 'enemy' : target;
-    if (add(hero.id, where)) setQuery('');
+    tryAdd(hero.id, e.ctrlKey || e.metaKey ? 'ban' : e.button === 2 ? 'enemy' : target);
   };
 
   const button = (h: Hero) => {
@@ -77,10 +92,23 @@ export const HeroGrid = forwardRef<HTMLInputElement, Props>(function HeroGrid({ 
           onKeyDown={(e) => {
             if (e.key === 'Enter') {
               const first = results?.find((h) => !owner.has(h.id));
-              if (first && add(first.id, target)) setQuery('');
+              if (first) tryAdd(first.id, target);
             } else if (e.key === 'Escape') {
               setQuery('');
               e.currentTarget.blur();
+            } else if (!query) {
+              // After "name + Enter" focus stays here: with an empty box the draft shortcuts still work.
+              const d = useDraft.getState();
+              if (/^[1-5]$/.test(e.key)) {
+                e.preventDefault();
+                d.setLastPos(Number(e.key) as Pos);
+              } else if (e.key === 'Backspace') {
+                e.preventDefault();
+                d.removeLast();
+              } else if ((e.ctrlKey || e.metaKey) && e.code === 'KeyZ') {
+                e.preventDefault();
+                d.undo();
+              }
             }
           }}
           aria-label="Поиск героя"
@@ -92,6 +120,7 @@ export const HeroGrid = forwardRef<HTMLInputElement, Props>(function HeroGrid({ 
             </button>
           ))}
         </div>
+        {notice && <span className="grid-notice" role="status">{notice}</span>}
         <Bans />
       </div>
       <div className="grid-wrap scroll" onContextMenu={(e) => e.preventDefault()}>

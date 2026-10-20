@@ -37,4 +37,9 @@ describe('hero search', () => {
     expect(searchHeroes(index, '').length).toBe(heroesJson.length);
     expect(searchHeroes(index, 'zzzqqq')).toEqual([]);
   });
+
+  it('does not match everyone on letters that convert to punctuation', () => {
+    for (const q of ['ж', 'х', 'б', 'ю', 'э', 'бэ']) expect(searchHeroes(index, q).length, q).toBeLessThan(40);
+    expect(first('б')).toBe('bane');
+  });
 });

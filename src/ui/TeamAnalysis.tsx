@@ -1,4 +1,5 @@
 import type { TeamProfile } from '../engine/composition';
+import { timingLabel } from '../engine/evaluate';
 import { heroes } from '../state/dataStore';
 import type { Hero, HeroId } from '../types';
 import { fmtSigned, Portrait } from './common';
@@ -39,7 +40,7 @@ const ROWS: { label: string; get: (p: TeamProfile) => number; max: number; text:
   { label: 'Вэйвклир', get: (p) => p.waveclear, max: 9, text: (p) => fmt1(p.waveclear) },
 ];
 
-const timing = (p: TeamProfile) => (!p.size ? '—' : p.lateness > 0.25 ? 'поздняя игра' : p.lateness < -0.2 ? 'ранняя игра' : 'середина игры');
+const timing = (p: TeamProfile) => (p.size ? timingLabel(p.lateness) : '—');
 
 function heatColor(adv: number): string {
   const a = Math.min(1, Math.abs(adv) / 6);

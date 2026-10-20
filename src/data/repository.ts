@@ -97,10 +97,19 @@ async function readEntry(deps: RepoDeps, bracket: Bracket, withToken: boolean): 
   return e && e.schemaVersion === SCHEMA_VERSION && e.bracket === bracket ? e : null;
 }
 
+/** With a token, an OpenDota fallback is retried for STRATZ after this long. */
+const STRATZ_RETRY_MS = 3_600_000;
+
 /** Fast start: whatever is cached for this bracket, else the bundled snapshot (marked stale). */
 export async function loadCached(deps: RepoDeps, bracket: Bracket, token: string | null): Promise<Loaded> {
-  const e = await readEntry(deps, bracket, !!token);
-  if (e) return fromEntry(deps, e, isStale(e.source, e.fetchedAt, deps.now()), null);
+  const stratz = token ? await readEntry(deps, bracket, true) : null;
+  if (stratz) return fromEntry(deps, stratz, isStale(stratz.source, stratz.fetchedAt, deps.now()), null);
+  // With a token whose download failed earlier, the OpenDota fallback is still better than the snapshot.
+  const od = await readEntry(deps, bracket, false);
+  if (od) {
+    const stale = token ? deps.now() - od.fetchedAt >= STRATZ_RETRY_MS : isStale(od.source, od.fetchedAt, deps.now());
+    return fromEntry(deps, od, stale, null);
+  }
   return fromEntry(deps, snapshotEntry(deps, bracket), true, null);
 }
 
@@ -135,7 +144,8 @@ export async function refresh(
       const previousStratz = await readEntry(deps, bracket, true);
       if (previousStratz) return fromEntry(deps, previousStratz, true, message);
       const od = await refresh(deps, bracket, null, onProgress);
-      return { ...od, status: { ...od.status, error: `${message}. Показаны данные OpenDota.` } };
+      const shown = od.status.source === 'opendota' ? 'Показаны данные OpenDota.' : 'Показаны сохранённые данные.';
+      return { ...od, status: { ...od.status, error: `${message}. ${shown}` } };
     }
     const previous = await loadCached(deps, bracket, token);
     return { ...previous, status: { ...previous.status, error: message } };

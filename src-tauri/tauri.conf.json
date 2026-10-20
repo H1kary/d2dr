@@ -22,7 +22,7 @@
       }
     ],
     "security": {
-      "csp": "default-src 'self'; img-src 'self' data: asset: http://asset.localhost https://cdn.cloudflare.steamstatic.com; style-src 'self' 'unsafe-inline'; connect-src 'self' ipc: http://ipc.localhost https://api.stratz.com https://api.opendota.com https://www.dota2.com"
+      "csp": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost https://api.stratz.com https://api.opendota.com; object-src 'none'; base-uri 'self'; form-action 'none'"
     }
   },
   "bundle": {

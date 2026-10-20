@@ -1,29 +1,36 @@
-# Cross-compiles the d2dr Windows installer on Linux: Rust stable + cargo-xwin (MSVC target) + NSIS + Node.
-# The base image already exists on the bridge; only this image's layers are removed at cleanup.
-FROM rust:1.88-bookworm
+# Cross-compiles the d2dr Windows installer on Linux: Rust + cargo-xwin (MSVC target) + NSIS + Node.
+# Every version is pinned so the same image can be rebuilt months later (the bridge is wiped after work).
+FROM rust:1.88-bookworm@sha256:af306cfa71d987911a781c37b59d7d67d934f49684058f96cf72079c3626bfe0
 
 ARG NODE_VERSION=22.23.1
+ARG NODE_SHA256=9749e988f437343b7fa832c69ded82a312e41a03116d766797ac14f6f9eee578
+ARG RUST_TOOLCHAIN=1.99.1
+ARG CARGO_XWIN_VERSION=0.23.1
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends clang lld llvm nsis xz-utils \
  && rm -rf /var/lib/apt/lists/* \
  && (command -v llvm-rc || ln -s "$(ls -d /usr/lib/llvm-*/bin | tail -1)/llvm-rc" /usr/local/bin/llvm-rc)
 
-RUN curl -fsSL "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-x64.tar.xz" \
-   | tar -xJ -C /usr/local --strip-components=1 \
+RUN curl -fsSL -o /tmp/node.tar.xz "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-x64.tar.xz" \
+ && echo "${NODE_SHA256}  /tmp/node.tar.xz" | sha256sum -c - \
+ && tar -xJf /tmp/node.tar.xz -C /usr/local --strip-components=1 \
+ && rm /tmp/node.tar.xz \
  && node --version
 
-RUN rustup toolchain install stable --profile minimal --target x86_64-pc-windows-msvc \
- && rustup default stable \
- && cargo install --locked cargo-xwin \
+RUN rustup toolchain install "${RUST_TOOLCHAIN}" --profile minimal --target x86_64-pc-windows-msvc \
+ && rustup default "${RUST_TOOLCHAIN}" \
+ && cargo install --locked "cargo-xwin@${CARGO_XWIN_VERSION}" \
  && rm -rf /usr/local/cargo/registry /usr/local/cargo/git
 
-# Debian bookworm ships NSIS 3.08; Tauri's installer template also needs this header from NSIS 3.11.
-RUN curl -fsSL -o /usr/share/nsis/Include/Win/RestartManager.nsh \
-    https://raw.githubusercontent.com/kichik/nsis/v311/Include/Win/RestartManager.nsh
+# Debian bookworm ships NSIS 3.08; Tauri's installer template also needs this header from NSIS 3.11
+# (vendored from github.com/kichik/nsis tag v311, zlib licence).
+COPY RestartManager.nsh /usr/share/nsis/Include/Win/RestartManager.nsh
 
 ENV XWIN_ACCEPT_LICENSE=1 \
     XWIN_CACHE_DIR=/xwin-cache \
+    XWIN_CRT_VERSION=14.44.17.14 \
+    XWIN_SDK_VERSION=10.0.26100 \
     CARGO_BUILD_JOBS=3
 
 WORKDIR /app

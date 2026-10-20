@@ -552,6 +552,11 @@ button {
   color: var(--faint);
 }
 
+.grid-notice {
+  font-size: 12.5px;
+  color: var(--gold);
+}
+
 .grid-wrap {
   padding: 0 12px 12px;
 }

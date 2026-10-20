@@ -20,26 +20,40 @@ export interface StratzClient {
   sleep?: (ms: number) => Promise<void>;
   /** Minimum gap between requests; STRATZ allows ~20/s but far fewer per minute. */
   minIntervalMs?: number;
+  timeoutMs?: number;
 }
 
-const lastCall = new WeakMap<StratzClient, number>();
+/** Shared by every client with the same token, so parallel downloads still respect the gap. */
+const lastCall = new Map<string, number>();
+const MAX_RETRY_AFTER_S = 60;
 
 const gqlEnvelope = z.object({
   data: z.unknown().optional(),
   errors: z.array(z.object({ message: z.string() })).optional(),
 });
 
+const short = (s: string) => (s.length > 200 ? `${s.slice(0, 200)}…` : s);
+
+function isCloudflareBlock(res: Response, text: string): boolean {
+  return res.headers.get('cf-mitigated') === 'challenge' || /<html|just a moment|cf-chl|cloudflare/i.test(text);
+}
+
 /** One GraphQL request with retries on rate limits and server hiccups. */
 export async function stratzQuery(client: StratzClient, query: string): Promise<unknown> {
   const sleep = client.sleep ?? realSleep;
   const gap = client.minIntervalMs ?? 350;
-  let attempt = 0;
+  const limiterKey = `${client.url}|${client.token}`;
+  let netTries = 0;
+  let rateTries = 0;
+  let serverTries = 0;
   for (;;) {
-    const wait = (lastCall.get(client) ?? 0) + gap - Date.now();
+    const wait = (lastCall.get(limiterKey) ?? 0) + gap - Date.now();
     if (wait > 0) await sleep(wait);
-    lastCall.set(client, Date.now());
+    lastCall.set(limiterKey, Date.now());
 
     let res: Response;
+    const abort = new AbortController();
+    const timer = setTimeout(() => abort.abort(), client.timeoutMs ?? 30_000);
     try {
       res = await client.fetcher(client.url, {
         method: 'POST',
@@ -51,29 +65,37 @@ export async function stratzQuery(client: StratzClient, query: string): Promise<
           Origin: '',
         },
         body: JSON.stringify({ query }),
+        signal: abort.signal,
       });
     } catch (e) {
-      if (attempt++ < 2) {
-        await sleep(1000 * attempt);
+      if (netTries++ < 2) {
+        await sleep(1000 * netTries);
         continue;
       }
-      throw new StratzError(`Нет связи со STRATZ: ${(e as Error).message}`, 'network');
+      throw new StratzError(`Нет связи со STRATZ: ${short((e as Error).message)}`, 'network');
+    } finally {
+      clearTimeout(timer);
     }
 
     if (res.status === 401 || res.status === 403) {
+      const text = await res.text().catch(() => '');
+      if (isCloudflareBlock(res, text)) {
+        throw new StratzError('Cloudflare не пропускает запрос к STRATZ (токен тут ни при чём). Попробуйте позже', 'network');
+      }
       throw new StratzError('STRATZ отклонил токен: проверьте его в настройках', 'auth');
     }
     if (res.status === 429) {
-      if (attempt++ < 4) {
+      if (rateTries++ < 4) {
         const retryAfter = Number(res.headers.get('retry-after'));
-        await sleep(Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter * 1000 : 2000 * 2 ** attempt);
+        const seconds = Number.isFinite(retryAfter) && retryAfter > 0 ? Math.min(retryAfter, MAX_RETRY_AFTER_S) : 2 * 2 ** rateTries;
+        await sleep(seconds * 1000);
         continue;
       }
       throw new StratzError('Превышен лимит запросов STRATZ, попробуйте позже', 'rate');
     }
     if (res.status >= 500) {
       // Large batched queries can time out on the server: let the caller shrink the batch.
-      if (attempt++ < 1) {
+      if (serverTries++ < 1) {
         await sleep(1500);
         continue;
       }
@@ -85,13 +107,17 @@ export async function stratzQuery(client: StratzClient, query: string): Promise<
     try {
       body = gqlEnvelope.parse(JSON.parse(text));
     } catch {
-      // Cloudflare challenge pages are HTML.
+      if (isCloudflareBlock(res, text)) {
+        throw new StratzError('Cloudflare не пропускает запрос к STRATZ. Попробуйте позже', 'network');
+      }
       throw new StratzError(`STRATZ вернул не JSON (HTTP ${res.status})`, res.status === 200 ? 'schema' : 'server');
     }
     if (body.errors?.length) {
-      const msg = body.errors.map((e) => e.message).join('; ');
-      const kind: StratzErrorKind = /complex|too many|depth|timeout|cost/i.test(msg) ? 'complexity' : 'schema';
-      throw new StratzError(`STRATZ: ${msg}`, kind);
+      const msg = short(body.errors.map((e) => e.message).join('; '));
+      if (/complex|too many|depth|timeout|cost/i.test(msg)) throw new StratzError(`STRATZ: ${msg}`, 'complexity');
+      // A partial answer: callers validate every field and keep the ones that came back.
+      if (body.data && typeof body.data === 'object') return body.data;
+      throw new StratzError(`STRATZ: ${msg}`, 'schema');
     }
     if (res.status >= 400) throw new StratzError(`STRATZ: HTTP ${res.status}`, 'schema');
     return body.data;
@@ -153,6 +179,7 @@ const heroMatchup = z.object({
   advantage: z.array(dryad).nullable().optional(),
   disadvantage: z.array(dryad).nullable().optional(),
 });
+const batchEnvelope = z.object({ heroStats: z.record(z.string(), z.unknown()).nullable().optional() }).nullable();
 
 export interface MatchupProgress {
   done: number;
@@ -162,15 +189,18 @@ export interface MatchupProgress {
 /** Writes one hero's records into the matrix, always from that hero's point of view. */
 export function mergeHeroMatchups(m: MatchupMatrix, hero: number, data: z.infer<typeof heroMatchup>): void {
   const lists = [...(data.advantage ?? []), ...(data.disadvantage ?? [])];
-  const put = (n: number[], w: number[], p: z.infer<typeof pair>) => {
-    const [other, wins] = p.heroId1 === hero ? [p.heroId2, p.winCount] : p.heroId2 === hero ? [p.heroId1, p.matchCount - p.winCount] : [-1, 0];
+  // Opponents' wins are the hero's losses; teammates share their wins, so "with" never flips.
+  const put = (n: number[], w: number[], p: z.infer<typeof pair>, flip: boolean) => {
+    const [other, wins] = p.heroId1 === hero
+      ? [p.heroId2, p.winCount]
+      : p.heroId2 === hero ? [p.heroId1, flip ? p.matchCount - p.winCount : p.winCount] : [-1, 0];
     if (other < 0 || other >= m.size || hero >= m.size || other === hero) return;
     n[hero * m.size + other] = p.matchCount;
     w[hero * m.size + other] = wins;
   };
   for (const d of lists) {
-    for (const p of d.vs ?? []) put(m.vsN, m.vsW, p);
-    for (const p of d.with ?? []) put(m.withN, m.withW, p);
+    for (const p of d.vs ?? []) put(m.vsN, m.vsW, p, true);
+    for (const p of d.with ?? []) put(m.withN, m.withW, p, false);
   }
 }
 
@@ -187,29 +217,34 @@ export async function fetchStratzMatchups(
   onProgress?: (p: MatchupProgress) => void,
   initialBatch = 8,
 ): Promise<{ matrix: MatchupMatrix; missing: number[] }> {
-  const matrix = emptyMatrix(Math.max(...heroIds), 'stratz', bracket, asOf);
+  const matrix = emptyMatrix(Math.max(0, ...heroIds), 'stratz', bracket, asOf);
   const missing: number[] = [];
   let batch = initialBatch;
+  let failuresInRow = 0;
   let i = 0;
   while (i < heroIds.length) {
     const ids = heroIds.slice(i, i + batch);
     try {
-      const data = (await stratzQuery(client, matchupBatchQuery(ids, bracket))) as { heroStats?: Record<string, unknown> } | null;
+      const raw = await stratzQuery(client, matchupBatchQuery(ids, bracket));
+      const data = batchEnvelope.safeParse(raw);
       for (const id of ids) {
-        const parsed = heroMatchup.safeParse(data?.heroStats?.[`h${id}`]);
-        if (parsed.success) mergeHeroMatchups(matrix, id, parsed.data);
+        const parsed = heroMatchup.safeParse(data.success ? data.data?.heroStats?.[`h${id}`] : undefined);
+        if (parsed.success && parsed.data) mergeHeroMatchups(matrix, id, parsed.data);
         else missing.push(id);
       }
       i += ids.length;
+      failuresInRow = 0;
       onProgress?.({ done: i, total: heroIds.length });
     } catch (e) {
       const kind = e instanceof StratzError ? e.kind : 'network';
-      if ((kind === 'complexity' || kind === 'server') && batch > 1) {
+      if (kind === 'auth' || kind === 'rate' || kind === 'network') throw e;
+      if (batch > 1) {
+        // Too heavy, or one hero breaks the whole batch: retry the same heroes in smaller groups.
         batch = Math.max(1, Math.floor(batch / 2));
         continue;
       }
-      if (kind === 'auth' || kind === 'rate' || kind === 'network') throw e;
-      // A single hero keeps failing: skip it rather than losing the whole download.
+      // Several single heroes in a row failing means STRATZ itself is down: give up quickly.
+      if (++failuresInRow >= 3) throw e;
       missing.push(...ids);
       i += ids.length;
       onProgress?.({ done: i, total: heroIds.length });

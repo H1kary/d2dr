@@ -52,7 +52,9 @@ export function searchHeroes(index: HeroIndex, query: string): Hero[] {
   const q = compact(query);
   const byName = (a: Hero, b: Hero) => a.name.localeCompare(b.name);
   if (!q) return index.entries.map((e) => e.hero).sort(byName);
-  const variants = [...new Set([q, compact(toLatinLayout(query.toLowerCase())), compact(toCyrillicLayout(query.toLowerCase()))])];
+  // Layout conversion can turn letters into punctuation ("ж" -> ";"), leaving an empty variant
+  // that would match every hero.
+  const variants = [...new Set([q, compact(toLatinLayout(query.toLowerCase())), compact(toCyrillicLayout(query.toLowerCase()))])].filter(Boolean);
   return index.entries
     .map((e) => ({ hero: e.hero, score: Math.max(...variants.map((v) => scoreEntry(e, v))) }))
     .filter((x) => x.score > 0)

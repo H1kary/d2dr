@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { COMPONENT_LABEL } from '../engine/explain';
-import { DEFAULT_WEIGHTS, WEIGHT_MAX } from '../engine/weights';
+import { COMFORT_WEIGHT_WITH_ACCOUNT, DEFAULT_WEIGHTS, WEIGHT_MAX } from '../engine/weights';
 import { BRACKET_LABEL, POS_LABEL } from '../i18n/ru';
 import { useData } from '../state/dataStore';
 import { useSettings } from '../state/settingsStore';
@@ -9,12 +9,16 @@ import { BRACKETS, POSITIONS } from '../types';
 
 function Dialog({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
+  // onClose is a fresh closure on every render: keep the latest one without re-running effects,
+  // otherwise focus would jump back to the first field after every keystroke.
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
   useEffect(() => {
     ref.current?.querySelector<HTMLElement>('input, select, button')?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && closeRef.current();
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
+  }, []);
   return (
     <div className="backdrop" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div className="dialog" role="dialog" aria-modal="true" aria-label={title} ref={ref}>
@@ -77,9 +81,23 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
   const [token, setToken] = useState(settings.token);
   const [steamId, setSteamId] = useState(settings.steamId);
 
+  const save = () => {
+    const patch: Partial<typeof settings> = { token, steamId };
+    // Linking an account turns personal comfort on once; after that the slider is the user's choice.
+    if (!settings.steamId && steamId.trim() && settings.weights.comfort === 0) {
+      patch.weights = { ...settings.weights, comfort: COMFORT_WEIGHT_WITH_ACCOUNT };
+    }
+    update(patch);
+  };
   const close = () => {
-    if (token.trim() !== settings.token || steamId.trim() !== settings.steamId) update({ token, steamId });
+    if (token.trim() !== settings.token || steamId.trim() !== settings.steamId) save();
     onClose();
+  };
+  const refreshNow = () => {
+    // A new token reloads the data by itself (the app reopens the dataset); only force it otherwise.
+    const tokenChanged = token.trim() !== settings.token;
+    save();
+    if (!tokenChanged) void refresh(settings.bracket, settings.token);
   };
 
   return (
@@ -91,7 +109,7 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
         {BRACKETS.map((b) => <option key={b} value={b}>{BRACKET_LABEL[b]}</option>)}
       </select>
       <div className="row" style={{ marginTop: 12 }}>
-        <button className="btn" onClick={() => { update({ token, steamId }); void refresh(settings.bracket, token); }}>Обновить данные</button>
+        <button className="btn" onClick={refreshNow}>Обновить данные</button>
         <button className="btn" onClick={() => void clear()}>Очистить кэш</button>
       </div>
 

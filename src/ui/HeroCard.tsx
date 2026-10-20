@@ -1,3 +1,4 @@
+import { timingLabel } from '../engine/evaluate';
 import { counterAdv, metaAtPos, posShare, synergy } from '../engine/stats';
 import { CONTROL_LABEL, POS_LABEL } from '../i18n/ru';
 import { useDraft } from '../state/draftStore';
@@ -81,7 +82,7 @@ export function HeroCard({ engine }: { engine: EngineResult | null }) {
         {hard.length > 0 && ` (${hard.map((p) => `${p.ability} — ${CONTROL_LABEL[p.type]}${p.bkb ? ', сквозь BKB' : ''}`).join('; ')})`}
       </div>
       <div className="muted">
-        Сила по ходу игры: {t.lateness > 0.25 ? 'поздняя' : t.lateness < -0.2 ? 'ранняя' : 'ровная'}
+        Сильнее всего: {timingLabel(t.lateness)}
         {t.origin === 'default' && '. Свойства героя неизвестны'}
       </div>
     </aside>

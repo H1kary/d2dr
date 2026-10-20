@@ -1,14 +1,24 @@
 import { describe, expect, it } from 'vitest';
-import { counterAdv, expectedVs, expectedWith, metaAtPos, PAIR_PRIOR, posShare, synergy, winrate } from '../../src/engine/stats';
+import { counterAdv, expectedVs, expectedWith, metaAtPos, PAIR_PRIOR, pairBaseline, posShare, synergy, winrate } from '../../src/engine/stats';
 import { AM, AXE, CM, LION, miniDataset, PA, ZEUS } from '../fixtures/mini';
 
 describe('pair statistics', () => {
   it('computes shrunk counter advantage in percentage points', () => {
     const ds = miniDataset({ vs: [[AXE, PA, 2000, 1150]] });
-    // Both heroes win 50% overall, so the expected head-to-head is exactly 50%.
-    expect(counterAdv(ds, AXE, PA).value).toBeCloseTo((100 * (1150 - 1000)) / (2000 + PAIR_PRIOR), 6);
-    expect(counterAdv(ds, PA, AXE).value).toBeCloseTo((100 * (850 - 1000)) / (2000 + PAIR_PRIOR), 6);
+    const m = ds.matchups!;
+    const e = expectedVs(pairBaseline(m, AXE), pairBaseline(m, PA));
+    expect(counterAdv(ds, AXE, PA).value).toBeCloseTo((100 * (1150 - 2000 * e)) / (2000 + PAIR_PRIOR), 9);
+    expect(counterAdv(ds, PA, AXE).value).toBeCloseTo((100 * (850 - 2000 * (1 - e))) / (2000 + PAIR_PRIOR), 9);
+    expect(counterAdv(ds, AXE, PA).value).toBeGreaterThan(4);
     expect(counterAdv(ds, AXE, PA).n).toBe(2000);
+  });
+
+  it('takes the pair expectation from the matchup sample, not from the bracket meta', () => {
+    // The bracket meta says Zeus is strong, but in the matchup sample everyone is even:
+    // an even record against him must not turn into a fake counter.
+    const zeusStrongInMeta = miniDataset({}, { [ZEUS]: { n: 10000, w: 5800, pos: [{ n: 0, w: 0 }, { n: 4000, w: 2320 }, { n: 0, w: 0 }, { n: 3000, w: 1740 }, { n: 3000, w: 1740 }] } });
+    expect(counterAdv(zeusStrongInMeta, AM, ZEUS).value).toBeCloseTo(0, 9);
+    expect(pairBaseline(zeusStrongInMeta.matchups!, ZEUS)).toBeCloseTo(0.5, 9);
   });
 
   it('returns zero for pairs without games and without a matrix', () => {
@@ -29,8 +39,13 @@ describe('pair statistics', () => {
 
   it('measures synergy against the independent expectation', () => {
     const ds = miniDataset({ with: [[CM, AM, 2000, 1100]] });
-    expect(synergy(ds, CM, AM).value).toBeCloseTo((100 * (1100 - 1000)) / (2000 + PAIR_PRIOR), 6);
+    const m = ds.matchups!;
+    const e = expectedWith(pairBaseline(m, CM, 'with'), pairBaseline(m, AM, 'with'));
+    expect(synergy(ds, CM, AM).value).toBeCloseTo((100 * (1100 - 2000 * e)) / (2000 + PAIR_PRIOR), 9);
+    expect(synergy(ds, CM, AM).value).toBeGreaterThan(2);
     expect(synergy(ds, AM, CM).value).toBeCloseTo(synergy(ds, CM, AM).value, 9);
+    // Same-team records do not move the head-to-head baselines.
+    expect(pairBaseline(m, CM, 'vs')).toBeCloseTo(0.5, 9);
   });
 
   it('accounts for overall strength in the expectation', () => {
@@ -38,10 +53,11 @@ describe('pair statistics', () => {
     expect(expectedVs(0.55, 0.45)).toBeGreaterThan(0.55);
     expect(expectedWith(0.5, 0.5)).toBeCloseTo(0.5);
     expect(expectedWith(0.55, 0.55)).toBeGreaterThan(0.55);
-    const strong = miniDataset({}, { [ZEUS]: { n: 10000, w: 5600, pos: [{ n: 0, w: 0 }, { n: 4000, w: 2240 }, { n: 0, w: 0 }, { n: 3000, w: 1680 }, { n: 3000, w: 1680 }] } });
-    expect(winrate(strong, ZEUS)).toBeGreaterThan(0.55);
-    // Zeus wins more in general, so an even 1000/2000 record against him is an advantage for AM.
+    // Zeus beats everyone except AM, who only goes even with him: that is an advantage for AM.
+    const strong = miniDataset({ vs: [AXE, CM, LION, PA].map((x) => [ZEUS, x, 2000, 1200] as [number, number, number, number]) });
+    expect(pairBaseline(strong.matchups!, ZEUS)).toBeGreaterThan(0.55);
     expect(counterAdv(strong, AM, ZEUS).value).toBeGreaterThan(0);
+    expect(winrate(strong, ZEUS)).toBeCloseTo(0.5, 2);
   });
 
   it('reads position share and shrinks position win rate toward the overall one', () => {

@@ -42,7 +42,8 @@ describe('stratzQuery', () => {
       }
     };
     expect(await kind(() => new Response('denied', { status: 403 }))).toBe('auth');
-    expect(await kind(() => new Response('<html>Just a moment...</html>', { status: 200 }))).toBe('schema');
+    expect(await kind(() => new Response('<html>Just a moment...</html>', { status: 200 }))).toBe('network');
+    expect(await kind(() => new Response('not json at all', { status: 200 }))).toBe('schema');
     expect(await kind(() => json({ errors: [{ message: 'Query is too complex' }] }))).toBe('complexity');
     expect(await kind(() => json({ errors: [{ message: 'Cannot query field "foo"' }] }))).toBe('schema');
     expect(await kind(() => new Response('oops', { status: 502 }))).toBe('server');
@@ -56,6 +57,20 @@ describe('stratzQuery', () => {
     expect(await stratzQuery(client, '{ x }')).toEqual({ ok: true });
     expect(calls).toHaveLength(2);
     expect(sleeps).toContain(3000);
+  });
+
+  it('tells a Cloudflare block apart from a bad token', async () => {
+    const { client } = fakeClient([() => new Response('<html><title>Just a moment...</title></html>', { status: 403 })]);
+    await expect(stratzQuery(client, '{ x }')).rejects.toMatchObject({ kind: 'network', message: expect.stringContaining('Cloudflare') });
+  });
+
+  it('caps Retry-After and keeps partial answers', async () => {
+    const slow = fakeClient([
+      () => new Response('', { status: 429, headers: { 'retry-after': '86400' } }),
+      () => json({ data: { ok: 1 }, errors: [{ message: 'Field "h7" failed' }] }),
+    ]);
+    expect(await stratzQuery(slow.client, '{ x }')).toEqual({ ok: 1 });
+    expect(Math.max(...slow.sleeps)).toBe(60_000);
   });
 
   it('gives up after repeated rate limits', async () => {
@@ -135,6 +150,30 @@ describe('fetchStratzMatchups', () => {
     expect(at(matrix.withW, 10, 98)).toBe(270);
     // h98 came back null: reported as missing instead of failing everything.
     expect(missing).toEqual([98]);
+  });
+
+  it('never flips same-team records', async () => {
+    const block = {
+      advantage: [{ heroId: 10, vs: [], with: [{ heroId1: 7, heroId2: 10, matchCount: 1000, winCount: 600 }] }],
+      disadvantage: [],
+    };
+    const { client } = fakeClient([() => json({ data: { heroStats: { h10: block } } })]);
+    const { matrix } = await fetchStratzMatchups(client, 'ALL', [10], '', undefined, 8);
+    expect(matrix.withW[10 * matrix.size + 7]).toBe(600);
+  });
+
+  it('keeps the heroes that came back when one alias fails', async () => {
+    const { client } = fakeClient([
+      () => json({ data: { heroStats: { h1: heroBlock(1), h2: null } }, errors: [{ message: 'Unexpected error resolving h2' }] }),
+    ]);
+    const { missing } = await fetchStratzMatchups(client, 'ALL', [1, 2], '', undefined, 8);
+    expect(missing).toEqual([2]);
+  });
+
+  it('gives up quickly when STRATZ keeps failing', async () => {
+    const { client, calls } = fakeClient([() => new Response('down', { status: 502 })]);
+    await expect(fetchStratzMatchups(client, 'ALL', Array.from({ length: 40 }, (_, i) => i + 1), '', undefined, 8)).rejects.toMatchObject({ kind: 'server' });
+    expect(calls.length).toBeLessThan(20);
   });
 
   it('stops on auth errors instead of skipping heroes', async () => {
