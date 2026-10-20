@@ -1,0 +1,18 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Основные права окна d2dr",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "store:default",
+    {
+      "identifier": "http:default",
+      "allow": [
+        { "url": "https://api.stratz.com/*" },
+        { "url": "https://api.opendota.com/*" },
+        { "url": "https://www.dota2.com/*" }
+      ]
+    }
+  ]
+}

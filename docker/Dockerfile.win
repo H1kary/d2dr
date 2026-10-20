@@ -1,0 +1,29 @@
+# Cross-compiles the d2dr Windows installer on Linux: Rust stable + cargo-xwin (MSVC target) + NSIS + Node.
+# The base image already exists on the bridge; only this image's layers are removed at cleanup.
+FROM rust:1.88-bookworm
+
+ARG NODE_VERSION=22.23.1
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends clang lld llvm nsis xz-utils \
+ && rm -rf /var/lib/apt/lists/* \
+ && (command -v llvm-rc || ln -s "$(ls -d /usr/lib/llvm-*/bin | tail -1)/llvm-rc" /usr/local/bin/llvm-rc)
+
+RUN curl -fsSL "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-x64.tar.xz" \
+   | tar -xJ -C /usr/local --strip-components=1 \
+ && node --version
+
+RUN rustup toolchain install stable --profile minimal --target x86_64-pc-windows-msvc \
+ && rustup default stable \
+ && cargo install --locked cargo-xwin \
+ && rm -rf /usr/local/cargo/registry /usr/local/cargo/git
+
+# Debian bookworm ships NSIS 3.08; Tauri's installer template also needs this header from NSIS 3.11.
+RUN curl -fsSL -o /usr/share/nsis/Include/Win/RestartManager.nsh \
+    https://raw.githubusercontent.com/kichik/nsis/v311/Include/Win/RestartManager.nsh
+
+ENV XWIN_ACCEPT_LICENSE=1 \
+    XWIN_CACHE_DIR=/xwin-cache \
+    CARGO_BUILD_JOBS=3
+
+WORKDIR /app
