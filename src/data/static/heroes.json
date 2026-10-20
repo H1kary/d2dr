@@ -1,0 +1,3018 @@
+[
+ {
+  "id": 1,
+  "key": "antimage",
+  "name": "Anti-Mage",
+  "aliases": [
+   "антимаг",
+   "ам"
+  ],
+  "attr": "agi",
+  "attack": "melee",
+  "roleLevels": [
+   3,
+   0,
+   1,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 2,
+  "key": "axe",
+  "name": "Axe",
+  "aliases": [
+   "акс",
+   "топор"
+  ],
+  "attr": "str",
+  "attack": "melee",
+  "roleLevels": [
+   1,
+   0,
+   0,
+   2,
+   0,
+   3,
+   0,
+   0,
+   3
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 3,
+  "key": "bane",
+  "name": "Bane",
+  "aliases": [
+   "бейн",
+   "бэйн"
+  ],
+  "attr": "all",
+  "attack": "ranged",
+  "roleLevels": [
+   0,
+   2,
+   1,
+   3,
+   0,
+   1,
+   0,
+   0,
+   0
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 4,
+  "key": "bloodseeker",
+  "name": "Bloodseeker",
+  "aliases": [
+   "бладсикер",
+   "бс",
+   "блад"
+  ],
+  "attr": "agi",
+  "attack": "melee",
+  "roleLevels": [
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 5,
+  "key": "crystal_maiden",
+  "name": "Crystal Maiden",
+  "aliases": [
+   "кристал мейден",
+   "цм",
+   "км",
+   "рапира",
+   "дева"
+  ],
+  "attr": "int",
+  "attack": "ranged",
+  "roleLevels": [
+   0,
+   3,
+   2,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 6,
+  "key": "drow_ranger",
+  "name": "Drow Ranger",
+  "aliases": [
+   "дровка",
+   "дроу",
+   "дров рейнджер"
+  ],
+  "attr": "agi",
+  "attack": "ranged",
+  "roleLevels": [
+   2,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 7,
+  "key": "earthshaker",
+  "name": "Earthshaker",
+  "aliases": [
+   "шейкер",
+   "эртшейкер",
+   "шакер"
+  ],
+  "attr": "str",
+  "attack": "melee",
+  "roleLevels": [
+   0,
+   1,
+   1,
+   2,
+   0,
+   0,
+   0,
+   0,
+   3
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 8,
+  "key": "juggernaut",
+  "name": "Juggernaut",
+  "aliases": [
+   "джаггернаут",
+   "джагер",
+   "джагг",
+   "джаг",
+   "jugg"
+  ],
+  "attr": "agi",
+  "attack": "melee",
+  "roleLevels": [
+   2,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 9,
+  "key": "mirana",
+  "name": "Mirana",
+  "aliases": [
+   "мирана",
+   "пот",
+   "potm"
+  ],
+  "attr": "agi",
+  "attack": "ranged",
+  "roleLevels": [
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   2,
+   0,
+   0
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 10,
+  "key": "morphling",
+  "name": "Morphling",
+  "aliases": [
+   "морфлинг",
+   "морф",
+   "вода"
+  ],
+  "attr": "agi",
+  "attack": "ranged",
+  "roleLevels": [
+   3,
+   0,
+   1,
+   1,
+   0,
+   2,
+   3,
+   0,
+   0
+  ],
+  "complexity": 3
+ },
+ {
+  "id": 11,
+  "key": "nevermore",
+  "name": "Shadow Fiend",
+  "aliases": [
+   "сф",
+   "невермор",
+   "шадоу финд",
+   "сфчик"
+  ],
+  "attr": "agi",
+  "attack": "ranged",
+  "roleLevels": [
+   2,
+   0,
+   3,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 12,
+  "key": "phantom_lancer",
+  "name": "Phantom Lancer",
+  "aliases": [
+   "пл",
+   "лансер",
+   "фантом лансер"
+  ],
+  "attr": "agi",
+  "attack": "melee",
+  "roleLevels": [
+   2,
+   0,
+   1,
+   0,
+   0,
+   0,
+   2,
+   1,
+   0
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 13,
+  "key": "puck",
+  "name": "Puck",
+  "aliases": [
+   "пак",
+   "пук"
+  ],
+  "attr": "int",
+  "attack": "ranged",
+  "roleLevels": [
+   0,
+   0,
+   2,
+   3,
+   0,
+   0,
+   3,
+   0,
+   3
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 14,
+  "key": "pudge",
+  "name": "Pudge",
+  "aliases": [
+   "пудж",
+   "пудге",
+   "мясник"
+  ],
+  "attr": "str",
+  "attack": "melee",
+  "roleLevels": [
+   0,
+   0,
+   1,
+   2,
+   0,
+   2,
+   0,
+   0,
+   2
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 15,
+  "key": "razor",
+  "name": "Razor",
+  "aliases": [
+   "разор",
+   "рейзор"
+  ],
+  "attr": "agi",
+  "attack": "ranged",
+  "roleLevels": [
+   2,
+   0,
+   1,
+   0,
+   0,
+   2,
+   0,
+   1,
+   0
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 16,
+  "key": "sand_king",
+  "name": "Sand King",
+  "aliases": [
+   "сенд кинг",
+   "ск",
+   "сендкинг",
+   "скорпион"
+  ],
+  "attr": "all",
+  "attack": "melee",
+  "roleLevels": [
+   0,
+   1,
+   2,
+   2,
+   0,
+   0,
+   2,
+   0,
+   3
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 17,
+  "key": "storm_spirit",
+  "name": "Storm Spirit",
+  "aliases": [
+   "шторм",
+   "сторм",
+   "шторм спирит"
+  ],
+  "attr": "int",
+  "attack": "ranged",
+  "roleLevels": [
+   2,
+   0,
+   2,
+   1,
+   0,
+   0,
+   3,
+   0,
+   1
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 18,
+  "key": "sven",
+  "name": "Sven",
+  "aliases": [
+   "свен"
+  ],
+  "attr": "str",
+  "attack": "melee",
+  "roleLevels": [
+   2,
+   0,
+   1,
+   2,
+   0,
+   2,
+   0,
+   0,
+   2
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 19,
+  "key": "tiny",
+  "name": "Tiny",
+  "aliases": [
+   "тини",
+   "тайни"
+  ],
+  "attr": "str",
+  "attack": "melee",
+  "roleLevels": [
+   3,
+   0,
+   2,
+   1,
+   0,
+   2,
+   0,
+   2,
+   2
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 20,
+  "key": "vengefulspirit",
+  "name": "Vengeful Spirit",
+  "aliases": [
+   "венга",
+   "вендженс",
+   "венжа",
+   "vs"
+  ],
+  "attr": "agi",
+  "attack": "ranged",
+  "roleLevels": [
+   0,
+   3,
+   1,
+   2,
+   0,
+   0,
+   1,
+   0,
+   2
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 21,
+  "key": "windrunner",
+  "name": "Windranger",
+  "aliases": [
+   "виндраннер",
+   "виндрейнджер",
+   "вр",
+   "винда"
+  ],
+  "attr": "all",
+  "attack": "ranged",
+  "roleLevels": [
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 22,
+  "key": "zuus",
+  "name": "Zeus",
+  "aliases": [
+   "зевс",
+   "зеус"
+  ],
+  "attr": "int",
+  "attack": "ranged",
+  "roleLevels": [
+   1,
+   0,
+   3,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 23,
+  "key": "kunkka",
+  "name": "Kunkka",
+  "aliases": [
+   "кунка",
+   "адмирал"
+  ],
+  "attr": "str",
+  "attack": "melee",
+  "roleLevels": [
+   2,
+   1,
+   1,
+   2,
+   0,
+   1,
+   0,
+   0,
+   2
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 25,
+  "key": "lina",
+  "name": "Lina",
+  "aliases": [
+   "лина"
+  ],
+  "attr": "int",
+  "attack": "ranged",
+  "roleLevels": [
+   1,
+   1,
+   3,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 26,
+  "key": "lion",
+  "name": "Lion",
+  "aliases": [
+   "лион",
+   "лев"
+  ],
+  "attr": "int",
+  "attack": "ranged",
+  "roleLevels": [
+   0,
+   2,
+   3,
+   3,
+   0,
+   0,
+   0,
+   0,
+   2
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 27,
+  "key": "shadow_shaman",
+  "name": "Shadow Shaman",
+  "aliases": [
+   "шаман",
+   "шш",
+   "раста"
+  ],
+  "attr": "int",
+  "attack": "ranged",
+  "roleLevels": [
+   0,
+   2,
+   2,
+   3,
+   0,
+   0,
+   0,
+   3,
+   1
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 28,
+  "key": "slardar",
+  "name": "Slardar",
+  "aliases": [
+   "слардар",
+   "слар"
+  ],
+  "attr": "str",
+  "attack": "melee",
+  "roleLevels": [
+   2,
+   0,
+   0,
+   1,
+   0,
+   2,
+   1,
+   0,
+   2
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 29,
+  "key": "tidehunter",
+  "name": "Tidehunter",
+  "aliases": [
+   "тайд",
+   "тайдхантер",
+   "тайдик"
+  ],
+  "attr": "str",
+  "attack": "melee",
+  "roleLevels": [
+   1,
+   0,
+   1,
+   2,
+   0,
+   3,
+   0,
+   0,
+   3
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 30,
+  "key": "witch_doctor",
+  "name": "Witch Doctor",
+  "aliases": [
+   "вд",
+   "вич доктор",
+   "доктор"
+  ],
+  "attr": "int",
+  "attack": "ranged",
+  "roleLevels": [
+   0,
+   3,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 31,
+  "key": "lich",
+  "name": "Lich",
+  "aliases": [
+   "лич"
+  ],
+  "attr": "int",
+  "attack": "ranged",
+  "roleLevels": [
+   0,
+   3,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 32,
+  "key": "riki",
+  "name": "Riki",
+  "aliases": [
+   "рики"
+  ],
+  "attr": "agi",
+  "attack": "melee",
+  "roleLevels": [
+   2,
+   0,
+   0,
+   1,
+   0,
+   0,
+   2,
+   0,
+   0
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 33,
+  "key": "enigma",
+  "name": "Enigma",
+  "aliases": [
+   "энигма",
+   "энига"
+  ],
+  "attr": "all",
+  "attack": "ranged",
+  "roleLevels": [
+   0,
+   0,
+   0,
+   2,
+   0,
+   0,
+   0,
+   2,
+   2
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 34,
+  "key": "tinker",
+  "name": "Tinker",
+  "aliases": [
+   "тинкер"
+  ],
+  "attr": "int",
+  "attack": "ranged",
+  "roleLevels": [
+   1,
+   0,
+   3,
+   0,
+   0,
+   0,
+   0,
+   2,
+   0
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 35,
+  "key": "sniper",
+  "name": "Sniper",
+  "aliases": [
+   "снайпер",
+   "снайп"
+  ],
+  "attr": "agi",
+  "attack": "ranged",
+  "roleLevels": [
+   3,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 36,
+  "key": "necrolyte",
+  "name": "Necrophos",
+  "aliases": [
+   "некрофос",
+   "некр",
+   "некролит",
+   "некрос"
+  ],
+  "attr": "int",
+  "attack": "ranged",
+  "roleLevels": [
+   1,
+   0,
+   2,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 37,
+  "key": "warlock",
+  "name": "Warlock",
+  "aliases": [
+   "варлок",
+   "ворлок"
+  ],
+  "attr": "int",
+  "attack": "ranged",
+  "roleLevels": [
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   2
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 38,
+  "key": "beastmaster",
+  "name": "Beastmaster",
+  "aliases": [
+   "бистмастер",
+   "бм",
+   "бист"
+  ],
+  "attr": "all",
+  "attack": "melee",
+  "roleLevels": [
+   0,
+   0,
+   1,
+   2,
+   0,
+   2,
+   0,
+   0,
+   2
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 39,
+  "key": "queenofpain",
+  "name": "Queen of Pain",
+  "aliases": [
+   "квопа",
+   "куопа",
+   "qop",
+   "квоп",
+   "королева боли"
+  ],
+  "attr": "int",
+  "attack": "ranged",
+  "roleLevels": [
+   1,
+   0,
+   3,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 40,
+  "key": "venomancer",
+  "name": "Venomancer",
+  "aliases": [
+   "веномансер",
+   "веном",
+   "вено"
+  ],
+  "attr": "all",
+  "attack": "ranged",
+  "roleLevels": [
+   0,
+   2,
+   1,
+   1,
+   0,
+   0,
+   0,
+   1,
+   1
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 41,
+  "key": "faceless_void",
+  "name": "Faceless Void",
+  "aliases": [
+   "войд",
+   "фв",
+   "фейслес войд",
+   "войдик"
+  ],
+  "attr": "agi",
+  "attack": "melee",
+  "roleLevels": [
+   2,
+   0,
+   0,
+   2,
+   0,
+   1,
+   1,
+   0,
+   3
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 42,
+  "key": "skeleton_king",
+  "name": "Wraith King",
+  "aliases": [
+   "вк",
+   "врейт кинг",
+   "скелет кинг",
+   "скелет",
+   "леорик"
+  ],
+  "attr": "str",
+  "attack": "melee",
+  "roleLevels": [
+   2,
+   1,
+   0,
+   2,
+   0,
+   3,
+   0,
+   0,
+   1
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 43,
+  "key": "death_prophet",
+  "name": "Death Prophet",
+  "aliases": [
+   "дп",
+   "дез профет",
+   "крабалиса"
+  ],
+  "attr": "all",
+  "attack": "ranged",
+  "roleLevels": [
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   3,
+   0
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 44,
+  "key": "phantom_assassin",
+  "name": "Phantom Assassin",
+  "aliases": [
+   "па",
+   "фантомка",
+   "фантом ассасин",
+   "мортред"
+  ],
+  "attr": "agi",
+  "attack": "melee",
+  "roleLevels": [
+   3,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 45,
+  "key": "pugna",
+  "name": "Pugna",
+  "aliases": [
+   "пугна"
+  ],
+  "attr": "int",
+  "attack": "ranged",
+  "roleLevels": [
+   0,
+   0,
+   2,
+   0,
+   0,
+   0,
+   0,
+   2,
+   0
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 46,
+  "key": "templar_assassin",
+  "name": "Templar Assassin",
+  "aliases": [
+   "та",
+   "темпларка",
+   "темплар"
+  ],
+  "attr": "agi",
+  "attack": "ranged",
+  "roleLevels": [
+   2,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 47,
+  "key": "viper",
+  "name": "Viper",
+  "aliases": [
+   "вайпер",
+   "випер"
+  ],
+  "attr": "agi",
+  "attack": "ranged",
+  "roleLevels": [
+   1,
+   0,
+   0,
+   1,
+   0,
+   2,
+   0,
+   0,
+   1
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 48,
+  "key": "luna",
+  "name": "Luna",
+  "aliases": [
+   "луна"
+  ],
+  "attr": "agi",
+  "attack": "ranged",
+  "roleLevels": [
+   2,
+   0,
+   2,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 49,
+  "key": "dragon_knight",
+  "name": "Dragon Knight",
+  "aliases": [
+   "дк",
+   "драгон кнайт",
+   "дракон"
+  ],
+  "attr": "str",
+  "attack": "melee",
+  "roleLevels": [
+   2,
+   0,
+   1,
+   2,
+   0,
+   2,
+   0,
+   3,
+   1
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 50,
+  "key": "dazzle",
+  "name": "Dazzle",
+  "aliases": [
+   "дазл",
+   "даззл"
+  ],
+  "attr": "all",
+  "attack": "ranged",
+  "roleLevels": [
+   0,
+   3,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 51,
+  "key": "rattletrap",
+  "name": "Clockwerk",
+  "aliases": [
+   "клок",
+   "клокверк",
+   "клокв"
+  ],
+  "attr": "str",
+  "attack": "melee",
+  "roleLevels": [
+   0,
+   0,
+   1,
+   2,
+   0,
+   1,
+   0,
+   0,
+   3
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 52,
+  "key": "leshrac",
+  "name": "Leshrac",
+  "aliases": [
+   "лешрак",
+   "леш"
+  ],
+  "attr": "int",
+  "attack": "ranged",
+  "roleLevels": [
+   1,
+   1,
+   3,
+   1,
+   0,
+   0,
+   0,
+   3,
+   0
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 53,
+  "key": "furion",
+  "name": "Nature's Prophet",
+  "aliases": [
+   "профет",
+   "фурион",
+   "нп",
+   "нейчерс профет"
+  ],
+  "attr": "all",
+  "attack": "ranged",
+  "roleLevels": [
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   3,
+   0
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 54,
+  "key": "life_stealer",
+  "name": "Lifestealer",
+  "aliases": [
+   "гуль",
+   "лайфстилер",
+   "найкс"
+  ],
+  "attr": "str",
+  "attack": "melee",
+  "roleLevels": [
+   2,
+   0,
+   0,
+   1,
+   0,
+   2,
+   1,
+   0,
+   0
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 55,
+  "key": "dark_seer",
+  "name": "Dark Seer",
+  "aliases": [
+   "дарк сир",
+   "дс",
+   "сир"
+  ],
+  "attr": "int",
+  "attack": "melee",
+  "roleLevels": [
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   0,
+   1
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 56,
+  "key": "clinkz",
+  "name": "Clinkz",
+  "aliases": [
+   "клинкз",
+   "клинкс",
+   "клинк"
+  ],
+  "attr": "agi",
+  "attack": "ranged",
+  "roleLevels": [
+   2,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3,
+   1,
+   0
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 57,
+  "key": "omniknight",
+  "name": "Omniknight",
+  "aliases": [
+   "омник",
+   "омникнайт",
+   "омни"
+  ],
+  "attr": "str",
+  "attack": "melee",
+  "roleLevels": [
+   0,
+   2,
+   1,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 58,
+  "key": "enchantress",
+  "name": "Enchantress",
+  "aliases": [
+   "энча",
+   "энчантресс",
+   "энчанта",
+   "ench"
+  ],
+  "attr": "int",
+  "attack": "ranged",
+  "roleLevels": [
+   0,
+   2,
+   0,
+   1,
+   0,
+   1,
+   0,
+   2,
+   0
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 59,
+  "key": "huskar",
+  "name": "Huskar",
+  "aliases": [
+   "хускар",
+   "хуск"
+  ],
+  "attr": "str",
+  "attack": "ranged",
+  "roleLevels": [
+   2,
+   0,
+   0,
+   0,
+   0,
+   2,
+   0,
+   0,
+   1
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 60,
+  "key": "night_stalker",
+  "name": "Night Stalker",
+  "aliases": [
+   "нс",
+   "найт сталкер",
+   "баланар"
+  ],
+  "attr": "str",
+  "attack": "melee",
+  "roleLevels": [
+   1,
+   0,
+   1,
+   2,
+   0,
+   2,
+   0,
+   0,
+   2
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 61,
+  "key": "broodmother",
+  "name": "Broodmother",
+  "aliases": [
+   "бруда",
+   "бруд",
+   "брудмазер",
+   "паучиха"
+  ],
+  "attr": "agi",
+  "attack": "melee",
+  "roleLevels": [
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   3,
+   3,
+   0
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 62,
+  "key": "bounty_hunter",
+  "name": "Bounty Hunter",
+  "aliases": [
+   "баунти",
+   "бх",
+   "баунтик"
+  ],
+  "attr": "agi",
+  "attack": "melee",
+  "roleLevels": [
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   2,
+   0,
+   0
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 63,
+  "key": "weaver",
+  "name": "Weaver",
+  "aliases": [
+   "вивер"
+  ],
+  "attr": "agi",
+  "attack": "ranged",
+  "roleLevels": [
+   2,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 64,
+  "key": "jakiro",
+  "name": "Jakiro",
+  "aliases": [
+   "джакиро",
+   "жакиро",
+   "двуглавый"
+  ],
+  "attr": "int",
+  "attack": "ranged",
+  "roleLevels": [
+   0,
+   1,
+   2,
+   1,
+   0,
+   0,
+   0,
+   2,
+   0
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 65,
+  "key": "batrider",
+  "name": "Batrider",
+  "aliases": [
+   "батрайдер",
+   "бат",
+   "бетрайдер"
+  ],
+  "attr": "all",
+  "attack": "ranged",
+  "roleLevels": [
+   0,
+   0,
+   0,
+   2,
+   0,
+   0,
+   1,
+   0,
+   3
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 66,
+  "key": "chen",
+  "name": "Chen",
+  "aliases": [
+   "чен"
+  ],
+  "attr": "int",
+  "attack": "ranged",
+  "roleLevels": [
+   0,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   0
+  ],
+  "complexity": 3
+ },
+ {
+  "id": 67,
+  "key": "spectre",
+  "name": "Spectre",
+  "aliases": [
+   "спектра",
+   "спектр"
+  ],
+  "attr": "agi",
+  "attack": "melee",
+  "roleLevels": [
+   3,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 68,
+  "key": "ancient_apparition",
+  "name": "Ancient Apparition",
+  "aliases": [
+   "аа",
+   "апарат",
+   "апп",
+   "эншент"
+  ],
+  "attr": "int",
+  "attack": "ranged",
+  "roleLevels": [
+   0,
+   2,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 69,
+  "key": "doom_bringer",
+  "name": "Doom",
+  "aliases": [
+   "дум",
+   "doom"
+  ],
+  "attr": "str",
+  "attack": "melee",
+  "roleLevels": [
+   1,
+   0,
+   1,
+   2,
+   0,
+   2,
+   0,
+   0,
+   2
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 70,
+  "key": "ursa",
+  "name": "Ursa",
+  "aliases": [
+   "урса",
+   "медведь"
+  ],
+  "attr": "agi",
+  "attack": "melee",
+  "roleLevels": [
+   2,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 71,
+  "key": "spirit_breaker",
+  "name": "Spirit Breaker",
+  "aliases": [
+   "бара",
+   "спирит брейкер",
+   "сб",
+   "бык"
+  ],
+  "attr": "str",
+  "attack": "melee",
+  "roleLevels": [
+   1,
+   0,
+   0,
+   2,
+   0,
+   2,
+   1,
+   0,
+   2
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 72,
+  "key": "gyrocopter",
+  "name": "Gyrocopter",
+  "aliases": [
+   "гиро",
+   "гирокоптер",
+   "gyro"
+  ],
+  "attr": "agi",
+  "attack": "ranged",
+  "roleLevels": [
+   3,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 73,
+  "key": "alchemist",
+  "name": "Alchemist",
+  "aliases": [
+   "алхимик",
+   "алх",
+   "алхим"
+  ],
+  "attr": "str",
+  "attack": "melee",
+  "roleLevels": [
+   2,
+   1,
+   1,
+   1,
+   0,
+   2,
+   0,
+   0,
+   1
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 74,
+  "key": "invoker",
+  "name": "Invoker",
+  "aliases": [
+   "инвокер",
+   "инвок",
+   "карл",
+   "invo"
+  ],
+  "attr": "int",
+  "attack": "ranged",
+  "roleLevels": [
+   1,
+   0,
+   3,
+   2,
+   0,
+   0,
+   1,
+   1,
+   0
+  ],
+  "complexity": 3
+ },
+ {
+  "id": 75,
+  "key": "silencer",
+  "name": "Silencer",
+  "aliases": [
+   "сайленсер",
+   "сайлер",
+   "сайл"
+  ],
+  "attr": "int",
+  "attack": "ranged",
+  "roleLevels": [
+   1,
+   1,
+   1,
+   2,
+   0,
+   0,
+   0,
+   0,
+   2
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 76,
+  "key": "obsidian_destroyer",
+  "name": "Outworld Destroyer",
+  "aliases": [
+   "од",
+   "оутворлд",
+   "аутворлд",
+   "харбингер"
+  ],
+  "attr": "int",
+  "attack": "ranged",
+  "roleLevels": [
+   2,
+   0,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 77,
+  "key": "lycan",
+  "name": "Lycan",
+  "aliases": [
+   "ликан",
+   "волк"
+  ],
+  "attr": "str",
+  "attack": "melee",
+  "roleLevels": [
+   2,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   3,
+   0
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 78,
+  "key": "brewmaster",
+  "name": "Brewmaster",
+  "aliases": [
+   "брю",
+   "брюмастер",
+   "панда"
+  ],
+  "attr": "all",
+  "attack": "melee",
+  "roleLevels": [
+   1,
+   0,
+   1,
+   2,
+   0,
+   2,
+   0,
+   0,
+   3
+  ],
+  "complexity": 3
+ },
+ {
+  "id": 79,
+  "key": "shadow_demon",
+  "name": "Shadow Demon",
+  "aliases": [
+   "шд",
+   "шадоу демон",
+   "демон"
+  ],
+  "attr": "int",
+  "attack": "ranged",
+  "roleLevels": [
+   0,
+   2,
+   1,
+   2,
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 80,
+  "key": "lone_druid",
+  "name": "Lone Druid",
+  "aliases": [
+   "друид",
+   "лд",
+   "лон друид",
+   "мишка"
+  ],
+  "attr": "agi",
+  "attack": "ranged",
+  "roleLevels": [
+   2,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   3,
+   0
+  ],
+  "complexity": 3
+ },
+ {
+  "id": 81,
+  "key": "chaos_knight",
+  "name": "Chaos Knight",
+  "aliases": [
+   "цк",
+   "кк",
+   "хаос кнайт",
+   "хаос"
+  ],
+  "attr": "str",
+  "attack": "melee",
+  "roleLevels": [
+   3,
+   0,
+   0,
+   2,
+   0,
+   2,
+   0,
+   2,
+   1
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 82,
+  "key": "meepo",
+  "name": "Meepo",
+  "aliases": [
+   "мипо"
+  ],
+  "attr": "agi",
+  "attack": "melee",
+  "roleLevels": [
+   2,
+   0,
+   2,
+   1,
+   0,
+   0,
+   2,
+   1,
+   1
+  ],
+  "complexity": 3
+ },
+ {
+  "id": 83,
+  "key": "treant",
+  "name": "Treant Protector",
+  "aliases": [
+   "трент",
+   "треант",
+   "дерево"
+  ],
+  "attr": "str",
+  "attack": "melee",
+  "roleLevels": [
+   0,
+   3,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   2
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 84,
+  "key": "ogre_magi",
+  "name": "Ogre Magi",
+  "aliases": [
+   "огр",
+   "огр маги"
+  ],
+  "attr": "str",
+  "attack": "melee",
+  "roleLevels": [
+   0,
+   2,
+   2,
+   2,
+   0,
+   1,
+   0,
+   0,
+   1
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 85,
+  "key": "undying",
+  "name": "Undying",
+  "aliases": [
+   "андаинг",
+   "андаин",
+   "андайинг",
+   "дирж"
+  ],
+  "attr": "str",
+  "attack": "melee",
+  "roleLevels": [
+   0,
+   2,
+   1,
+   1,
+   0,
+   2,
+   0,
+   0,
+   0
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 86,
+  "key": "rubick",
+  "name": "Rubick",
+  "aliases": [
+   "рубик"
+  ],
+  "attr": "int",
+  "attack": "ranged",
+  "roleLevels": [
+   0,
+   2,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "complexity": 3
+ },
+ {
+  "id": 87,
+  "key": "disruptor",
+  "name": "Disruptor",
+  "aliases": [
+   "дизраптор",
+   "дизрап",
+   "тралл"
+  ],
+  "attr": "int",
+  "attack": "ranged",
+  "roleLevels": [
+   0,
+   2,
+   1,
+   2,
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 88,
+  "key": "nyx_assassin",
+  "name": "Nyx Assassin",
+  "aliases": [
+   "никс",
+   "никс ассасин"
+  ],
+  "attr": "all",
+  "attack": "melee",
+  "roleLevels": [
+   0,
+   0,
+   2,
+   2,
+   0,
+   0,
+   1,
+   0,
+   2
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 89,
+  "key": "naga_siren",
+  "name": "Naga Siren",
+  "aliases": [
+   "нага",
+   "сирена"
+  ],
+  "attr": "agi",
+  "attack": "melee",
+  "roleLevels": [
+   3,
+   1,
+   0,
+   2,
+   0,
+   0,
+   1,
+   2,
+   1
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 90,
+  "key": "keeper_of_the_light",
+  "name": "Keeper of the Light",
+  "aliases": [
+   "котл",
+   "кипер",
+   "котел",
+   "эззелот"
+  ],
+  "attr": "int",
+  "attack": "ranged",
+  "roleLevels": [
+   0,
+   3,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 91,
+  "key": "wisp",
+  "name": "Io",
+  "aliases": [
+   "ио",
+   "висп"
+  ],
+  "attr": "all",
+  "attack": "ranged",
+  "roleLevels": [
+   0,
+   3,
+   1,
+   0,
+   0,
+   0,
+   2,
+   0,
+   0
+  ],
+  "complexity": 3
+ },
+ {
+  "id": 92,
+  "key": "visage",
+  "name": "Visage",
+  "aliases": [
+   "визаж",
+   "визейдж"
+  ],
+  "attr": "all",
+  "attack": "ranged",
+  "roleLevels": [
+   0,
+   1,
+   2,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0
+  ],
+  "complexity": 3
+ },
+ {
+  "id": 93,
+  "key": "slark",
+  "name": "Slark",
+  "aliases": [
+   "сларк"
+  ],
+  "attr": "agi",
+  "attack": "melee",
+  "roleLevels": [
+   2,
+   0,
+   1,
+   1,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 94,
+  "key": "medusa",
+  "name": "Medusa",
+  "aliases": [
+   "медуза",
+   "дуза"
+  ],
+  "attr": "agi",
+  "attack": "ranged",
+  "roleLevels": [
+   3,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 95,
+  "key": "troll_warlord",
+  "name": "Troll Warlord",
+  "aliases": [
+   "тролль",
+   "трол",
+   "тролль варлорд"
+  ],
+  "attr": "agi",
+  "attack": "ranged",
+  "roleLevels": [
+   3,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   2,
+   0
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 96,
+  "key": "centaur",
+  "name": "Centaur Warrunner",
+  "aliases": [
+   "кентавр",
+   "цент",
+   "центавр"
+  ],
+  "attr": "str",
+  "attack": "melee",
+  "roleLevels": [
+   0,
+   0,
+   1,
+   1,
+   0,
+   3,
+   1,
+   0,
+   3
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 97,
+  "key": "magnataur",
+  "name": "Magnus",
+  "aliases": [
+   "магнус",
+   "маг",
+   "магнатавр"
+  ],
+  "attr": "all",
+  "attack": "melee",
+  "roleLevels": [
+   0,
+   0,
+   1,
+   2,
+   0,
+   0,
+   1,
+   0,
+   3
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 98,
+  "key": "shredder",
+  "name": "Timbersaw",
+  "aliases": [
+   "тимбер",
+   "тимберсо",
+   "пила"
+  ],
+  "attr": "str",
+  "attack": "melee",
+  "roleLevels": [
+   0,
+   0,
+   3,
+   0,
+   0,
+   2,
+   2,
+   0,
+   0
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 99,
+  "key": "bristleback",
+  "name": "Bristleback",
+  "aliases": [
+   "бристл",
+   "бб",
+   "бристлбек",
+   "бристлбэк",
+   "bb"
+  ],
+  "attr": "str",
+  "attack": "melee",
+  "roleLevels": [
+   2,
+   0,
+   1,
+   0,
+   0,
+   3,
+   0,
+   0,
+   1
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 100,
+  "key": "tusk",
+  "name": "Tusk",
+  "aliases": [
+   "туск",
+   "таск"
+  ],
+  "attr": "str",
+  "attack": "melee",
+  "roleLevels": [
+   0,
+   0,
+   1,
+   2,
+   0,
+   0,
+   0,
+   0,
+   2
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 101,
+  "key": "skywrath_mage",
+  "name": "Skywrath Mage",
+  "aliases": [
+   "скай",
+   "скайврат",
+   "скаймаг"
+  ],
+  "attr": "int",
+  "attack": "ranged",
+  "roleLevels": [
+   0,
+   2,
+   3,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 102,
+  "key": "abaddon",
+  "name": "Abaddon",
+  "aliases": [
+   "абаддон",
+   "аба",
+   "абадон"
+  ],
+  "attr": "all",
+  "attack": "melee",
+  "roleLevels": [
+   1,
+   2,
+   0,
+   0,
+   0,
+   2,
+   0,
+   0,
+   0
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 103,
+  "key": "elder_titan",
+  "name": "Elder Titan",
+  "aliases": [
+   "титан",
+   "ет",
+   "элдер титан"
+  ],
+  "attr": "str",
+  "attack": "melee",
+  "roleLevels": [
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   2
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 104,
+  "key": "legion_commander",
+  "name": "Legion Commander",
+  "aliases": [
+   "легионка",
+   "лк",
+   "легион",
+   "лега"
+  ],
+  "attr": "str",
+  "attack": "melee",
+  "roleLevels": [
+   1,
+   0,
+   1,
+   2,
+   0,
+   1,
+   0,
+   0,
+   1
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 105,
+  "key": "techies",
+  "name": "Techies",
+  "aliases": [
+   "течис",
+   "минер",
+   "текис"
+  ],
+  "attr": "all",
+  "attack": "ranged",
+  "roleLevels": [
+   0,
+   0,
+   3,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 106,
+  "key": "ember_spirit",
+  "name": "Ember Spirit",
+  "aliases": [
+   "эмбер",
+   "ембер",
+   "эмбер спирит"
+  ],
+  "attr": "agi",
+  "attack": "melee",
+  "roleLevels": [
+   2,
+   0,
+   1,
+   1,
+   0,
+   0,
+   3,
+   0,
+   1
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 107,
+  "key": "earth_spirit",
+  "name": "Earth Spirit",
+  "aliases": [
+   "эс",
+   "ерс спирит",
+   "земля",
+   "эрс спирит",
+   "каолин"
+  ],
+  "attr": "str",
+  "attack": "melee",
+  "roleLevels": [
+   0,
+   0,
+   2,
+   1,
+   0,
+   1,
+   2,
+   0,
+   1
+  ],
+  "complexity": 3
+ },
+ {
+  "id": 108,
+  "key": "abyssal_underlord",
+  "name": "Underlord",
+  "aliases": [
+   "андерлорд",
+   "питлорд",
+   "андер"
+  ],
+  "attr": "str",
+  "attack": "melee",
+  "roleLevels": [
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   2,
+   0,
+   0
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 109,
+  "key": "terrorblade",
+  "name": "Terrorblade",
+  "aliases": [
+   "тб",
+   "терроблейд",
+   "террорблейд"
+  ],
+  "attr": "agi",
+  "attack": "melee",
+  "roleLevels": [
+   3,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   2,
+   0
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 110,
+  "key": "phoenix",
+  "name": "Phoenix",
+  "aliases": [
+   "феникс",
+   "фен"
+  ],
+  "attr": "str",
+  "attack": "ranged",
+  "roleLevels": [
+   0,
+   2,
+   3,
+   1,
+   0,
+   0,
+   2,
+   0,
+   2
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 111,
+  "key": "oracle",
+  "name": "Oracle",
+  "aliases": [
+   "оракл",
+   "оракул"
+  ],
+  "attr": "int",
+  "attack": "ranged",
+  "roleLevels": [
+   0,
+   3,
+   3,
+   2,
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  "complexity": 3
+ },
+ {
+  "id": 112,
+  "key": "winter_wyvern",
+  "name": "Winter Wyvern",
+  "aliases": [
+   "виверна",
+   "вайверн",
+   "ww"
+  ],
+  "attr": "int",
+  "attack": "ranged",
+  "roleLevels": [
+   0,
+   3,
+   1,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 113,
+  "key": "arc_warden",
+  "name": "Arc Warden",
+  "aliases": [
+   "арк",
+   "арк варден",
+   "зет"
+  ],
+  "attr": "all",
+  "attack": "ranged",
+  "roleLevels": [
+   3,
+   0,
+   1,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "complexity": 3
+ },
+ {
+  "id": 114,
+  "key": "monkey_king",
+  "name": "Monkey King",
+  "aliases": [
+   "мк",
+   "манки",
+   "манки кинг",
+   "обезьяна"
+  ],
+  "attr": "agi",
+  "attack": "melee",
+  "roleLevels": [
+   2,
+   0,
+   0,
+   1,
+   0,
+   0,
+   2,
+   0,
+   1
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 119,
+  "key": "dark_willow",
+  "name": "Dark Willow",
+  "aliases": [
+   "вилоу",
+   "уиллоу",
+   "вилов",
+   "дарк виллоу"
+  ],
+  "attr": "int",
+  "attack": "ranged",
+  "roleLevels": [
+   0,
+   2,
+   2,
+   1,
+   0,
+   0,
+   2,
+   0,
+   0
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 120,
+  "key": "pangolier",
+  "name": "Pangolier",
+  "aliases": [
+   "панго",
+   "панголиер",
+   "пангольер"
+  ],
+  "attr": "all",
+  "attack": "melee",
+  "roleLevels": [
+   2,
+   0,
+   2,
+   1,
+   0,
+   1,
+   2,
+   0,
+   2
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 121,
+  "key": "grimstroke",
+  "name": "Grimstroke",
+  "aliases": [
+   "гримстрок",
+   "грим"
+  ],
+  "attr": "int",
+  "attack": "ranged",
+  "roleLevels": [
+   0,
+   2,
+   2,
+   2,
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 123,
+  "key": "hoodwink",
+  "name": "Hoodwink",
+  "aliases": [
+   "худвинк",
+   "белка",
+   "худ"
+  ],
+  "attr": "agi",
+  "attack": "ranged",
+  "roleLevels": [
+   0,
+   2,
+   2,
+   1,
+   0,
+   0,
+   2,
+   0,
+   0
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 126,
+  "key": "void_spirit",
+  "name": "Void Spirit",
+  "aliases": [
+   "войд спирит",
+   "вс",
+   "иншай"
+  ],
+  "attr": "all",
+  "attack": "melee",
+  "roleLevels": [
+   2,
+   0,
+   2,
+   1,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 128,
+  "key": "snapfire",
+  "name": "Snapfire",
+  "aliases": [
+   "снапфайр",
+   "бабка",
+   "снап"
+  ],
+  "attr": "all",
+  "attack": "ranged",
+  "roleLevels": [
+   0,
+   1,
+   3,
+   1,
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 129,
+  "key": "mars",
+  "name": "Mars",
+  "aliases": [
+   "марс"
+  ],
+  "attr": "str",
+  "attack": "melee",
+  "roleLevels": [
+   1,
+   0,
+   0,
+   2,
+   0,
+   3,
+   0,
+   0,
+   2
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 131,
+  "key": "ringmaster",
+  "name": "Ringmaster",
+  "aliases": [
+   "рингмастер",
+   "ринг"
+  ],
+  "attr": "int",
+  "attack": "ranged",
+  "roleLevels": [
+   0,
+   2,
+   2,
+   1,
+   0,
+   0,
+   2,
+   0,
+   0
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 135,
+  "key": "dawnbreaker",
+  "name": "Dawnbreaker",
+  "aliases": [
+   "даунбрейкер",
+   "даун",
+   "валора"
+  ],
+  "attr": "str",
+  "attack": "melee",
+  "roleLevels": [
+   1,
+   0,
+   0,
+   0,
+   0,
+   2,
+   0,
+   0,
+   0
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 136,
+  "key": "marci",
+  "name": "Marci",
+  "aliases": [
+   "марси"
+  ],
+  "attr": "all",
+  "attack": "melee",
+  "roleLevels": [
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   0,
+   2
+  ],
+  "complexity": 2
+ },
+ {
+  "id": 137,
+  "key": "primal_beast",
+  "name": "Primal Beast",
+  "aliases": [
+   "праймал",
+   "праймал бист",
+   "бист"
+  ],
+  "attr": "str",
+  "attack": "melee",
+  "roleLevels": [
+   0,
+   0,
+   0,
+   2,
+   0,
+   3,
+   0,
+   0,
+   3
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 138,
+  "key": "muerta",
+  "name": "Muerta",
+  "aliases": [
+   "муэрта",
+   "муерта"
+  ],
+  "attr": "int",
+  "attack": "ranged",
+  "roleLevels": [
+   3,
+   0,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "complexity": 1
+ },
+ {
+  "id": 145,
+  "key": "kez",
+  "name": "Kez",
+  "aliases": [
+   "кез"
+  ],
+  "attr": "agi",
+  "attack": "melee",
+  "roleLevels": [
+   3,
+   0,
+   0,
+   1,
+   0,
+   0,
+   2,
+   0,
+   0
+  ],
+  "complexity": 3
+ },
+ {
+  "id": 155,
+  "key": "largo",
+  "name": "Largo",
+  "aliases": [
+   "ларго"
+  ],
+  "attr": "str",
+  "attack": "melee",
+  "roleLevels": [
+   0,
+   3,
+   0,
+   1,
+   0,
+   2,
+   0,
+   0,
+   0
+  ],
+  "complexity": 2
+ }
+]

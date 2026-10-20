@@ -1,0 +1,256 @@
+{
+ "abaddon": {
+  "save": 2.5,
+  "note": "Aphotic Shield"
+ },
+ "abyssal_underlord": {
+  "initiation": 2.5
+ },
+ "antimage": {
+  "initiation": 1,
+  "note": "блинк + ульт не делают его инициатором"
+ },
+ "axe": {
+  "dmg": {
+   "phys": 0.35,
+   "mag": 0.15,
+   "pure": 0.5
+  }
+ },
+ "bloodseeker": {
+  "dmg": {
+   "phys": 0.6,
+   "mag": 0.05,
+   "pure": 0.35
+  }
+ },
+ "chen": {
+  "dmg": {
+   "phys": 0.5,
+   "mag": 0.2,
+   "pure": 0.3
+  }
+ },
+ "dark_seer": {
+  "control": 3.5,
+  "hardSeconds": 1,
+  "initiation": 3,
+  "note": "Vacuum + Wall of Replica"
+ },
+ "dazzle": {
+  "control": 1.5,
+  "hardSeconds": 1,
+  "save": 3,
+  "note": "Shallow Grave"
+ },
+ "death_prophet": {
+  "control": 3,
+  "hardSeconds": 0,
+  "bkbPierce": 0
+ },
+ "disruptor": {
+  "control": 5,
+  "hardSeconds": 2.5,
+  "initiation": 2,
+  "note": "Kinetic Field + Static Storm"
+ },
+ "dragon_knight": {
+  "control": 3.5,
+  "hardSeconds": 2.4
+ },
+ "drow_ranger": {
+  "control": 3
+ },
+ "earthshaker": {
+  "control": 5,
+  "hardSeconds": 4,
+  "initiation": 3,
+  "note": "Aftershock даёт стан на каждый каст"
+ },
+ "ember_spirit": {
+  "initiation": 2
+ },
+ "enigma": {
+  "initiation": 3
+ },
+ "furion": {
+  "control": 2,
+  "hardSeconds": 0,
+  "initiation": 0.5,
+  "note": "Sprout — ловушка, не жёсткий контроль"
+ },
+ "grimstroke": {
+  "control": 5,
+  "hardSeconds": 3.5,
+  "initiation": 1.5,
+  "note": "Soulbind + Ink Swell + Phantom's Embrace"
+ },
+ "hoodwink": {
+  "initiation": 1.5
+ },
+ "invoker": {
+  "initiation": 2
+ },
+ "keeper_of_the_light": {
+  "save": 1.5
+ },
+ "kez": {
+  "initiation": 1.5
+ },
+ "kunkka": {
+  "save": 1,
+  "note": "X Marks the Spot на союзника"
+ },
+ "legion_commander": {
+  "initiation": 2.5,
+  "save": 1.5
+ },
+ "lina": {
+  "initiation": 1
+ },
+ "marci": {
+  "control": 2.5,
+  "initiation": 2.5,
+  "save": 1
+ },
+ "mars": {
+  "control": 5.5,
+  "hardSeconds": 4,
+  "initiation": 3,
+  "note": "Arena of Blood"
+ },
+ "medusa": {
+  "control": 3.5,
+  "hardSeconds": 3,
+  "bkbPierce": 0,
+  "note": "Stone Gaze окаменяет на 3 с, BKB не пробивает"
+ },
+ "meepo": {
+  "initiation": 2
+ },
+ "naga_siren": {
+  "control": 5,
+  "hardSeconds": 8,
+  "initiation": 2,
+  "note": "Song of the Siren 7 с + Ensnare"
+ },
+ "nyx_assassin": {
+  "initiation": 2.5
+ },
+ "obsidian_destroyer": {
+  "control": 4
+ },
+ "omniknight": {
+  "save": 3,
+  "note": "Guardian Angel, Purification"
+ },
+ "oracle": {
+  "save": 3,
+  "note": "False Promise, Fate's Edict"
+ },
+ "pangolier": {
+  "dmg": {
+   "phys": 0.6,
+   "mag": 0.4,
+   "pure": 0
+  }
+ },
+ "phoenix": {
+  "control": 3,
+  "hardSeconds": 2,
+  "save": 1.5,
+  "note": "Supernova стан"
+ },
+ "primal_beast": {
+  "control": 6
+ },
+ "pugna": {
+  "control": 1.5,
+  "hardSeconds": 0,
+  "save": 1,
+  "note": "Decrepify — не контроль, а сейв/дизарм"
+ },
+ "rattletrap": {
+  "control": 6.5,
+  "hardSeconds": 5,
+  "bkbPierce": 1
+ },
+ "ringmaster": {
+  "save": 2,
+  "note": "Escape Act"
+ },
+ "rubick": {
+  "initiation": 1.5
+ },
+ "shadow_shaman": {
+  "initiation": 1.5
+ },
+ "silencer": {
+  "control": 6,
+  "note": "сайленсы суммируются слишком щедро"
+ },
+ "slark": {
+  "initiation": 1.5
+ },
+ "snapfire": {
+  "control": 3.5,
+  "hardSeconds": 1.6,
+  "initiation": 1,
+  "save": 1.5,
+  "note": "Firesnap Cookie стан, Gobble Up сейв"
+ },
+ "spectre": {
+  "dmg": {
+   "phys": 0.6,
+   "mag": 0.15,
+   "pure": 0.25
+  }
+ },
+ "spirit_breaker": {
+  "initiation": 2.5
+ },
+ "storm_spirit": {
+  "control": 1.8,
+  "hardSeconds": 1.6,
+  "initiation": 2,
+  "note": "Electric Vortex — притягивание"
+ },
+ "techies": {
+  "initiation": 1.5
+ },
+ "tidehunter": {
+  "control": 4,
+  "note": "Ravage — одна из сильнейших инициаций"
+ },
+ "treant": {
+  "save": 1.5,
+  "note": "Living Armor"
+ },
+ "tusk": {
+  "save": 1
+ },
+ "undying": {
+  "save": 1
+ },
+ "vengefulspirit": {
+  "save": 2,
+  "note": "Nether Swap"
+ },
+ "visage": {
+  "initiation": 1
+ },
+ "void_spirit": {
+  "initiation": 1.5
+ },
+ "winter_wyvern": {
+  "control": 5,
+  "hardSeconds": 4.5,
+  "initiation": 2,
+  "save": 3,
+  "note": "Winter's Curse + Cold Embrace"
+ },
+ "wisp": {
+  "save": 2.5,
+  "note": "Relocate + Tether"
+ }
+}

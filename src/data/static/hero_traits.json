@@ -1,0 +1,4627 @@
+{
+ "1": {
+  "dmg": {
+   "phys": 0.77,
+   "mag": 0.23,
+   "pure": 0
+  },
+  "control": 0.98,
+  "hardSeconds": 1,
+  "controlParts": [
+   {
+    "ability": "Mana Void",
+    "type": "stun",
+    "dur": 1,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.98
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 1,
+  "save": 0,
+  "push": 0,
+  "waveclear": 1,
+  "durability": 0.07,
+  "sustain": 0,
+  "escape": 3,
+  "dispel": 0,
+  "lateness": 0.86,
+  "origin": "override"
+ },
+ "2": {
+  "dmg": {
+   "phys": 0.35,
+   "mag": 0.15,
+   "pure": 0.5
+  },
+  "control": 5.51,
+  "hardSeconds": 3,
+  "controlParts": [
+   {
+    "ability": "Berserker's Call",
+    "type": "taunt",
+    "dur": 3,
+    "aoe": true,
+    "bkb": true,
+    "value": 4.91
+   },
+   {
+    "ability": "Battle Hunger",
+    "type": "slow",
+    "dur": 12,
+    "aoe": false,
+    "bkb": false,
+    "value": 0.6
+   }
+  ],
+  "bkbPierce": 3,
+  "initiation": 3,
+  "save": 0,
+  "push": 0,
+  "waveclear": 1,
+  "durability": 2.64,
+  "sustain": 0,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": 0.42,
+  "origin": "override"
+ },
+ "3": {
+  "dmg": {
+   "phys": 0.22,
+   "mag": 0,
+   "pure": 0.78
+  },
+  "control": 11.79,
+  "hardSeconds": 11.75,
+  "controlParts": [
+   {
+    "ability": "Nightmare",
+    "type": "sleep",
+    "dur": 6,
+    "aoe": true,
+    "bkb": false,
+    "value": 7.48
+   },
+   {
+    "ability": "Fiend's Grip",
+    "type": "disable",
+    "dur": 5.75,
+    "aoe": false,
+    "bkb": true,
+    "value": 4.31
+   }
+  ],
+  "bkbPierce": 2.87,
+  "initiation": 2,
+  "save": 0,
+  "push": 0,
+  "waveclear": 0,
+  "durability": 1.28,
+  "sustain": 1,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": -0.25,
+  "origin": "auto"
+ },
+ "4": {
+  "dmg": {
+   "phys": 0.6,
+   "mag": 0.05,
+   "pure": 0.35
+  },
+  "control": 5.46,
+  "hardSeconds": 0,
+  "controlParts": [
+   {
+    "ability": "Blood Rite",
+    "type": "silence",
+    "dur": 6,
+    "aoe": true,
+    "bkb": false,
+    "value": 5.46
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 1,
+  "save": 0,
+  "push": 0,
+  "waveclear": 1,
+  "durability": 0.9,
+  "sustain": 3,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": 0.23,
+  "origin": "override"
+ },
+ "5": {
+  "dmg": {
+   "phys": 0.19,
+   "mag": 0.81,
+   "pure": 0
+  },
+  "control": 3.22,
+  "hardSeconds": 3,
+  "controlParts": [
+   {
+    "ability": "Crystal Nova",
+    "type": "slow",
+    "dur": 4,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.6
+   },
+   {
+    "ability": "Frostbite",
+    "type": "root",
+    "dur": 3,
+    "aoe": false,
+    "bkb": false,
+    "value": 2.52
+   },
+   {
+    "ability": "Freezing Field",
+    "type": "slow",
+    "dur": 1,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.1
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 0,
+  "push": 0,
+  "waveclear": 2,
+  "durability": 0.1,
+  "sustain": 1,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": -0.24,
+  "origin": "auto"
+ },
+ "6": {
+  "dmg": {
+   "phys": 1,
+   "mag": 0,
+   "pure": 0
+  },
+  "control": 3,
+  "hardSeconds": 0,
+  "controlParts": [
+   {
+    "ability": "Frost Arrows",
+    "type": "slow",
+    "dur": 1.5,
+    "aoe": false,
+    "bkb": false,
+    "value": 0.17
+   },
+   {
+    "ability": "Gust",
+    "type": "silence",
+    "dur": 6,
+    "aoe": true,
+    "bkb": false,
+    "value": 5.46
+   },
+   {
+    "ability": "Multishot",
+    "type": "slow",
+    "dur": 1.75,
+    "aoe": true,
+    "bkb": true,
+    "value": 0.28
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 0,
+  "push": 1,
+  "waveclear": 1.5,
+  "durability": 0.01,
+  "sustain": 0,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": -0.36,
+  "origin": "override"
+ },
+ "7": {
+  "dmg": {
+   "phys": 0.22,
+   "mag": 0.78,
+   "pure": 0
+  },
+  "control": 5,
+  "hardSeconds": 4,
+  "controlParts": [
+   {
+    "ability": "Fissure",
+    "type": "stun",
+    "dur": 1.6,
+    "aoe": true,
+    "bkb": false,
+    "value": 2.91
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 3,
+  "save": 0,
+  "push": 0,
+  "waveclear": 1,
+  "durability": 1.11,
+  "sustain": 0,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": 0.07,
+  "origin": "override"
+ },
+ "8": {
+  "dmg": {
+   "phys": 0.82,
+   "mag": 0.18,
+   "pure": 0
+  },
+  "control": 0,
+  "hardSeconds": 0,
+  "controlParts": [],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 0,
+  "push": 1,
+  "waveclear": 2.5,
+  "durability": 0.24,
+  "sustain": 1,
+  "escape": 1,
+  "dispel": 1,
+  "lateness": 0.34,
+  "origin": "auto"
+ },
+ "9": {
+  "dmg": {
+   "phys": 0.4,
+   "mag": 0.6,
+   "pure": 0
+  },
+  "control": 5.54,
+  "hardSeconds": 3.11,
+  "controlParts": [
+   {
+    "ability": "Sacred Arrow",
+    "type": "stun",
+    "dur": 3.11,
+    "aoe": true,
+    "bkb": false,
+    "value": 5.54
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 3,
+  "save": 0,
+  "push": 0,
+  "waveclear": 2,
+  "durability": 0.2,
+  "sustain": 0,
+  "escape": 2,
+  "dispel": 0,
+  "lateness": 0.1,
+  "origin": "auto"
+ },
+ "10": {
+  "dmg": {
+   "phys": 0.67,
+   "mag": 0.33,
+   "pure": 0
+  },
+  "control": 1.4,
+  "hardSeconds": 1,
+  "controlParts": [
+   {
+    "ability": "Adaptive Strike",
+    "type": "stun",
+    "dur": 1,
+    "aoe": false,
+    "bkb": false,
+    "value": 1.4
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 0,
+  "push": 0,
+  "waveclear": 1,
+  "durability": 1.62,
+  "sustain": 0,
+  "escape": 3,
+  "dispel": 0,
+  "lateness": 0.38,
+  "origin": "auto"
+ },
+ "11": {
+  "dmg": {
+   "phys": 0.5,
+   "mag": 0.5,
+   "pure": 0
+  },
+  "control": 0.78,
+  "hardSeconds": 1,
+  "controlParts": [
+   {
+    "ability": "Requiem of Souls",
+    "type": "fear",
+    "dur": 1,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.78
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 2,
+  "save": 0,
+  "push": 0,
+  "waveclear": 2,
+  "durability": 0.66,
+  "sustain": 0,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": -0.06,
+  "origin": "auto"
+ },
+ "12": {
+  "dmg": {
+   "phys": 0.75,
+   "mag": 0.25,
+   "pure": 0
+  },
+  "control": 0.37,
+  "hardSeconds": 0,
+  "controlParts": [
+   {
+    "ability": "Spirit Lance",
+    "type": "slow",
+    "dur": 3,
+    "aoe": false,
+    "bkb": false,
+    "value": 0.37
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 0,
+  "push": 1,
+  "waveclear": 0.5,
+  "durability": 0.35,
+  "sustain": 0,
+  "escape": 2,
+  "dispel": 0,
+  "lateness": 0.44,
+  "origin": "auto"
+ },
+ "13": {
+  "dmg": {
+   "phys": 0.19,
+   "mag": 0.81,
+   "pure": 0
+  },
+  "control": 3.77,
+  "hardSeconds": 1,
+  "controlParts": [
+   {
+    "ability": "Waning Rift",
+    "type": "silence",
+    "dur": 3.5,
+    "aoe": true,
+    "bkb": false,
+    "value": 3.18
+   },
+   {
+    "ability": "Dream Coil",
+    "type": "root",
+    "dur": 1,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.59
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 3,
+  "save": 0,
+  "push": 0,
+  "waveclear": 3,
+  "durability": 0.23,
+  "sustain": 1,
+  "escape": 3,
+  "dispel": 0,
+  "lateness": 0.02,
+  "origin": "auto"
+ },
+ "14": {
+  "dmg": {
+   "phys": 0.22,
+   "mag": 0.56,
+   "pure": 0.22
+  },
+  "control": 3.47,
+  "hardSeconds": 2.75,
+  "controlParts": [
+   {
+    "ability": "Rot",
+    "type": "slow",
+    "dur": 1,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.1
+   },
+   {
+    "ability": "Dismember",
+    "type": "disable",
+    "dur": 2.75,
+    "aoe": false,
+    "bkb": true,
+    "value": 3.37
+   }
+  ],
+  "bkbPierce": 2.25,
+  "initiation": 2,
+  "save": 0,
+  "push": 0,
+  "waveclear": 2,
+  "durability": 2.1,
+  "sustain": 1,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": -0.04,
+  "origin": "auto"
+ },
+ "15": {
+  "dmg": {
+   "phys": 0.69,
+   "mag": 0.31,
+   "pure": 0
+  },
+  "control": 0.03,
+  "hardSeconds": 0,
+  "controlParts": [
+   {
+    "ability": "Plasma Field",
+    "type": "slow",
+    "dur": 1.5,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.03
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 0,
+  "push": 1,
+  "waveclear": 3,
+  "durability": 2.03,
+  "sustain": 1,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": 0.17,
+  "origin": "auto"
+ },
+ "16": {
+  "dmg": {
+   "phys": 0.32,
+   "mag": 0.68,
+   "pure": 0
+  },
+  "control": 4.31,
+  "hardSeconds": 2.5,
+  "controlParts": [
+   {
+    "ability": "Burrowstrike",
+    "type": "stun",
+    "dur": 1,
+    "aoe": true,
+    "bkb": false,
+    "value": 1.82
+   },
+   {
+    "ability": "Sand Storm",
+    "type": "fear",
+    "dur": 1.5,
+    "aoe": true,
+    "bkb": false,
+    "value": 1.82
+   },
+   {
+    "ability": "Stinger",
+    "type": "slow",
+    "dur": 1,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.07
+   },
+   {
+    "ability": "Epicenter",
+    "type": "slow",
+    "dur": 6,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.6
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 3,
+  "save": 0,
+  "push": 0,
+  "waveclear": 3,
+  "durability": 0.7,
+  "sustain": 0,
+  "escape": 2,
+  "dispel": 0,
+  "lateness": -0.01,
+  "origin": "auto"
+ },
+ "17": {
+  "dmg": {
+   "phys": 0.42,
+   "mag": 0.58,
+   "pure": 0
+  },
+  "control": 1.8,
+  "hardSeconds": 1.6,
+  "controlParts": [],
+  "bkbPierce": 0,
+  "initiation": 2,
+  "save": 0,
+  "push": 0,
+  "waveclear": 1,
+  "durability": 0.25,
+  "sustain": 1,
+  "escape": 3,
+  "dispel": 0,
+  "lateness": 0.36,
+  "origin": "override"
+ },
+ "18": {
+  "dmg": {
+   "phys": 0.75,
+   "mag": 0.25,
+   "pure": 0
+  },
+  "control": 3.63,
+  "hardSeconds": 1.75,
+  "controlParts": [
+   {
+    "ability": "Storm Hammer",
+    "type": "stun",
+    "dur": 1.75,
+    "aoe": true,
+    "bkb": false,
+    "value": 3.18
+   },
+   {
+    "ability": "God's Strength",
+    "type": "slow",
+    "dur": 30,
+    "aoe": false,
+    "bkb": false,
+    "value": 0.45
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 2,
+  "save": 0,
+  "push": 0,
+  "waveclear": 1,
+  "durability": 2.24,
+  "sustain": 0,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": 0.39,
+  "origin": "auto"
+ },
+ "19": {
+  "dmg": {
+   "phys": 0.73,
+   "mag": 0.27,
+   "pure": 0
+  },
+  "control": 0.55,
+  "hardSeconds": 0.3,
+  "controlParts": [
+   {
+    "ability": "Avalanche",
+    "type": "stun",
+    "dur": 0.3,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.55
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 2,
+  "save": 0,
+  "push": 2,
+  "waveclear": 3,
+  "durability": 2.37,
+  "sustain": 0,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": -0.13,
+  "origin": "auto"
+ },
+ "20": {
+  "dmg": {
+   "phys": 0.22,
+   "mag": 0.78,
+   "pure": 0
+  },
+  "control": 1.4,
+  "hardSeconds": 1,
+  "controlParts": [
+   {
+    "ability": "Magic Missile",
+    "type": "stun",
+    "dur": 1,
+    "aoe": false,
+    "bkb": false,
+    "value": 1.4
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 2,
+  "save": 2,
+  "push": 0,
+  "waveclear": 1,
+  "durability": 0.61,
+  "sustain": 0,
+  "escape": 1,
+  "dispel": 0,
+  "lateness": -0.19,
+  "origin": "override"
+ },
+ "21": {
+  "dmg": {
+   "phys": 0.67,
+   "mag": 0.33,
+   "pure": 0
+  },
+  "control": 1.39,
+  "hardSeconds": 0.6,
+  "controlParts": [
+   {
+    "ability": "Shackleshot",
+    "type": "stun",
+    "dur": 0.6,
+    "aoe": false,
+    "bkb": false,
+    "value": 0.84
+   },
+   {
+    "ability": "Powershot",
+    "type": "slow",
+    "dur": 3,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.55
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 0,
+  "push": 0,
+  "waveclear": 1,
+  "durability": 0.46,
+  "sustain": 0,
+  "escape": 1,
+  "dispel": 0,
+  "lateness": 0.2,
+  "origin": "auto"
+ },
+ "22": {
+  "dmg": {
+   "phys": 0.27,
+   "mag": 0.73,
+   "pure": 0
+  },
+  "control": 0.64,
+  "hardSeconds": 0.35,
+  "controlParts": [
+   {
+    "ability": "Lightning Bolt",
+    "type": "stun",
+    "dur": 0.35,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.64
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 0,
+  "push": 0,
+  "waveclear": 3,
+  "durability": 0.21,
+  "sustain": 0,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": 0.34,
+  "origin": "auto"
+ },
+ "23": {
+  "dmg": {
+   "phys": 0.62,
+   "mag": 0.38,
+   "pure": 0
+  },
+  "control": 3.72,
+  "hardSeconds": 2.6,
+  "controlParts": [
+   {
+    "ability": "Torrent",
+    "type": "stun",
+    "dur": 1.4,
+    "aoe": true,
+    "bkb": false,
+    "value": 2.55
+   },
+   {
+    "ability": "Ghostship",
+    "type": "stun",
+    "dur": 1.2,
+    "aoe": true,
+    "bkb": false,
+    "value": 1.17
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 2,
+  "save": 1,
+  "push": 0,
+  "waveclear": 3,
+  "durability": 1.74,
+  "sustain": 0,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": -0.06,
+  "origin": "override"
+ },
+ "25": {
+  "dmg": {
+   "phys": 0.27,
+   "mag": 0.73,
+   "pure": 0
+  },
+  "control": 4.37,
+  "hardSeconds": 2.4,
+  "controlParts": [
+   {
+    "ability": "Light Strike Array",
+    "type": "stun",
+    "dur": 2.4,
+    "aoe": true,
+    "bkb": false,
+    "value": 4.37
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 1,
+  "save": 0,
+  "push": 0,
+  "waveclear": 2,
+  "durability": 0.41,
+  "sustain": 0,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": 0.02,
+  "origin": "override"
+ },
+ "26": {
+  "dmg": {
+   "phys": 0.25,
+   "mag": 0.75,
+   "pure": 0
+  },
+  "control": 9,
+  "hardSeconds": 5.4,
+  "controlParts": [
+   {
+    "ability": "Earth Spike",
+    "type": "stun",
+    "dur": 2.2,
+    "aoe": true,
+    "bkb": false,
+    "value": 4
+   },
+   {
+    "ability": "Hex",
+    "type": "hex",
+    "dur": 3.2,
+    "aoe": false,
+    "bkb": false,
+    "value": 4.48
+   },
+   {
+    "ability": "Mana Drain",
+    "type": "slow",
+    "dur": 5,
+    "aoe": false,
+    "bkb": false,
+    "value": 0.52
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 2,
+  "save": 0,
+  "push": 0,
+  "waveclear": 2,
+  "durability": 0.27,
+  "sustain": 0,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": 0.25,
+  "origin": "auto"
+ },
+ "27": {
+  "dmg": {
+   "phys": 0.51,
+   "mag": 0.49,
+   "pure": 0
+  },
+  "control": 9.94,
+  "hardSeconds": 7.1,
+  "controlParts": [
+   {
+    "ability": "Hex",
+    "type": "hex",
+    "dur": 2.9,
+    "aoe": false,
+    "bkb": false,
+    "value": 4.06
+   },
+   {
+    "ability": "Shackles",
+    "type": "disable",
+    "dur": 4.2,
+    "aoe": false,
+    "bkb": false,
+    "value": 5.88
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 1.5,
+  "save": 0,
+  "push": 3,
+  "waveclear": 3,
+  "durability": 0.4,
+  "sustain": 0,
+  "escape": 0,
+  "dispel": 1,
+  "lateness": -0.02,
+  "origin": "override"
+ },
+ "28": {
+  "dmg": {
+   "phys": 1,
+   "mag": 0,
+   "pure": 0
+  },
+  "control": 3.39,
+  "hardSeconds": 0.8,
+  "controlParts": [
+   {
+    "ability": "Guardian Sprint",
+    "type": "slow",
+    "dur": 10,
+    "aoe": false,
+    "bkb": false,
+    "value": 0.6
+   },
+   {
+    "ability": "Slithereen Crush",
+    "type": "stun",
+    "dur": 0.8,
+    "aoe": true,
+    "bkb": false,
+    "value": 1.46
+   },
+   {
+    "ability": "Bash of the Deep",
+    "type": "bash",
+    "dur": 1,
+    "aoe": false,
+    "bkb": true,
+    "value": 1.33
+   }
+  ],
+  "bkbPierce": 0.89,
+  "initiation": 2,
+  "save": 0,
+  "push": 0,
+  "waveclear": 1,
+  "durability": 2.22,
+  "sustain": 1,
+  "escape": 1,
+  "dispel": 0,
+  "lateness": 0.33,
+  "origin": "auto"
+ },
+ "29": {
+  "dmg": {
+   "phys": 0.55,
+   "mag": 0.45,
+   "pure": 0
+  },
+  "control": 4,
+  "hardSeconds": 2.4,
+  "controlParts": [
+   {
+    "ability": "Ravage",
+    "type": "stun",
+    "dur": 2.4,
+    "aoe": true,
+    "bkb": false,
+    "value": 2.34
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 3,
+  "save": 0,
+  "push": 0,
+  "waveclear": 1,
+  "durability": 2.92,
+  "sustain": 0,
+  "escape": 0,
+  "dispel": 1,
+  "lateness": 0.2,
+  "origin": "override"
+ },
+ "30": {
+  "dmg": {
+   "phys": 0.19,
+   "mag": 0.46,
+   "pure": 0.35
+  },
+  "control": 1.4,
+  "hardSeconds": 1,
+  "controlParts": [
+   {
+    "ability": "Paralyzing Cask",
+    "type": "stun",
+    "dur": 1,
+    "aoe": false,
+    "bkb": false,
+    "value": 1.4
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 0,
+  "push": 0,
+  "waveclear": 2,
+  "durability": 0.14,
+  "sustain": 2,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": -0.04,
+  "origin": "auto"
+ },
+ "31": {
+  "dmg": {
+   "phys": 0.19,
+   "mag": 0.81,
+   "pure": 0
+  },
+  "control": 0.75,
+  "hardSeconds": 0,
+  "controlParts": [
+   {
+    "ability": "Frost Blast",
+    "type": "slow",
+    "dur": 4,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.45
+   },
+   {
+    "ability": "Chain Frost",
+    "type": "slow",
+    "dur": 2.5,
+    "aoe": false,
+    "bkb": false,
+    "value": 0.3
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 1.5,
+  "push": 0,
+  "waveclear": 1,
+  "durability": 0.12,
+  "sustain": 1,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": 0.23,
+  "origin": "auto"
+ },
+ "32": {
+  "dmg": {
+   "phys": 1,
+   "mag": 0,
+   "pure": 0
+  },
+  "control": 5.46,
+  "hardSeconds": 0,
+  "controlParts": [
+   {
+    "ability": "Smoke Screen",
+    "type": "silence",
+    "dur": 6,
+    "aoe": true,
+    "bkb": false,
+    "value": 5.46
+   },
+   {
+    "ability": "Blink Strike",
+    "type": "slow",
+    "dur": 1,
+    "aoe": false,
+    "bkb": true,
+    "value": 0
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 0,
+  "push": 0,
+  "waveclear": 0,
+  "durability": 0.13,
+  "sustain": 0,
+  "escape": 2,
+  "dispel": 0,
+  "lateness": 0.42,
+  "origin": "auto"
+ },
+ "33": {
+  "dmg": {
+   "phys": 0.36,
+   "mag": 0.36,
+   "pure": 0.27
+  },
+  "control": 5.16,
+  "hardSeconds": 4.9,
+  "controlParts": [
+   {
+    "ability": "Malefice",
+    "type": "stun",
+    "dur": 0.9,
+    "aoe": false,
+    "bkb": false,
+    "value": 1.26
+   },
+   {
+    "ability": "Black Hole",
+    "type": "disable",
+    "dur": 4,
+    "aoe": true,
+    "bkb": true,
+    "value": 3.9
+   }
+  ],
+  "bkbPierce": 2.6,
+  "initiation": 3,
+  "save": 0,
+  "push": 2,
+  "waveclear": 3,
+  "durability": 0.54,
+  "sustain": 1,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": -0.1,
+  "origin": "override"
+ },
+ "34": {
+  "dmg": {
+   "phys": 0.36,
+   "mag": 0.43,
+   "pure": 0.21
+  },
+  "control": 0,
+  "hardSeconds": 0,
+  "controlParts": [],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 0,
+  "push": 2,
+  "waveclear": 3,
+  "durability": 0.36,
+  "sustain": 0,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": -0.15,
+  "origin": "auto"
+ },
+ "35": {
+  "dmg": {
+   "phys": 0.67,
+   "mag": 0.33,
+   "pure": 0
+  },
+  "control": 2.2,
+  "hardSeconds": 1,
+  "controlParts": [
+   {
+    "ability": "Shrapnel",
+    "type": "slow",
+    "dur": 2,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.2
+   },
+   {
+    "ability": "Take Aim",
+    "type": "slow",
+    "dur": 3,
+    "aoe": false,
+    "bkb": false,
+    "value": 0.6
+   },
+   {
+    "ability": "Assassinate",
+    "type": "stun",
+    "dur": 1,
+    "aoe": false,
+    "bkb": false,
+    "value": 1.4
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 0,
+  "push": 0,
+  "waveclear": 1,
+  "durability": 0.15,
+  "sustain": 0,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": -0.3,
+  "origin": "auto"
+ },
+ "36": {
+  "dmg": {
+   "phys": 0.32,
+   "mag": 0.68,
+   "pure": 0
+  },
+  "control": 1.52,
+  "hardSeconds": 1.5,
+  "controlParts": [
+   {
+    "ability": "Ghost Shroud",
+    "type": "slow",
+    "dur": 4.5,
+    "aoe": false,
+    "bkb": false,
+    "value": 0.39
+   },
+   {
+    "ability": "Reaper's Scythe",
+    "type": "stun",
+    "dur": 1.5,
+    "aoe": false,
+    "bkb": false,
+    "value": 1.13
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 0,
+  "push": 0,
+  "waveclear": 2,
+  "durability": 0.89,
+  "sustain": 3,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": -0.11,
+  "origin": "auto"
+ },
+ "37": {
+  "dmg": {
+   "phys": 0.33,
+   "mag": 0.67,
+   "pure": 0
+  },
+  "control": 0.85,
+  "hardSeconds": 0.8,
+  "controlParts": [
+   {
+    "ability": "Upheaval",
+    "type": "slow",
+    "dur": 1,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.07
+   },
+   {
+    "ability": "Chaotic Offering",
+    "type": "stun",
+    "dur": 0.8,
+    "aoe": true,
+    "bkb": true,
+    "value": 0.78
+   }
+  ],
+  "bkbPierce": 0.52,
+  "initiation": 2,
+  "save": 0.75,
+  "push": 0,
+  "waveclear": 2,
+  "durability": 0.47,
+  "sustain": 1,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": -0.01,
+  "origin": "auto"
+ },
+ "38": {
+  "dmg": {
+   "phys": 0.36,
+   "mag": 0.64,
+   "pure": 0
+  },
+  "control": 5.13,
+  "hardSeconds": 5,
+  "controlParts": [
+   {
+    "ability": "Summon Razorback",
+    "type": "slow",
+    "dur": 60,
+    "aoe": false,
+    "bkb": false,
+    "value": 0.45
+   },
+   {
+    "ability": "Summon Raptors",
+    "type": "root",
+    "dur": 1,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.78
+   },
+   {
+    "ability": "Primal Roar",
+    "type": "stun",
+    "dur": 4,
+    "aoe": true,
+    "bkb": true,
+    "value": 3.9
+   }
+  ],
+  "bkbPierce": 2.6,
+  "initiation": 3,
+  "save": 0,
+  "push": 0,
+  "waveclear": 3,
+  "durability": 2.06,
+  "sustain": 0,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": -0.6,
+  "origin": "auto"
+ },
+ "39": {
+  "dmg": {
+   "phys": 0.32,
+   "mag": 0.39,
+   "pure": 0.29
+  },
+  "control": 0.6,
+  "hardSeconds": 0,
+  "controlParts": [
+   {
+    "ability": "Shadow Strike",
+    "type": "slow",
+    "dur": 16,
+    "aoe": false,
+    "bkb": false,
+    "value": 0.6
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 0,
+  "push": 0,
+  "waveclear": 1,
+  "durability": 0.39,
+  "sustain": 1,
+  "escape": 3,
+  "dispel": 0,
+  "lateness": 0.24,
+  "origin": "auto"
+ },
+ "40": {
+  "dmg": {
+   "phys": 0.36,
+   "mag": 0.64,
+   "pure": 0
+  },
+  "control": 0.72,
+  "hardSeconds": 0,
+  "controlParts": [
+   {
+    "ability": "Venomous Gale",
+    "type": "slow",
+    "dur": 15,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.6
+   },
+   {
+    "ability": "Noxious Plague",
+    "type": "slow",
+    "dur": 1,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.12
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 1,
+  "save": 0,
+  "push": 1,
+  "waveclear": 2.5,
+  "durability": 0.17,
+  "sustain": 1,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": -0.33,
+  "origin": "auto"
+ },
+ "41": {
+  "dmg": {
+   "phys": 0.6,
+   "mag": 0.4,
+   "pure": 0
+  },
+  "control": 5.3,
+  "hardSeconds": 4.75,
+  "controlParts": [
+   {
+    "ability": "Time Dilation",
+    "type": "slow",
+    "dur": 10,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.19
+   },
+   {
+    "ability": "Time Lock",
+    "type": "bash",
+    "dur": 0.5,
+    "aoe": false,
+    "bkb": true,
+    "value": 0.48
+   },
+   {
+    "ability": "Chronosphere",
+    "type": "disable",
+    "dur": 4.75,
+    "aoe": true,
+    "bkb": true,
+    "value": 4.63
+   }
+  ],
+  "bkbPierce": 3,
+  "initiation": 3,
+  "save": 0,
+  "push": 0,
+  "waveclear": 1,
+  "durability": 1.22,
+  "sustain": 0,
+  "escape": 1,
+  "dispel": 0,
+  "lateness": 0.79,
+  "origin": "auto"
+ },
+ "42": {
+  "dmg": {
+   "phys": 0.8,
+   "mag": 0.2,
+   "pure": 0
+  },
+  "control": 2.24,
+  "hardSeconds": 1.6,
+  "controlParts": [
+   {
+    "ability": "Wraithfire Blast",
+    "type": "stun",
+    "dur": 1.6,
+    "aoe": false,
+    "bkb": false,
+    "value": 2.24
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 1.5,
+  "save": 0,
+  "push": 0,
+  "waveclear": 0,
+  "durability": 2.56,
+  "sustain": 2,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": 0.1,
+  "origin": "auto"
+ },
+ "43": {
+  "dmg": {
+   "phys": 0.64,
+   "mag": 0.36,
+   "pure": 0
+  },
+  "control": 3,
+  "hardSeconds": 0,
+  "controlParts": [
+   {
+    "ability": "Silence",
+    "type": "silence",
+    "dur": 5,
+    "aoe": true,
+    "bkb": false,
+    "value": 4.55
+   },
+   {
+    "ability": "Exorcism",
+    "type": "root",
+    "dur": 1.5,
+    "aoe": true,
+    "bkb": true,
+    "value": 0.88
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 2,
+  "save": 0,
+  "push": 3,
+  "waveclear": 3,
+  "durability": 0.85,
+  "sustain": 2,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": 0.13,
+  "origin": "override"
+ },
+ "44": {
+  "dmg": {
+   "phys": 1,
+   "mag": 0,
+   "pure": 0
+  },
+  "control": 0.52,
+  "hardSeconds": 0,
+  "controlParts": [
+   {
+    "ability": "Stifling Dagger",
+    "type": "slow",
+    "dur": 3,
+    "aoe": false,
+    "bkb": false,
+    "value": 0.52
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 0,
+  "push": 0,
+  "waveclear": 0,
+  "durability": 0.32,
+  "sustain": 0,
+  "escape": 1,
+  "dispel": 0,
+  "lateness": 0.86,
+  "origin": "auto"
+ },
+ "45": {
+  "dmg": {
+   "phys": 0.29,
+   "mag": 0.71,
+   "pure": 0
+  },
+  "control": 1.5,
+  "hardSeconds": 0,
+  "controlParts": [
+   {
+    "ability": "Decrepify",
+    "type": "cyclone",
+    "dur": 3.5,
+    "aoe": false,
+    "bkb": false,
+    "value": 2.94
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 1,
+  "push": 2,
+  "waveclear": 3,
+  "durability": 0.09,
+  "sustain": 2,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": -0.46,
+  "origin": "override"
+ },
+ "46": {
+  "dmg": {
+   "phys": 0.67,
+   "mag": 0.2,
+   "pure": 0.13
+  },
+  "control": 0.09,
+  "hardSeconds": 0,
+  "controlParts": [
+   {
+    "ability": "Psionic Trap",
+    "type": "slow",
+    "dur": 1,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.09
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 0,
+  "push": 0,
+  "waveclear": 2,
+  "durability": 0.5,
+  "sustain": 1,
+  "escape": 1,
+  "dispel": 0,
+  "lateness": -0.13,
+  "origin": "auto"
+ },
+ "47": {
+  "dmg": {
+   "phys": 0.4,
+   "mag": 0.6,
+   "pure": 0
+  },
+  "control": 1.32,
+  "hardSeconds": 0,
+  "controlParts": [
+   {
+    "ability": "Poison Attack",
+    "type": "slow",
+    "dur": 4,
+    "aoe": false,
+    "bkb": false,
+    "value": 0.12
+   },
+   {
+    "ability": "Nethertoxin",
+    "type": "slow",
+    "dur": 8,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.6
+   },
+   {
+    "ability": "Viper Strike",
+    "type": "slow",
+    "dur": 6,
+    "aoe": false,
+    "bkb": true,
+    "value": 0.6
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 1,
+  "save": 0,
+  "push": 0,
+  "waveclear": 1,
+  "durability": 1.54,
+  "sustain": 1,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": -0.2,
+  "origin": "auto"
+ },
+ "48": {
+  "dmg": {
+   "phys": 0.77,
+   "mag": 0.23,
+   "pure": 0
+  },
+  "control": 0.84,
+  "hardSeconds": 0.6,
+  "controlParts": [
+   {
+    "ability": "Lucent Beam",
+    "type": "stun",
+    "dur": 0.6,
+    "aoe": false,
+    "bkb": false,
+    "value": 0.84
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 0,
+  "push": 1,
+  "waveclear": 1.5,
+  "durability": 0.48,
+  "sustain": 0,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": -0.09,
+  "origin": "auto"
+ },
+ "49": {
+  "dmg": {
+   "phys": 0.4,
+   "mag": 0.6,
+   "pure": 0
+  },
+  "control": 3.5,
+  "hardSeconds": 2.4,
+  "controlParts": [
+   {
+    "ability": "Breathe Fire",
+    "type": "root",
+    "dur": 1.5,
+    "aoe": true,
+    "bkb": false,
+    "value": 1.64
+   },
+   {
+    "ability": "Dragon Tail",
+    "type": "stun",
+    "dur": 2.4,
+    "aoe": true,
+    "bkb": false,
+    "value": 4.37
+   },
+   {
+    "ability": "Elder Dragon Form",
+    "type": "slow",
+    "dur": 60,
+    "aoe": true,
+    "bkb": true,
+    "value": 0.59
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 2,
+  "save": 0,
+  "push": 3,
+  "waveclear": 3,
+  "durability": 2.08,
+  "sustain": 1,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": 0.15,
+  "origin": "override"
+ },
+ "50": {
+  "dmg": {
+   "phys": 1,
+   "mag": 0,
+   "pure": 0
+  },
+  "control": 1.5,
+  "hardSeconds": 1,
+  "controlParts": [
+   {
+    "ability": "Poison Touch",
+    "type": "slow",
+    "dur": 8,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.6
+   },
+   {
+    "ability": "Nothl Projection",
+    "type": "hex",
+    "dur": 5,
+    "aoe": false,
+    "bkb": false,
+    "value": 3.87
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 3,
+  "push": 0,
+  "waveclear": 1,
+  "durability": 0.31,
+  "sustain": 3,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": -0.35,
+  "origin": "override"
+ },
+ "51": {
+  "dmg": {
+   "phys": 0.18,
+   "mag": 0.82,
+   "pure": 0
+  },
+  "control": 6.5,
+  "hardSeconds": 5,
+  "controlParts": [
+   {
+    "ability": "Power Cogs",
+    "type": "disable",
+    "dur": 1.5,
+    "aoe": true,
+    "bkb": true,
+    "value": 2.73
+   },
+   {
+    "ability": "Rocket Flare",
+    "type": "slow",
+    "dur": 0.4,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.18
+   },
+   {
+    "ability": "Hookshot",
+    "type": "stun",
+    "dur": 1.6,
+    "aoe": true,
+    "bkb": true,
+    "value": 2.08
+   }
+  ],
+  "bkbPierce": 1,
+  "initiation": 3,
+  "save": 0,
+  "push": 0,
+  "waveclear": 3,
+  "durability": 1.6,
+  "sustain": 1,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": -0.07,
+  "origin": "override"
+ },
+ "52": {
+  "dmg": {
+   "phys": 0.27,
+   "mag": 0.57,
+   "pure": 0.16
+  },
+  "control": 3.5,
+  "hardSeconds": 1.7,
+  "controlParts": [
+   {
+    "ability": "Split Earth",
+    "type": "stun",
+    "dur": 1.7,
+    "aoe": true,
+    "bkb": false,
+    "value": 3.09
+   },
+   {
+    "ability": "Lightning Storm",
+    "type": "slow",
+    "dur": 1.2,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.41
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 2,
+  "save": 0,
+  "push": 3,
+  "waveclear": 3,
+  "durability": 0.52,
+  "sustain": 0,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": -0.16,
+  "origin": "auto"
+ },
+ "53": {
+  "dmg": {
+   "phys": 0.44,
+   "mag": 0.56,
+   "pure": 0
+  },
+  "control": 2,
+  "hardSeconds": 0,
+  "controlParts": [
+   {
+    "ability": "Sprout",
+    "type": "disable",
+    "dur": 4,
+    "aoe": true,
+    "bkb": false,
+    "value": 7.28
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 0.5,
+  "save": 0,
+  "push": 3,
+  "waveclear": 3,
+  "durability": 0.45,
+  "sustain": 0,
+  "escape": 1,
+  "dispel": 0,
+  "lateness": -0.53,
+  "origin": "override"
+ },
+ "54": {
+  "dmg": {
+   "phys": 0.73,
+   "mag": 0.27,
+   "pure": 0
+  },
+  "control": 0.27,
+  "hardSeconds": 0,
+  "controlParts": [
+   {
+    "ability": "Open Wounds",
+    "type": "slow",
+    "dur": 7,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.27
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 0,
+  "push": 0,
+  "waveclear": 1,
+  "durability": 1.79,
+  "sustain": 3,
+  "escape": 1,
+  "dispel": 0,
+  "lateness": 0.33,
+  "origin": "auto"
+ },
+ "55": {
+  "dmg": {
+   "phys": 0.33,
+   "mag": 0.67,
+   "pure": 0
+  },
+  "control": 3.5,
+  "hardSeconds": 1,
+  "controlParts": [
+   {
+    "ability": "Wall of Replica",
+    "type": "slow",
+    "dur": 1,
+    "aoe": true,
+    "bkb": true,
+    "value": 0.1
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 3,
+  "save": 0.75,
+  "push": 0,
+  "waveclear": 2,
+  "durability": 0.69,
+  "sustain": 1,
+  "escape": 1,
+  "dispel": 0,
+  "lateness": 0.13,
+  "origin": "override"
+ },
+ "56": {
+  "dmg": {
+   "phys": 1,
+   "mag": 0,
+   "pure": 0
+  },
+  "control": 0,
+  "hardSeconds": 0,
+  "controlParts": [],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 0,
+  "push": 1,
+  "waveclear": 0.5,
+  "durability": 0.08,
+  "sustain": 1,
+  "escape": 3,
+  "dispel": 0,
+  "lateness": 0.31,
+  "origin": "auto"
+ },
+ "57": {
+  "dmg": {
+   "phys": 0.5,
+   "mag": 0,
+   "pure": 0.5
+  },
+  "control": 0.05,
+  "hardSeconds": 0,
+  "controlParts": [
+   {
+    "ability": "Hammer of Purity",
+    "type": "slow",
+    "dur": 0.2,
+    "aoe": false,
+    "bkb": true,
+    "value": 0.05
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 3,
+  "push": 0,
+  "waveclear": 0,
+  "durability": 1.54,
+  "sustain": 2,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": -0.15,
+  "origin": "override"
+ },
+ "58": {
+  "dmg": {
+   "phys": 0.5,
+   "mag": 0,
+   "pure": 0.5
+  },
+  "control": 0.6,
+  "hardSeconds": 0,
+  "controlParts": [
+   {
+    "ability": "Enchant",
+    "type": "slow",
+    "dur": 5,
+    "aoe": false,
+    "bkb": false,
+    "value": 0.6
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 0,
+  "push": 2,
+  "waveclear": 1,
+  "durability": 0.66,
+  "sustain": 1,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": -0.48,
+  "origin": "auto"
+ },
+ "59": {
+  "dmg": {
+   "phys": 0.46,
+   "mag": 0.54,
+   "pure": 0
+  },
+  "control": 1.51,
+  "hardSeconds": 0,
+  "controlParts": [
+   {
+    "ability": "Inner Fire",
+    "type": "silence",
+    "dur": 1,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.91
+   },
+   {
+    "ability": "Life Break",
+    "type": "slow",
+    "dur": 5,
+    "aoe": false,
+    "bkb": true,
+    "value": 0.6
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 1,
+  "save": 0.75,
+  "push": 0,
+  "waveclear": 1,
+  "durability": 2.17,
+  "sustain": 3,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": -0.15,
+  "origin": "auto"
+ },
+ "60": {
+  "dmg": {
+   "phys": 0.64,
+   "mag": 0.36,
+   "pure": 0
+  },
+  "control": 2.31,
+  "hardSeconds": 1,
+  "controlParts": [
+   {
+    "ability": "Void",
+    "type": "stun",
+    "dur": 1,
+    "aoe": false,
+    "bkb": false,
+    "value": 1.4
+   },
+   {
+    "ability": "Crippling Fear",
+    "type": "silence",
+    "dur": 1,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.91
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 2,
+  "save": 0,
+  "push": 0,
+  "waveclear": 1,
+  "durability": 2.15,
+  "sustain": 1,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": 0.41,
+  "origin": "auto"
+ },
+ "61": {
+  "dmg": {
+   "phys": 0.67,
+   "mag": 0.33,
+   "pure": 0
+  },
+  "control": 0.06,
+  "hardSeconds": 0,
+  "controlParts": [
+   {
+    "ability": "Spawn Spiderlings",
+    "type": "slow",
+    "dur": 4,
+    "aoe": false,
+    "bkb": false,
+    "value": 0.06
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 0,
+  "push": 3,
+  "waveclear": 2.5,
+  "durability": 0.65,
+  "sustain": 0,
+  "escape": 3,
+  "dispel": 0,
+  "lateness": -0.47,
+  "origin": "auto"
+ },
+ "62": {
+  "dmg": {
+   "phys": 0.67,
+   "mag": 0.33,
+   "pure": 0
+  },
+  "control": 2.24,
+  "hardSeconds": 1.6,
+  "controlParts": [
+   {
+    "ability": "Shuriken Toss",
+    "type": "slow",
+    "dur": 0.35,
+    "aoe": true,
+    "bkb": false,
+    "value": 0
+   },
+   {
+    "ability": "Shadow Walk",
+    "type": "stun",
+    "dur": 1.6,
+    "aoe": false,
+    "bkb": false,
+    "value": 2.24
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 0,
+  "push": 0,
+  "waveclear": 1,
+  "durability": 0.74,
+  "sustain": 0,
+  "escape": 2,
+  "dispel": 0,
+  "lateness": -0.33,
+  "origin": "auto"
+ },
+ "63": {
+  "dmg": {
+   "phys": 0.83,
+   "mag": 0.17,
+   "pure": 0
+  },
+  "control": 0,
+  "hardSeconds": 0,
+  "controlParts": [],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 0,
+  "push": 0,
+  "waveclear": 2,
+  "durability": 0.03,
+  "sustain": 0,
+  "escape": 3,
+  "dispel": 0,
+  "lateness": 0.26,
+  "origin": "auto"
+ },
+ "64": {
+  "dmg": {
+   "phys": 0.13,
+   "mag": 0.87,
+   "pure": 0
+  },
+  "control": 5.36,
+  "hardSeconds": 2,
+  "controlParts": [
+   {
+    "ability": "Dual Breath",
+    "type": "slow",
+    "dur": 5,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.6
+   },
+   {
+    "ability": "Ice Path",
+    "type": "stun",
+    "dur": 2,
+    "aoe": true,
+    "bkb": false,
+    "value": 3.64
+   },
+   {
+    "ability": "Liquid Fire",
+    "type": "slow",
+    "dur": 5,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.6
+   },
+   {
+    "ability": "Liquid Frost",
+    "type": "slow",
+    "dur": 5,
+    "aoe": false,
+    "bkb": false,
+    "value": 0.52
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 2,
+  "save": 0,
+  "push": 2,
+  "waveclear": 3,
+  "durability": 0.8,
+  "sustain": 0,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": 0,
+  "origin": "auto"
+ },
+ "65": {
+  "dmg": {
+   "phys": 0.18,
+   "mag": 0.82,
+   "pure": 0
+  },
+  "control": 2.63,
+  "hardSeconds": 3.25,
+  "controlParts": [
+   {
+    "ability": "Sticky Napalm",
+    "type": "slow",
+    "dur": 6,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.08
+   },
+   {
+    "ability": "Flamebreak",
+    "type": "slow",
+    "dur": 1,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.11
+   },
+   {
+    "ability": "Flaming Lasso",
+    "type": "disable",
+    "dur": 3.25,
+    "aoe": false,
+    "bkb": true,
+    "value": 2.44
+   }
+  ],
+  "bkbPierce": 1.63,
+  "initiation": 3,
+  "save": 0,
+  "push": 0,
+  "waveclear": 3,
+  "durability": 0.87,
+  "sustain": 0,
+  "escape": 1,
+  "dispel": 0,
+  "lateness": -0.29,
+  "origin": "auto"
+ },
+ "66": {
+  "dmg": {
+   "phys": 0.5,
+   "mag": 0.2,
+   "pure": 0.3
+  },
+  "control": 0.66,
+  "hardSeconds": 0,
+  "controlParts": [
+   {
+    "ability": "Penitence",
+    "type": "slow",
+    "dur": 8,
+    "aoe": false,
+    "bkb": false,
+    "value": 0.6
+   },
+   {
+    "ability": "Hand of God",
+    "type": "slow",
+    "dur": 1,
+    "aoe": false,
+    "bkb": false,
+    "value": 0.06
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 2.25,
+  "push": 2,
+  "waveclear": 1,
+  "durability": 0.3,
+  "sustain": 3,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": -0.71,
+  "origin": "override"
+ },
+ "67": {
+  "dmg": {
+   "phys": 0.6,
+   "mag": 0.15,
+   "pure": 0.25
+  },
+  "control": 0.09,
+  "hardSeconds": 0,
+  "controlParts": [
+   {
+    "ability": "Spectral Dagger",
+    "type": "slow",
+    "dur": 1,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.09
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 0,
+  "push": 0,
+  "waveclear": 1,
+  "durability": 1.15,
+  "sustain": 0,
+  "escape": 1,
+  "dispel": 0,
+  "lateness": 0.86,
+  "origin": "override"
+ },
+ "68": {
+  "dmg": {
+   "phys": 0.18,
+   "mag": 0.82,
+   "pure": 0
+  },
+  "control": 4.77,
+  "hardSeconds": 3,
+  "controlParts": [
+   {
+    "ability": "Cold Feet",
+    "type": "disable",
+    "dur": 3,
+    "aoe": false,
+    "bkb": false,
+    "value": 4.2
+   },
+   {
+    "ability": "Ice Vortex",
+    "type": "slow",
+    "dur": 12,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.22
+   },
+   {
+    "ability": "Chilling Touch",
+    "type": "slow",
+    "dur": 1,
+    "aoe": false,
+    "bkb": false,
+    "value": 0.35
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 0,
+  "push": 0,
+  "waveclear": 2,
+  "durability": 0.04,
+  "sustain": 1,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": 0.19,
+  "origin": "auto"
+ },
+ "69": {
+  "dmg": {
+   "phys": 0.36,
+   "mag": 0.36,
+   "pure": 0.27
+  },
+  "control": 3.17,
+  "hardSeconds": 0.66,
+  "controlParts": [
+   {
+    "ability": "Infernal Blade",
+    "type": "stun",
+    "dur": 0.66,
+    "aoe": false,
+    "bkb": false,
+    "value": 0.92
+   },
+   {
+    "ability": "Doom",
+    "type": "silence",
+    "dur": 16,
+    "aoe": false,
+    "bkb": true,
+    "value": 2.25
+   }
+  ],
+  "bkbPierce": 1.5,
+  "initiation": 2,
+  "save": 0.75,
+  "push": 0,
+  "waveclear": 1,
+  "durability": 2.29,
+  "sustain": 2,
+  "escape": 0,
+  "dispel": 2,
+  "lateness": 0.53,
+  "origin": "auto"
+ },
+ "70": {
+  "dmg": {
+   "phys": 0.8,
+   "mag": 0.2,
+   "pure": 0
+  },
+  "control": 1.12,
+  "hardSeconds": 0,
+  "controlParts": [
+   {
+    "ability": "Earthshock",
+    "type": "slow",
+    "dur": 4,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.6
+   },
+   {
+    "ability": "Overpower",
+    "type": "slow",
+    "dur": 20,
+    "aoe": false,
+    "bkb": false,
+    "value": 0.52
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 0,
+  "push": 0,
+  "waveclear": 1,
+  "durability": 1.32,
+  "sustain": 0,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": 0.58,
+  "origin": "auto"
+ },
+ "71": {
+  "dmg": {
+   "phys": 0.44,
+   "mag": 0.56,
+   "pure": 0
+  },
+  "control": 5.02,
+  "hardSeconds": 2.2,
+  "controlParts": [
+   {
+    "ability": "Charge of Darkness",
+    "type": "stun",
+    "dur": 2.2,
+    "aoe": true,
+    "bkb": false,
+    "value": 4
+   },
+   {
+    "ability": "Greater Bash",
+    "type": "bash",
+    "dur": 1.5,
+    "aoe": false,
+    "bkb": true,
+    "value": 1.02
+   }
+  ],
+  "bkbPierce": 0.68,
+  "initiation": 2.5,
+  "save": 0,
+  "push": 0,
+  "waveclear": 0,
+  "durability": 2.3,
+  "sustain": 0,
+  "escape": 1,
+  "dispel": 0,
+  "lateness": 0.35,
+  "origin": "override"
+ },
+ "72": {
+  "dmg": {
+   "phys": 0.53,
+   "mag": 0.47,
+   "pure": 0
+  },
+  "control": 3.54,
+  "hardSeconds": 2.5,
+  "controlParts": [
+   {
+    "ability": "Homing Missile",
+    "type": "stun",
+    "dur": 2.5,
+    "aoe": false,
+    "bkb": false,
+    "value": 3.5
+   },
+   {
+    "ability": "Call Down",
+    "type": "slow",
+    "dur": 4,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.04
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 0,
+  "push": 0,
+  "waveclear": 3,
+  "durability": 0.73,
+  "sustain": 0,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": 0.19,
+  "origin": "auto"
+ },
+ "73": {
+  "dmg": {
+   "phys": 1,
+   "mag": 0,
+   "pure": 0
+  },
+  "control": 1.73,
+  "hardSeconds": 1,
+  "controlParts": [
+   {
+    "ability": "Unstable Concoction",
+    "type": "stun",
+    "dur": 1,
+    "aoe": true,
+    "bkb": false,
+    "value": 1.73
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 2,
+  "save": 0,
+  "push": 0,
+  "waveclear": 2,
+  "durability": 1.97,
+  "sustain": 1,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": -0.07,
+  "origin": "auto"
+ },
+ "74": {
+  "dmg": {
+   "phys": 0.26,
+   "mag": 0.63,
+   "pure": 0.11
+  },
+  "control": 7.61,
+  "hardSeconds": 4.3,
+  "controlParts": [
+   {
+    "ability": "Cold Snap",
+    "type": "disable",
+    "dur": 1.5,
+    "aoe": false,
+    "bkb": false,
+    "value": 1.88
+   },
+   {
+    "ability": "Ghost Walk",
+    "type": "slow",
+    "dur": 50,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.6
+   },
+   {
+    "ability": "Tornado",
+    "type": "cyclone",
+    "dur": 2.8,
+    "aoe": true,
+    "bkb": false,
+    "value": 2.3
+   },
+   {
+    "ability": "Ice Wall",
+    "type": "slow",
+    "dur": 2,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.22
+   },
+   {
+    "ability": "Deafening Blast",
+    "type": "disarm",
+    "dur": 5.5,
+    "aoe": true,
+    "bkb": false,
+    "value": 2.61
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 2,
+  "save": 0,
+  "push": 1,
+  "waveclear": 3,
+  "durability": 0.33,
+  "sustain": 3,
+  "escape": 1,
+  "dispel": 0,
+  "lateness": 0.15,
+  "origin": "override"
+ },
+ "75": {
+  "dmg": {
+   "phys": 0.4,
+   "mag": 0.6,
+   "pure": 0
+  },
+  "control": 6,
+  "hardSeconds": 0,
+  "controlParts": [
+   {
+    "ability": "Arcane Curse",
+    "type": "silence",
+    "dur": 6,
+    "aoe": true,
+    "bkb": false,
+    "value": 5.34
+   },
+   {
+    "ability": "Glaives of Wisdom",
+    "type": "silence",
+    "dur": 2.5,
+    "aoe": false,
+    "bkb": false,
+    "value": 1.25
+   },
+   {
+    "ability": "Last Word",
+    "type": "silence",
+    "dur": 6,
+    "aoe": false,
+    "bkb": false,
+    "value": 4.2
+   },
+   {
+    "ability": "Global Silence",
+    "type": "silence",
+    "dur": 6,
+    "aoe": false,
+    "bkb": true,
+    "value": 2.25
+   }
+  ],
+  "bkbPierce": 1.5,
+  "initiation": 2,
+  "save": 0,
+  "push": 0,
+  "waveclear": 1,
+  "durability": 0.16,
+  "sustain": 0,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": 0.28,
+  "origin": "override"
+ },
+ "76": {
+  "dmg": {
+   "phys": 0.42,
+   "mag": 0.42,
+   "pure": 0.17
+  },
+  "control": 4,
+  "hardSeconds": 5,
+  "controlParts": [
+   {
+    "ability": "Astral Imprisonment",
+    "type": "disable",
+    "dur": 4,
+    "aoe": true,
+    "bkb": false,
+    "value": 7.28
+   },
+   {
+    "ability": "Sanity's Eclipse",
+    "type": "root",
+    "dur": 1,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.59
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 2,
+  "save": 2.25,
+  "push": 0,
+  "waveclear": 2,
+  "durability": 0.78,
+  "sustain": 0,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": 0.55,
+  "origin": "override"
+ },
+ "77": {
+  "dmg": {
+   "phys": 1,
+   "mag": 0,
+   "pure": 0
+  },
+  "control": 1.76,
+  "hardSeconds": 1,
+  "controlParts": [
+   {
+    "ability": "Howl",
+    "type": "fear",
+    "dur": 1,
+    "aoe": true,
+    "bkb": false,
+    "value": 1.42
+   },
+   {
+    "ability": "Shapeshift",
+    "type": "slow",
+    "dur": 25,
+    "aoe": false,
+    "bkb": false,
+    "value": 0.34
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 2,
+  "save": 0,
+  "push": 3,
+  "waveclear": 1.5,
+  "durability": 1.7,
+  "sustain": 1,
+  "escape": 1,
+  "dispel": 0,
+  "lateness": -0.47,
+  "origin": "auto"
+ },
+ "78": {
+  "dmg": {
+   "phys": 0.5,
+   "mag": 0.5,
+   "pure": 0
+  },
+  "control": 1.2,
+  "hardSeconds": 0,
+  "controlParts": [
+   {
+    "ability": "Thunder Clap",
+    "type": "slow",
+    "dur": 4.75,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.6
+   },
+   {
+    "ability": "Cinder Brew",
+    "type": "slow",
+    "dur": 5,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.6
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 3,
+  "save": 0,
+  "push": 0,
+  "waveclear": 2,
+  "durability": 2.19,
+  "sustain": 0,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": 0.15,
+  "origin": "auto"
+ },
+ "79": {
+  "dmg": {
+   "phys": 0.29,
+   "mag": 0.71,
+   "pure": 0
+  },
+  "control": 2.62,
+  "hardSeconds": 2.75,
+  "controlParts": [
+   {
+    "ability": "Disruption",
+    "type": "cyclone",
+    "dur": 2.75,
+    "aoe": false,
+    "bkb": false,
+    "value": 2.02
+   },
+   {
+    "ability": "Demonic Purge",
+    "type": "slow",
+    "dur": 5,
+    "aoe": false,
+    "bkb": true,
+    "value": 0.6
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 1,
+  "save": 3,
+  "push": 0,
+  "waveclear": 1,
+  "durability": 0.7,
+  "sustain": 0,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": -0.09,
+  "origin": "auto"
+ },
+ "80": {
+  "dmg": {
+   "phys": 0.75,
+   "mag": 0.25,
+   "pure": 0
+  },
+  "control": 2.94,
+  "hardSeconds": 3.4,
+  "controlParts": [
+   {
+    "ability": "Entangle",
+    "type": "root",
+    "dur": 2.4,
+    "aoe": true,
+    "bkb": true,
+    "value": 2.49
+   },
+   {
+    "ability": "Summon Spirit Bear",
+    "type": "root",
+    "dur": 1,
+    "aoe": false,
+    "bkb": false,
+    "value": 0.45
+   }
+  ],
+  "bkbPierce": 1.66,
+  "initiation": 2,
+  "save": 0,
+  "push": 3,
+  "waveclear": 2.5,
+  "durability": 1.1,
+  "sustain": 3,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": -0.27,
+  "origin": "auto"
+ },
+ "81": {
+  "dmg": {
+   "phys": 0.8,
+   "mag": 0.2,
+   "pure": 0
+  },
+  "control": 1.4,
+  "hardSeconds": 1,
+  "controlParts": [
+   {
+    "ability": "Chaos Bolt",
+    "type": "stun",
+    "dur": 1,
+    "aoe": false,
+    "bkb": false,
+    "value": 1.4
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 1,
+  "save": 0,
+  "push": 2,
+  "waveclear": 1,
+  "durability": 2.18,
+  "sustain": 1,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": 0.19,
+  "origin": "auto"
+ },
+ "82": {
+  "dmg": {
+   "phys": 0.71,
+   "mag": 0.29,
+   "pure": 0
+  },
+  "control": 2.18,
+  "hardSeconds": 2,
+  "controlParts": [
+   {
+    "ability": "Earthbind",
+    "type": "root",
+    "dur": 2,
+    "aoe": true,
+    "bkb": false,
+    "value": 2.18
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 2,
+  "save": 0,
+  "push": 1,
+  "waveclear": 0.5,
+  "durability": 0.49,
+  "sustain": 2,
+  "escape": 2,
+  "dispel": 0,
+  "lateness": -0.2,
+  "origin": "override"
+ },
+ "83": {
+  "dmg": {
+   "phys": 0.22,
+   "mag": 0.78,
+   "pure": 0
+  },
+  "control": 4.7,
+  "hardSeconds": 6.5,
+  "controlParts": [
+   {
+    "ability": "Nature's Grasp",
+    "type": "slow",
+    "dur": 1,
+    "aoe": false,
+    "bkb": false,
+    "value": 0.13
+   },
+   {
+    "ability": "Leech Seed",
+    "type": "root",
+    "dur": 1.5,
+    "aoe": true,
+    "bkb": false,
+    "value": 1.64
+   },
+   {
+    "ability": "Overgrowth",
+    "type": "root",
+    "dur": 5,
+    "aoe": true,
+    "bkb": true,
+    "value": 2.93
+   }
+  ],
+  "bkbPierce": 1.95,
+  "initiation": 3,
+  "save": 1.5,
+  "push": 0,
+  "waveclear": 2,
+  "durability": 1.66,
+  "sustain": 2,
+  "escape": 1,
+  "dispel": 0,
+  "lateness": -0.39,
+  "origin": "override"
+ },
+ "84": {
+  "dmg": {
+   "phys": 0.29,
+   "mag": 0.71,
+   "pure": 0
+  },
+  "control": 2.28,
+  "hardSeconds": 1.2,
+  "controlParts": [
+   {
+    "ability": "Fireblast",
+    "type": "stun",
+    "dur": 1.2,
+    "aoe": false,
+    "bkb": false,
+    "value": 1.68
+   },
+   {
+    "ability": "Ignite",
+    "type": "slow",
+    "dur": 8,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.6
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 1,
+  "save": 0,
+  "push": 0,
+  "waveclear": 1,
+  "durability": 1.79,
+  "sustain": 0,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": 0.04,
+  "origin": "auto"
+ },
+ "85": {
+  "dmg": {
+   "phys": 0.36,
+   "mag": 0.64,
+   "pure": 0
+  },
+  "control": 0.23,
+  "hardSeconds": 0,
+  "controlParts": [
+   {
+    "ability": "Flesh Golem",
+    "type": "slow",
+    "dur": 3,
+    "aoe": false,
+    "bkb": false,
+    "value": 0.23
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 1,
+  "push": 0,
+  "waveclear": 2,
+  "durability": 1.63,
+  "sustain": 2,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": -0.16,
+  "origin": "override"
+ },
+ "86": {
+  "dmg": {
+   "phys": 0.5,
+   "mag": 0.5,
+   "pure": 0
+  },
+  "control": 2.73,
+  "hardSeconds": 1.5,
+  "controlParts": [
+   {
+    "ability": "Telekinesis",
+    "type": "stun",
+    "dur": 1.5,
+    "aoe": true,
+    "bkb": false,
+    "value": 2.73
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 1.5,
+  "save": 0,
+  "push": 0,
+  "waveclear": 1,
+  "durability": 0.26,
+  "sustain": 0,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": -0.36,
+  "origin": "override"
+ },
+ "87": {
+  "dmg": {
+   "phys": 0.22,
+   "mag": 0.78,
+   "pure": 0
+  },
+  "control": 5,
+  "hardSeconds": 2.5,
+  "controlParts": [
+   {
+    "ability": "Thunder Strike",
+    "type": "slow",
+    "dur": 0.3,
+    "aoe": true,
+    "bkb": false,
+    "value": 0
+   },
+   {
+    "ability": "Static Storm",
+    "type": "silence",
+    "dur": 6,
+    "aoe": true,
+    "bkb": false,
+    "value": 2.93
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 2,
+  "save": 0,
+  "push": 0,
+  "waveclear": 2,
+  "durability": 0.38,
+  "sustain": 0,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": 0.2,
+  "origin": "override"
+ },
+ "88": {
+  "dmg": {
+   "phys": 0.19,
+   "mag": 0.46,
+   "pure": 0.35
+  },
+  "control": 5.88,
+  "hardSeconds": 3.6,
+  "controlParts": [
+   {
+    "ability": "Impale",
+    "type": "stun",
+    "dur": 2,
+    "aoe": true,
+    "bkb": false,
+    "value": 3.64
+   },
+   {
+    "ability": "Spiked Carapace",
+    "type": "stun",
+    "dur": 1.6,
+    "aoe": false,
+    "bkb": false,
+    "value": 2.24
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 2.5,
+  "save": 0,
+  "push": 0,
+  "waveclear": 2,
+  "durability": 0.53,
+  "sustain": 0,
+  "escape": 1,
+  "dispel": 0,
+  "lateness": 0.06,
+  "origin": "override"
+ },
+ "89": {
+  "dmg": {
+   "phys": 0.8,
+   "mag": 0.2,
+   "pure": 0
+  },
+  "control": 5,
+  "hardSeconds": 8,
+  "controlParts": [
+   {
+    "ability": "Song of the Siren",
+    "type": "disable",
+    "dur": 1.5,
+    "aoe": true,
+    "bkb": false,
+    "value": 1.46
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 2,
+  "save": 0,
+  "push": 2,
+  "waveclear": 2,
+  "durability": 0.57,
+  "sustain": 0,
+  "escape": 1,
+  "dispel": 0,
+  "lateness": 0.34,
+  "origin": "override"
+ },
+ "90": {
+  "dmg": {
+   "phys": 0.29,
+   "mag": 0.71,
+   "pure": 0
+  },
+  "control": 0,
+  "hardSeconds": 0,
+  "controlParts": [],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 1.5,
+  "push": 0,
+  "waveclear": 2,
+  "durability": 0.18,
+  "sustain": 1,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": -0.55,
+  "origin": "override"
+ },
+ "91": {
+  "dmg": {
+   "phys": 0.5,
+   "mag": 0.5,
+   "pure": 0
+  },
+  "control": 0,
+  "hardSeconds": 0,
+  "controlParts": [],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 2.5,
+  "push": 0,
+  "waveclear": 1,
+  "durability": 0.79,
+  "sustain": 2,
+  "escape": 2,
+  "dispel": 0,
+  "lateness": -0.71,
+  "origin": "override"
+ },
+ "92": {
+  "dmg": {
+   "phys": 0.68,
+   "mag": 0.32,
+   "pure": 0
+  },
+  "control": 0.98,
+  "hardSeconds": 1,
+  "controlParts": [
+   {
+    "ability": "Summon Familiars",
+    "type": "stun",
+    "dur": 1,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.98
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 1,
+  "save": 0,
+  "push": 1,
+  "waveclear": 2.5,
+  "durability": 1.31,
+  "sustain": 1,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": -0.25,
+  "origin": "override"
+ },
+ "93": {
+  "dmg": {
+   "phys": 0.75,
+   "mag": 0.25,
+   "pure": 0
+  },
+  "control": 1.09,
+  "hardSeconds": 1,
+  "controlParts": [
+   {
+    "ability": "Pounce",
+    "type": "root",
+    "dur": 1,
+    "aoe": true,
+    "bkb": false,
+    "value": 1.09
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 1.5,
+  "save": 0,
+  "push": 0,
+  "waveclear": 2,
+  "durability": 0.19,
+  "sustain": 2,
+  "escape": 3,
+  "dispel": 0,
+  "lateness": 0.5,
+  "origin": "override"
+ },
+ "94": {
+  "dmg": {
+   "phys": 0.83,
+   "mag": 0.17,
+   "pure": 0
+  },
+  "control": 3.5,
+  "hardSeconds": 3,
+  "controlParts": [
+   {
+    "ability": "Gorgon's Grasp",
+    "type": "root",
+    "dur": 2,
+    "aoe": true,
+    "bkb": false,
+    "value": 2.01
+   },
+   {
+    "ability": "Stone Gaze",
+    "type": "stun",
+    "dur": 6,
+    "aoe": true,
+    "bkb": true,
+    "value": 5.85
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 3,
+  "save": 0,
+  "push": 0,
+  "waveclear": 2,
+  "durability": 0.6,
+  "sustain": 0,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": 0.36,
+  "origin": "override"
+ },
+ "95": {
+  "dmg": {
+   "phys": 0.71,
+   "mag": 0.29,
+   "pure": 0
+  },
+  "control": 1.48,
+  "hardSeconds": 1,
+  "controlParts": [
+   {
+    "ability": "Whirling Axes (Ranged)",
+    "type": "slow",
+    "dur": 4,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.07
+   },
+   {
+    "ability": "Berserker's Rage",
+    "type": "bash",
+    "dur": 2,
+    "aoe": false,
+    "bkb": true,
+    "value": 0.96
+   },
+   {
+    "ability": "Battle Trance",
+    "type": "root",
+    "dur": 1,
+    "aoe": false,
+    "bkb": false,
+    "value": 0.45
+   }
+  ],
+  "bkbPierce": 0.64,
+  "initiation": 0,
+  "save": 0.75,
+  "push": 2,
+  "waveclear": 3,
+  "durability": 1.11,
+  "sustain": 1,
+  "escape": 0,
+  "dispel": 2,
+  "lateness": 0.34,
+  "origin": "auto"
+ },
+ "96": {
+  "dmg": {
+   "phys": 0.36,
+   "mag": 0.64,
+   "pure": 0
+  },
+  "control": 4.02,
+  "hardSeconds": 2.2,
+  "controlParts": [
+   {
+    "ability": "Hoof Stomp",
+    "type": "stun",
+    "dur": 2.2,
+    "aoe": true,
+    "bkb": false,
+    "value": 4
+   },
+   {
+    "ability": "Stampede",
+    "type": "slow",
+    "dur": 3,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.02
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 3,
+  "save": 0,
+  "push": 0,
+  "waveclear": 3,
+  "durability": 2.98,
+  "sustain": 0,
+  "escape": 1,
+  "dispel": 0,
+  "lateness": 0.25,
+  "origin": "auto"
+ },
+ "97": {
+  "dmg": {
+   "phys": 0.22,
+   "mag": 0.78,
+   "pure": 0
+  },
+  "control": 4.61,
+  "hardSeconds": 3.5,
+  "controlParts": [
+   {
+    "ability": "Shockwave",
+    "type": "slow",
+    "dur": 2,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.6
+   },
+   {
+    "ability": "Skewer",
+    "type": "slow",
+    "dur": 3.25,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.6
+   },
+   {
+    "ability": "Reverse Polarity",
+    "type": "stun",
+    "dur": 3.5,
+    "aoe": true,
+    "bkb": true,
+    "value": 3.41
+   }
+  ],
+  "bkbPierce": 2.27,
+  "initiation": 3,
+  "save": 0,
+  "push": 0,
+  "waveclear": 3,
+  "durability": 0.92,
+  "sustain": 0,
+  "escape": 1,
+  "dispel": 0,
+  "lateness": -0.02,
+  "origin": "auto"
+ },
+ "98": {
+  "dmg": {
+   "phys": 0.19,
+   "mag": 0,
+   "pure": 0.81
+  },
+  "control": 0.01,
+  "hardSeconds": 0,
+  "controlParts": [
+   {
+    "ability": "Chakram",
+    "type": "slow",
+    "dur": 0.5,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.01
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 0,
+  "push": 0,
+  "waveclear": 3,
+  "durability": 2.25,
+  "sustain": 2,
+  "escape": 2,
+  "dispel": 0,
+  "lateness": -0.02,
+  "origin": "auto"
+ },
+ "99": {
+  "dmg": {
+   "phys": 1,
+   "mag": 0,
+   "pure": 0
+  },
+  "control": 0,
+  "hardSeconds": 0,
+  "controlParts": [],
+  "bkbPierce": 0,
+  "initiation": 1,
+  "save": 0,
+  "push": 0,
+  "waveclear": 1,
+  "durability": 2.61,
+  "sustain": 0,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": 0.41,
+  "origin": "auto"
+ },
+ "100": {
+  "dmg": {
+   "phys": 0.5,
+   "mag": 0.5,
+   "pure": 0
+  },
+  "control": 2.18,
+  "hardSeconds": 1.2,
+  "controlParts": [
+   {
+    "ability": "Snowball",
+    "type": "stun",
+    "dur": 1.2,
+    "aoe": true,
+    "bkb": false,
+    "value": 2.18
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 3,
+  "save": 1,
+  "push": 0,
+  "waveclear": 2,
+  "durability": 1.16,
+  "sustain": 0,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": -0.09,
+  "origin": "override"
+ },
+ "101": {
+  "dmg": {
+   "phys": 0.19,
+   "mag": 0.81,
+   "pure": 0
+  },
+  "control": 1.39,
+  "hardSeconds": 0,
+  "controlParts": [
+   {
+    "ability": "Arcane Bolt",
+    "type": "slow",
+    "dur": 1,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.14
+   },
+   {
+    "ability": "Concussive Shot",
+    "type": "slow",
+    "dur": 4,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.55
+   },
+   {
+    "ability": "Ancient Seal",
+    "type": "silence",
+    "dur": 1,
+    "aoe": false,
+    "bkb": false,
+    "value": 0.7
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 0,
+  "push": 0,
+  "waveclear": 3,
+  "durability": 0.05,
+  "sustain": 0,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": 0,
+  "origin": "auto"
+ },
+ "102": {
+  "dmg": {
+   "phys": 0.4,
+   "mag": 0.6,
+   "pure": 0
+  },
+  "control": 0,
+  "hardSeconds": 0,
+  "controlParts": [],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 2.5,
+  "push": 0,
+  "waveclear": 0,
+  "durability": 1.78,
+  "sustain": 2,
+  "escape": 0,
+  "dispel": 3,
+  "lateness": -0.28,
+  "origin": "override"
+ },
+ "103": {
+  "dmg": {
+   "phys": 0.44,
+   "mag": 0.56,
+   "pure": 0
+  },
+  "control": 6.21,
+  "hardSeconds": 4.4,
+  "controlParts": [
+   {
+    "ability": "Echo Stomp",
+    "type": "sleep",
+    "dur": 4.4,
+    "aoe": true,
+    "bkb": false,
+    "value": 5.61
+   },
+   {
+    "ability": "Earth Splitter",
+    "type": "slow",
+    "dur": 5,
+    "aoe": true,
+    "bkb": true,
+    "value": 0.6
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 2,
+  "save": 0,
+  "push": 0,
+  "waveclear": 3,
+  "durability": 1.53,
+  "sustain": 0,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": 0.05,
+  "origin": "auto"
+ },
+ "104": {
+  "dmg": {
+   "phys": 0.67,
+   "mag": 0.33,
+   "pure": 0
+  },
+  "control": 3.49,
+  "hardSeconds": 5,
+  "controlParts": [
+   {
+    "ability": "Overwhelming Odds",
+    "type": "slow",
+    "dur": 0.3,
+    "aoe": true,
+    "bkb": false,
+    "value": 0
+   },
+   {
+    "ability": "Duel",
+    "type": "taunt",
+    "dur": 5,
+    "aoe": false,
+    "bkb": true,
+    "value": 3.49
+   }
+  ],
+  "bkbPierce": 2.33,
+  "initiation": 2.5,
+  "save": 1.5,
+  "push": 0,
+  "waveclear": 1,
+  "durability": 1.49,
+  "sustain": 2,
+  "escape": 0,
+  "dispel": 3,
+  "lateness": 0.01,
+  "origin": "override"
+ },
+ "105": {
+  "dmg": {
+   "phys": 0.16,
+   "mag": 0.84,
+   "pure": 0
+  },
+  "control": 2.59,
+  "hardSeconds": 1.4,
+  "controlParts": [
+   {
+    "ability": "Sticky Bomb",
+    "type": "slow",
+    "dur": 3,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.6
+   },
+   {
+    "ability": "Blast Off!",
+    "type": "stun",
+    "dur": 1.4,
+    "aoe": true,
+    "bkb": false,
+    "value": 1.99
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 1.5,
+  "save": 0.75,
+  "push": 0,
+  "waveclear": 3,
+  "durability": 0.6,
+  "sustain": 1,
+  "escape": 0,
+  "dispel": 2,
+  "lateness": -0.03,
+  "origin": "override"
+ },
+ "106": {
+  "dmg": {
+   "phys": 0.42,
+   "mag": 0.58,
+   "pure": 0
+  },
+  "control": 3,
+  "hardSeconds": 2.75,
+  "controlParts": [
+   {
+    "ability": "Searing Chains",
+    "type": "root",
+    "dur": 2.75,
+    "aoe": true,
+    "bkb": false,
+    "value": 3
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 2,
+  "save": 0,
+  "push": 0,
+  "waveclear": 3,
+  "durability": 0.56,
+  "sustain": 0,
+  "escape": 3,
+  "dispel": 0,
+  "lateness": 0.02,
+  "origin": "override"
+ },
+ "107": {
+  "dmg": {
+   "phys": 0.16,
+   "mag": 0.84,
+   "pure": 0
+  },
+  "control": 2.24,
+  "hardSeconds": 0.9,
+  "controlParts": [
+   {
+    "ability": "Boulder Smash",
+    "type": "slow",
+    "dur": 4,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.6
+   },
+   {
+    "ability": "Rolling Boulder",
+    "type": "stun",
+    "dur": 0.9,
+    "aoe": true,
+    "bkb": false,
+    "value": 1.64
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 1,
+  "save": 0,
+  "push": 0,
+  "waveclear": 3,
+  "durability": 1.73,
+  "sustain": 0,
+  "escape": 2,
+  "dispel": 0,
+  "lateness": -0.07,
+  "origin": "auto"
+ },
+ "108": {
+  "dmg": {
+   "phys": 0.5,
+   "mag": 0.5,
+   "pure": 0
+  },
+  "control": 1.97,
+  "hardSeconds": 1.8,
+  "controlParts": [
+   {
+    "ability": "Pit of Malice",
+    "type": "root",
+    "dur": 1.8,
+    "aoe": true,
+    "bkb": false,
+    "value": 1.97
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 2.5,
+  "save": 0,
+  "push": 0,
+  "waveclear": 3,
+  "durability": 1.63,
+  "sustain": 0,
+  "escape": 2,
+  "dispel": 0,
+  "lateness": -0.01,
+  "origin": "override"
+ },
+ "109": {
+  "dmg": {
+   "phys": 1,
+   "mag": 0,
+   "pure": 0
+  },
+  "control": 0.14,
+  "hardSeconds": 0,
+  "controlParts": [
+   {
+    "ability": "Reflection",
+    "type": "slow",
+    "dur": 1,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.14
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 0.75,
+  "push": 2,
+  "waveclear": 1,
+  "durability": 0.37,
+  "sustain": 1,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": -0.11,
+  "origin": "auto"
+ },
+ "110": {
+  "dmg": {
+   "phys": 0.16,
+   "mag": 0.84,
+   "pure": 0
+  },
+  "control": 3,
+  "hardSeconds": 2,
+  "controlParts": [
+   {
+    "ability": "Icarus Dive",
+    "type": "slow",
+    "dur": 1,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.09
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 2,
+  "save": 1.5,
+  "push": 0,
+  "waveclear": 3,
+  "durability": 0.91,
+  "sustain": 2,
+  "escape": 2,
+  "dispel": 0,
+  "lateness": -0.02,
+  "origin": "override"
+ },
+ "111": {
+  "dmg": {
+   "phys": 0.29,
+   "mag": 0.71,
+   "pure": 0
+  },
+  "control": 5.53,
+  "hardSeconds": 2.5,
+  "controlParts": [
+   {
+    "ability": "Fortune's End",
+    "type": "root",
+    "dur": 2.5,
+    "aoe": true,
+    "bkb": false,
+    "value": 2.73
+   },
+   {
+    "ability": "Fate's Edict",
+    "type": "disarm",
+    "dur": 5,
+    "aoe": false,
+    "bkb": false,
+    "value": 2.8
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 2,
+  "save": 3,
+  "push": 0,
+  "waveclear": 1,
+  "durability": 0.28,
+  "sustain": 2,
+  "escape": 1,
+  "dispel": 3,
+  "lateness": -0.1,
+  "origin": "override"
+ },
+ "112": {
+  "dmg": {
+   "phys": 0.33,
+   "mag": 0.67,
+   "pure": 0
+  },
+  "control": 5,
+  "hardSeconds": 4.5,
+  "controlParts": [
+   {
+    "ability": "Arctic Burn",
+    "type": "slow",
+    "dur": 10,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.6
+   },
+   {
+    "ability": "Splinter Blast",
+    "type": "slow",
+    "dur": 4,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.6
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 2,
+  "save": 3,
+  "push": 0,
+  "waveclear": 2,
+  "durability": 0.64,
+  "sustain": 2,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": -0.24,
+  "origin": "override"
+ },
+ "113": {
+  "dmg": {
+   "phys": 0.67,
+   "mag": 0.33,
+   "pure": 0
+  },
+  "control": 1.61,
+  "hardSeconds": 0,
+  "controlParts": [
+   {
+    "ability": "Flux",
+    "type": "slow",
+    "dur": 6,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.6
+   },
+   {
+    "ability": "Spark Wraith",
+    "type": "slow",
+    "dur": 16,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.6
+   },
+   {
+    "ability": "Tempest Double",
+    "type": "slow",
+    "dur": 24,
+    "aoe": false,
+    "bkb": false,
+    "value": 0.41
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 0,
+  "push": 0,
+  "waveclear": 2,
+  "durability": 0.3,
+  "sustain": 0,
+  "escape": 3,
+  "dispel": 0,
+  "lateness": 0.31,
+  "origin": "auto"
+ },
+ "114": {
+  "dmg": {
+   "phys": 1,
+   "mag": 0,
+   "pure": 0
+  },
+  "control": 6.57,
+  "hardSeconds": 4.3,
+  "controlParts": [
+   {
+    "ability": "Boundless Strike",
+    "type": "stun",
+    "dur": 1.3,
+    "aoe": true,
+    "bkb": false,
+    "value": 2.37
+   },
+   {
+    "ability": "Tree Dance",
+    "type": "stun",
+    "dur": 3,
+    "aoe": false,
+    "bkb": false,
+    "value": 4.2
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 3,
+  "save": 0,
+  "push": 0,
+  "waveclear": 2,
+  "durability": 0.75,
+  "sustain": 1,
+  "escape": 2,
+  "dispel": 0,
+  "lateness": 0.39,
+  "origin": "auto"
+ },
+ "119": {
+  "dmg": {
+   "phys": 0.19,
+   "mag": 0.81,
+   "pure": 0
+  },
+  "control": 7.78,
+  "hardSeconds": 6.6,
+  "controlParts": [
+   {
+    "ability": "Bramble Maze",
+    "type": "root",
+    "dur": 1,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.91
+   },
+   {
+    "ability": "Cursed Crown",
+    "type": "stun",
+    "dur": 2.4,
+    "aoe": true,
+    "bkb": false,
+    "value": 4.37
+   },
+   {
+    "ability": "Terrorize",
+    "type": "fear",
+    "dur": 3.2,
+    "aoe": true,
+    "bkb": false,
+    "value": 2.5
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 2,
+  "save": 0,
+  "push": 0,
+  "waveclear": 2,
+  "durability": 0.11,
+  "sustain": 1,
+  "escape": 2,
+  "dispel": 0,
+  "lateness": -0.06,
+  "origin": "auto"
+ },
+ "120": {
+  "dmg": {
+   "phys": 0.6,
+   "mag": 0.4,
+   "pure": 0
+  },
+  "control": 1.17,
+  "hardSeconds": 1.2,
+  "controlParts": [
+   {
+    "ability": "Swashbuckle",
+    "type": "slow",
+    "dur": 0.6,
+    "aoe": true,
+    "bkb": true,
+    "value": 0
+   },
+   {
+    "ability": "Rolling Thunder",
+    "type": "stun",
+    "dur": 1.2,
+    "aoe": true,
+    "bkb": false,
+    "value": 1.17
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 3,
+  "save": 0,
+  "push": 0,
+  "waveclear": 3,
+  "durability": 1.27,
+  "sustain": 0,
+  "escape": 2,
+  "dispel": 0,
+  "lateness": 0.05,
+  "origin": "override"
+ },
+ "121": {
+  "dmg": {
+   "phys": 0.22,
+   "mag": 0.78,
+   "pure": 0
+  },
+  "control": 5,
+  "hardSeconds": 3.5,
+  "controlParts": [
+   {
+    "ability": "Stroke of Fate",
+    "type": "slow",
+    "dur": 1.75,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.6
+   },
+   {
+    "ability": "Phantom's Embrace",
+    "type": "silence",
+    "dur": 1,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.84
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 1.5,
+  "save": 0,
+  "push": 0,
+  "waveclear": 2,
+  "durability": 0.44,
+  "sustain": 0,
+  "escape": 1,
+  "dispel": 0,
+  "lateness": 0.31,
+  "origin": "override"
+ },
+ "123": {
+  "dmg": {
+   "phys": 0.4,
+   "mag": 0.6,
+   "pure": 0
+  },
+  "control": 2.24,
+  "hardSeconds": 1,
+  "controlParts": [
+   {
+    "ability": "Acorn Shot",
+    "type": "slow",
+    "dur": 1,
+    "aoe": false,
+    "bkb": false,
+    "value": 0.35
+   },
+   {
+    "ability": "Bushwhack",
+    "type": "stun",
+    "dur": 1,
+    "aoe": true,
+    "bkb": false,
+    "value": 1.82
+   },
+   {
+    "ability": "Sharpshooter",
+    "type": "slow",
+    "dur": 5,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.07
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 1.5,
+  "save": 0,
+  "push": 0,
+  "waveclear": 2,
+  "durability": 0.02,
+  "sustain": 0,
+  "escape": 2,
+  "dispel": 0,
+  "lateness": -0.14,
+  "origin": "override"
+ },
+ "126": {
+  "dmg": {
+   "phys": 0.36,
+   "mag": 0.64,
+   "pure": 0
+  },
+  "control": 1.9,
+  "hardSeconds": 1.5,
+  "controlParts": [
+   {
+    "ability": "Aether Remnant",
+    "type": "root",
+    "dur": 1.5,
+    "aoe": true,
+    "bkb": false,
+    "value": 1.64
+   },
+   {
+    "ability": "Astral Step",
+    "type": "slow",
+    "dur": 1,
+    "aoe": true,
+    "bkb": true,
+    "value": 0.26
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 1.5,
+  "save": 0,
+  "push": 0,
+  "waveclear": 3,
+  "durability": 0.63,
+  "sustain": 0,
+  "escape": 3,
+  "dispel": 0,
+  "lateness": 0.32,
+  "origin": "override"
+ },
+ "128": {
+  "dmg": {
+   "phys": 0.32,
+   "mag": 0.68,
+   "pure": 0
+  },
+  "control": 3.5,
+  "hardSeconds": 1.6,
+  "controlParts": [
+   {
+    "ability": "Scatterblast",
+    "type": "slow",
+    "dur": 1,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.45
+   },
+   {
+    "ability": "Mortimer Kisses",
+    "type": "slow",
+    "dur": 5.5,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.34
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 1,
+  "save": 1.5,
+  "push": 0,
+  "waveclear": 2,
+  "durability": 1.01,
+  "sustain": 0,
+  "escape": 1,
+  "dispel": 0,
+  "lateness": -0.08,
+  "origin": "override"
+ },
+ "129": {
+  "dmg": {
+   "phys": 0.55,
+   "mag": 0.45,
+   "pure": 0
+  },
+  "control": 5.5,
+  "hardSeconds": 4,
+  "controlParts": [
+   {
+    "ability": "Spear of Mars",
+    "type": "stun",
+    "dur": 2.2,
+    "aoe": true,
+    "bkb": false,
+    "value": 4
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 3,
+  "save": 0,
+  "push": 0,
+  "waveclear": 3,
+  "durability": 2.88,
+  "sustain": 0,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": 0.33,
+  "origin": "override"
+ },
+ "131": {
+  "dmg": {
+   "phys": 0.19,
+   "mag": 0.81,
+   "pure": 0
+  },
+  "control": 1.06,
+  "hardSeconds": 0.4,
+  "controlParts": [
+   {
+    "ability": "Tame the Beasts",
+    "type": "fear",
+    "dur": 0.4,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.58
+   },
+   {
+    "ability": "Impalement Arts",
+    "type": "slow",
+    "dur": 0.8,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.36
+   },
+   {
+    "ability": "Wheel of Wonder",
+    "type": "slow",
+    "dur": 1,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.12
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 2,
+  "push": 0,
+  "waveclear": 3,
+  "durability": 0.21,
+  "sustain": 1,
+  "escape": 2,
+  "dispel": 0,
+  "lateness": -0.05,
+  "origin": "override"
+ },
+ "135": {
+  "dmg": {
+   "phys": 0.55,
+   "mag": 0.45,
+   "pure": 0
+  },
+  "control": 2.34,
+  "hardSeconds": 1.2,
+  "controlParts": [
+   {
+    "ability": "Starbreaker",
+    "type": "stun",
+    "dur": 1.2,
+    "aoe": true,
+    "bkb": true,
+    "value": 2.18
+   },
+   {
+    "ability": "Celestial Hammer",
+    "type": "slow",
+    "dur": 1,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.16
+   }
+  ],
+  "bkbPierce": 1.45,
+  "initiation": 3,
+  "save": 1.5,
+  "push": 0,
+  "waveclear": 2,
+  "durability": 2.27,
+  "sustain": 2,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": 0.12,
+  "origin": "auto"
+ },
+ "136": {
+  "dmg": {
+   "phys": 0.46,
+   "mag": 0.54,
+   "pure": 0
+  },
+  "control": 2.5,
+  "hardSeconds": 1.5,
+  "controlParts": [
+   {
+    "ability": "Dispose",
+    "type": "slow",
+    "dur": 1,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.23
+   },
+   {
+    "ability": "Unleash",
+    "type": "root",
+    "dur": 1.5,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.88
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 2.5,
+  "save": 1,
+  "push": 0,
+  "waveclear": 2,
+  "durability": 0.96,
+  "sustain": 2,
+  "escape": 1,
+  "dispel": 0,
+  "lateness": -0.27,
+  "origin": "override"
+ },
+ "137": {
+  "dmg": {
+   "phys": 0.44,
+   "mag": 0.56,
+   "pure": 0
+  },
+  "control": 6,
+  "hardSeconds": 3.9,
+  "controlParts": [
+   {
+    "ability": "Onslaught",
+    "type": "stun",
+    "dur": 1.6,
+    "aoe": true,
+    "bkb": false,
+    "value": 2.85
+   },
+   {
+    "ability": "Trample",
+    "type": "disarm",
+    "dur": 5.5,
+    "aoe": true,
+    "bkb": false,
+    "value": 3.42
+   },
+   {
+    "ability": "Uproar",
+    "type": "slow",
+    "dur": 3,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.1
+   },
+   {
+    "ability": "Pulverize",
+    "type": "stun",
+    "dur": 2.3,
+    "aoe": true,
+    "bkb": true,
+    "value": 2.77
+   }
+  ],
+  "bkbPierce": 1.85,
+  "initiation": 3,
+  "save": 0,
+  "push": 0,
+  "waveclear": 3,
+  "durability": 3,
+  "sustain": 1,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": 0.03,
+  "origin": "override"
+ },
+ "138": {
+  "dmg": {
+   "phys": 0.49,
+   "mag": 0.51,
+   "pure": 0
+  },
+  "control": 4,
+  "hardSeconds": 1.25,
+  "controlParts": [
+   {
+    "ability": "Dead Shot",
+    "type": "fear",
+    "dur": 1.25,
+    "aoe": true,
+    "bkb": false,
+    "value": 1.82
+   },
+   {
+    "ability": "The Calling",
+    "type": "silence",
+    "dur": 3,
+    "aoe": true,
+    "bkb": false,
+    "value": 2.18
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 2,
+  "save": 0,
+  "push": 0,
+  "waveclear": 2,
+  "durability": 0.09,
+  "sustain": 1,
+  "escape": 0,
+  "dispel": 0,
+  "lateness": 0.03,
+  "origin": "auto"
+ },
+ "145": {
+  "dmg": {
+   "phys": 0.82,
+   "mag": 0,
+   "pure": 0.18
+  },
+  "control": 5.52,
+  "hardSeconds": 1.8,
+  "controlParts": [
+   {
+    "ability": "Echo Slash",
+    "type": "slow",
+    "dur": 0.25,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.11
+   },
+   {
+    "ability": "Grappling Claw",
+    "type": "slow",
+    "dur": 1,
+    "aoe": false,
+    "bkb": false,
+    "value": 0.35
+   },
+   {
+    "ability": "Kazurai Katana",
+    "type": "root",
+    "dur": 1,
+    "aoe": false,
+    "bkb": true,
+    "value": 0.84
+   },
+   {
+    "ability": "Falcon Rush",
+    "type": "slow",
+    "dur": 6,
+    "aoe": false,
+    "bkb": false,
+    "value": 0.6
+   },
+   {
+    "ability": "Talon Toss",
+    "type": "silence",
+    "dur": 2.75,
+    "aoe": true,
+    "bkb": false,
+    "value": 2.5
+   },
+   {
+    "ability": "Shodo Sai",
+    "type": "stun",
+    "dur": 0.8,
+    "aoe": false,
+    "bkb": true,
+    "value": 1.12
+   }
+  ],
+  "bkbPierce": 1.31,
+  "initiation": 1.5,
+  "save": 0,
+  "push": 0,
+  "waveclear": 3,
+  "durability": 0.82,
+  "sustain": 1,
+  "escape": 2,
+  "dispel": 0,
+  "lateness": 0.19,
+  "origin": "override"
+ },
+ "155": {
+  "dmg": {
+   "phys": 0.2,
+   "mag": 0.8,
+   "pure": 0
+  },
+  "control": 0.94,
+  "hardSeconds": 0.1,
+  "controlParts": [
+   {
+    "ability": "Frogstomp",
+    "type": "stun",
+    "dur": 0.1,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.18
+   },
+   {
+    "ability": "Amphibian Rhapsody",
+    "type": "disarm",
+    "dur": 1,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.73
+   },
+   {
+    "ability": "Hotfeet Hustle",
+    "type": "slow",
+    "dur": 0.3,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.03
+   }
+  ],
+  "bkbPierce": 0,
+  "initiation": 0,
+  "save": 0.75,
+  "push": 0,
+  "waveclear": 3,
+  "durability": 2.34,
+  "sustain": 2,
+  "escape": 0,
+  "dispel": 2,
+  "lateness": 0.28,
+  "origin": "auto"
+ }
+}
