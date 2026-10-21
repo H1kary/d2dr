@@ -2,6 +2,7 @@ node_modules/
 build/
 dist/
 coverage/
+.build-cache/
 src-tauri/target/
 src-tauri/gen/
 scripts/.cache/

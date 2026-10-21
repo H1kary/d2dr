@@ -1,5 +1,5 @@
 # Cross-compiles the d2dr Windows installer on Linux: Rust + cargo-xwin (MSVC target) + NSIS + Node.
-# Every version is pinned so the same image can be rebuilt months later (the bridge is wiped after work).
+# Every version is pinned so the same image can be rebuilt months later on any Linux machine with Docker.
 FROM rust:1.88-bookworm@sha256:af306cfa71d987911a781c37b59d7d67d934f49684058f96cf72079c3626bfe0
 
 ARG NODE_VERSION=22.23.1
