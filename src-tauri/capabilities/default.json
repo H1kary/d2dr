@@ -6,6 +6,11 @@
   "permissions": [
     "core:default",
     "store:default",
+    "allow-gsi-start",
+    "allow-gsi-stop",
+    "allow-gsi-install",
+    "allow-capture-top",
+    "allow-diag-save",
     {
       "identifier": "http:default",
       "allow": [

@@ -149,3 +149,18 @@ export interface Suggestion {
   reasons: Reason[];
   confidence: 'low' | 'mid' | 'high';
 }
+
+/** State of the automatic pick detection (GSI + reading the top bar of the screen). */
+export type AutoStatus =
+  | { kind: 'off' }
+  | { kind: 'unsupported' }
+  | { kind: 'error'; message: string }
+  | { kind: 'waiting' }
+  | { kind: 'idle' }
+  | { kind: 'reading'; side: 'left' | 'right' | null; unknown: number }
+  /** Dota 2 is minimized or another window covers the top bar. */
+  | { kind: 'covered' }
+  /** All players have picked, yet no slot was found: the top bar isn't where it is expected. */
+  | { kind: 'not-found' }
+  | { kind: 'blank' }
+  | { kind: 'capture-error'; message: string };

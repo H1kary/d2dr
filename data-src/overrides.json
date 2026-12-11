@@ -17,6 +17,45 @@
    "pure": 0.5
   }
  },
+ "bex": {
+  "control": 6.97,
+  "hardSeconds": 5.75,
+  "controlParts": [
+   {
+    "ability": "Cosmic Horrors",
+    "type": "root",
+    "dur": 2.5,
+    "aoe": true,
+    "bkb": false,
+    "value": 2.67
+   },
+   {
+    "ability": "Engorge",
+    "type": "disable",
+    "dur": 2,
+    "aoe": true,
+    "bkb": false,
+    "value": 2.6
+   },
+   {
+    "ability": "Mouth of Madness",
+    "type": "taunt",
+    "dur": 1.25,
+    "aoe": true,
+    "bkb": false,
+    "value": 1.1
+   },
+   {
+    "ability": "Eldritch Grasp",
+    "type": "slow",
+    "dur": 3,
+    "aoe": true,
+    "bkb": false,
+    "value": 0.6
+   }
+  ],
+  "note": "Shriek — дизарм на себя, Howling Mass — сопротивление замедлению; Engorge и безумие парсер не видит"
+ },
  "bloodseeker": {
   "dmg": {
    "phys": 0.6,

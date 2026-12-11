@@ -274,6 +274,36 @@ button {
   font-weight: 600;
 }
 
+.auto-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+}
+
+.auto-chip .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--faint);
+}
+
+.auto-chip.ok .dot {
+  background: var(--ally);
+}
+
+.auto-chip.warn {
+  color: var(--text);
+  border-color: var(--danger);
+}
+
+.auto-chip.warn .dot {
+  background: var(--danger);
+}
+
 .icon-btn {
   display: inline-flex;
   align-items: center;
@@ -284,6 +314,11 @@ button {
   border: 1px solid var(--line);
   background: var(--panel-2);
   color: var(--text);
+}
+
+.icon-btn[aria-pressed='true'] {
+  border-color: var(--line);
+  color: var(--gold);
 }
 
 .icon-btn:disabled {
@@ -440,6 +475,28 @@ button {
 .slot.empty.active {
   border-color: var(--gold);
   color: var(--muted);
+}
+
+.slot.ghost {
+  border: 1px dashed var(--ally-dim);
+  background: transparent;
+  color: var(--muted);
+  text-align: left;
+}
+
+.slot.ghost .portrait {
+  opacity: 0.55;
+  filter: grayscale(0.7);
+}
+
+.slot.ghost:hover {
+  border-color: var(--ally);
+}
+
+.ghost-tag {
+  grid-row: span 2;
+  font-size: 11.5px;
+  color: var(--ally);
 }
 
 .pos-chips {
@@ -1150,11 +1207,13 @@ button {
 .ok-text {
   color: var(--ally);
   font-size: 12.5px;
+  overflow-wrap: anywhere;
 }
 
 .err-text {
   color: var(--danger);
   font-size: 12.5px;
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 1250px) {

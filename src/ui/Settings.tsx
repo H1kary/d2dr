@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { COMPONENT_LABEL } from '../engine/explain';
 import { COMFORT_WEIGHT_WITH_ACCOUNT, DEFAULT_WEIGHTS, WEIGHT_MAX } from '../engine/weights';
-import { BRACKET_LABEL, POS_LABEL } from '../i18n/ru';
+import { isDesktop } from '../data/native';
+import { autoStatusText, BRACKET_LABEL, POS_LABEL } from '../i18n/ru';
+import { useAuto } from '../state/autoStore';
 import { refreshOnNextOpen, useData } from '../state/dataStore';
 import { useSettings } from '../state/settingsStore';
 import type { Bracket, Component, Pos } from '../types';
@@ -71,6 +73,85 @@ function TokenField({ value, onChange }: { value: string; onChange: (v: string) 
   );
 }
 
+type Outcome = { kind: 'idle' | 'busy' } | { kind: 'ok' | 'error'; text: string };
+
+function AutoPicks() {
+  const settings = useSettings((s) => s.settings);
+  const update = useSettings((s) => s.update);
+  const status = useAuto((s) => s.status);
+  const install = useAuto((s) => s.install);
+  const saveDiagnostics = useAuto((s) => s.saveDiagnostics);
+  const [installed, setInstalled] = useState<Outcome>({ kind: 'idle' });
+  const [diag, setDiag] = useState<Outcome>({ kind: 'idle' });
+  const desktop = isDesktop();
+  const t = autoStatusText(status);
+  const run = async (set: (o: Outcome) => void, fn: () => Promise<string>, ok: (v: string) => string) => {
+    set({ kind: 'busy' });
+    try {
+      set({ kind: 'ok', text: ok(await fn()) });
+    } catch (e) {
+      set({ kind: 'error', text: String(e) });
+    }
+  };
+  const result = (o: Outcome) =>
+    o.kind === 'ok' ? <p className="ok-text">{o.text}</p> : o.kind === 'error' ? <p className="err-text">{o.text}</p> : null;
+
+  return (
+    <>
+      <h3>Автоопределение пиков</h3>
+      <label className="check">
+        <input type="checkbox" checked={settings.gsiEnabled} onChange={(e) => update({ gsiEnabled: e.target.checked })} />
+        Использовать GSI
+      </label>
+      <p className="hint">
+        На стадии выбора героев d2dr узнаёт от Dota 2 (Game State Integration) фазу и вашу команду, читает верхнюю полосу
+        экрана и сам вносит пики. Баны по-прежнему вводятся вручную.
+        {!desktop && ' Работает только в приложении для Windows.'}
+      </p>
+      {settings.gsiEnabled && desktop && (
+        <>
+          {t && <p className={t.tone === 'warn' ? 'err-text' : 'hint'}>Сейчас: {t.text}. {t.hint}</p>}
+          <div className="row">
+            <button
+              className="btn"
+              disabled={installed.kind === 'busy' || !settings.gsiToken}
+              onClick={() => void run(setInstalled, () => install(settings.gsiToken), (path) => `Конфиг записан: ${path}. Проверьте параметр запуска и перезапустите Dota 2.`)}
+            >
+              Установить конфиг GSI
+            </button>
+            <button
+              className="btn"
+              disabled={diag.kind === 'busy'}
+              onClick={() => void run(setDiag, saveDiagnostics, (dir) => `Сохранено в ${dir}`)}
+            >
+              Сохранить диагностику
+            </button>
+          </div>
+          {result(installed)}
+          {result(diag)}
+          <p className="hint">
+            Обязательно: Steam → Dota 2 → Свойства → Параметры запуска → добавьте -gamestateintegration, иначе игра не
+            отправляет данные. Диагностика сохраняет последний снимок верхней полосы экрана (там видны ники игроков)
+            и данные GSI — пригодится, если пики читаются неверно. Просмотрите папку, прежде чем кому-то отправлять.
+          </p>
+        </>
+      )}
+      <label htmlFor="preliminary">Предварительные пики союзников</label>
+      <select
+        id="preliminary"
+        className="select"
+        value={settings.usePreliminary ? 'use' : 'show'}
+        disabled={!settings.gsiEnabled}
+        onChange={(e) => update({ usePreliminary: e.target.value === 'use' })}
+      >
+        <option value="use">Учитывать в подсказках</option>
+        <option value="show">Только показывать</option>
+      </select>
+      <p className="hint">Герои, которых союзники наводят, но ещё не взяли. Ваш собственный выбор в подсказках не учитывается.</p>
+    </>
+  );
+}
+
 export function SettingsDialog({ onClose }: { onClose: () => void }) {
   const settings = useSettings((s) => s.settings);
   const update = useSettings((s) => s.update);
@@ -127,6 +208,8 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
         <input type="checkbox" checked={settings.showOffRole} onChange={(e) => update({ showOffRole: e.target.checked })} />
         Показывать героев на непривычных позициях
       </label>
+
+      <AutoPicks />
 
       <h3>Что важнее в советах</h3>
       {(Object.keys(DEFAULT_WEIGHTS) as Component[]).map((c) => (

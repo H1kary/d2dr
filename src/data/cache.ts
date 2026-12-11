@@ -2,8 +2,8 @@ import type { Bracket, DataSource, MetaStats } from '../types';
 import { isTauri } from './http';
 import type { PackedMatrix } from './matrix';
 
-/** Bump when the cached shape changes: older entries are then ignored. */
-export const SCHEMA_VERSION = 1;
+/** Bump when the cached shape or the hero set changes (a new hero needs fresh matchups): older entries are then ignored. */
+export const SCHEMA_VERSION = 2;
 
 export interface CacheEntry {
   schemaVersion: number;

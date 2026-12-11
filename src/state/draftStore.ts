@@ -24,9 +24,13 @@ interface DraftStore {
   target: Target;
   last: LastAction;
   history: Snapshot[];
+  /** Counts explicit new drafts (Ctrl+N, a new match), so the auto-detection can tell them from removals. */
+  resets: number;
   setTarget(t: Target): void;
   add(hero: HeroId, target: Target, pos?: Pos | null): AddResult;
   remove(team: Team, index: number): void;
+  /** Takes the hero out of wherever it is and puts it into the target in one undo step; a full target changes nothing. */
+  relocate(hero: HeroId, target: Target): AddResult;
   unban(hero: HeroId): void;
   setPos(team: Team, index: number, pos: Pos | null): void;
   setLastPos(pos: Pos): void;
@@ -56,6 +60,7 @@ export const useDraft = create<DraftStore>((set, get) => {
     target: 'ally',
     last: null,
     history: [],
+    resets: 0,
     setTarget: (target) => set({ target }),
 
     add(hero, target, pos = null) {
@@ -86,6 +91,26 @@ export const useDraft = create<DraftStore>((set, get) => {
       next[team] = pack(next[team]);
       const last = get().last;
       commit(next, last && last.hero === hero ? null : last);
+    },
+
+    relocate(hero, target) {
+      const d = get().draft;
+      const next = clone(d);
+      const out = (slots: PickSlot[]) => pack(slots.map((s) => (s.hero === hero ? { hero: null, pos: null } : s)));
+      next.ally = out(next.ally);
+      next.enemy = out(next.enemy);
+      next.bans = next.bans.filter((b) => b !== hero);
+      if (target === 'ban') {
+        if (next.bans.length >= MAX_BANS) return 'full';
+        next.bans.push(hero);
+      } else {
+        const index = next[target].findIndex((s) => s.hero === null);
+        if (index < 0) return 'full';
+        next[target][index] = { hero, pos: null };
+      }
+      const last = get().last;
+      commit(next, last && last.hero === hero ? null : last);
+      return 'ok';
     },
 
     unban(hero) {
@@ -133,6 +158,7 @@ export const useDraft = create<DraftStore>((set, get) => {
       const d = get().draft;
       if (d.ally.every((s) => !s.hero) && d.enemy.every((s) => !s.hero) && !d.bans.length) return;
       commit(emptyDraft(), null);
+      set((s) => ({ resets: s.resets + 1 }));
     },
   };
 });

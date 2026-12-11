@@ -1,4 +1,6 @@
+import { pendingIntents } from '../engine/autoDraft';
 import { TEAM_LABEL } from '../i18n/ru';
+import { useAuto } from '../state/autoStore';
 import { heroes } from '../state/dataStore';
 import { type Target, useDraft } from '../state/draftStore';
 import type { Hero, HeroId, Pos, Team } from '../types';
@@ -36,6 +38,10 @@ function TeamColumn({ team, plan, onFocusSearch }: { team: Team; plan: PositionP
   const target = useDraft((s) => s.target);
   const setTarget = useDraft((s) => s.setTarget);
   const remove = useDraft((s) => s.remove);
+  const add = useDraft((s) => s.add);
+  const allIntents = useAuto((s) => s.intents);
+  const draft = useDraft((s) => s.draft);
+  const intents = pendingIntents(draft, allIntents);
   const firstEmpty = slots.findIndex((s) => s.hero === null);
   const count = slots.filter((s) => s.hero !== null).length;
 
@@ -48,6 +54,23 @@ function TeamColumn({ team, plan, onFocusSearch }: { team: Team; plan: PositionP
       {slots.map((slot, i) => {
         const hero = slot.hero !== null ? byId.get(slot.hero) : undefined;
         if (!hero) {
+          // Allied hovers seen on screen fill the empty slots in order, as ghosts.
+          const ghost = team === 'ally' ? byId.get(intents[i - firstEmpty] ?? -1) : undefined;
+          if (ghost) {
+            return (
+              <button
+                key={i}
+                className="slot ghost"
+                onClick={() => add(ghost.id, 'ally')}
+                title="Союзник выбирает этого героя. Нажмите, чтобы отметить как пик"
+                {...hoverProps(ghost.id)}
+              >
+                <Portrait hero={ghost} />
+                <span className="slot-name">{ghost.name}</span>
+                <span className="ghost-tag">выбирает</span>
+              </button>
+            );
+          }
           const active = target === team && i === firstEmpty;
           return (
             <button

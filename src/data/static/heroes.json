@@ -1911,7 +1911,7 @@
   "aliases": [
    "мипо"
   ],
-  "attr": "agi",
+  "attr": "all",
   "attack": "melee",
   "roleLevels": [
    2,
@@ -2992,6 +2992,31 @@
    0
   ],
   "complexity": 3
+ },
+ {
+  "id": 150,
+  "key": "bex",
+  "name": "Bex & Bogg",
+  "aliases": [
+   "бекс",
+   "бекс и богг",
+   "богг",
+   "бекс энд богг"
+  ],
+  "attr": "int",
+  "attack": "ranged",
+  "roleLevels": [
+   0,
+   2,
+   0,
+   2,
+   0,
+   1,
+   0,
+   1,
+   2
+  ],
+  "complexity": 2
  },
  {
   "id": 155,

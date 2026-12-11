@@ -32,6 +32,17 @@ export function GearIcon() {
   );
 }
 
+/** A window with its bottom panel: the draft analysis. */
+export function PanelIcon() {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+      <rect x="1.75" y="2.25" width="12.5" height="11.5" rx="1.5" />
+      <path d="M1.75 9.5h12.5" />
+      <path d="M4.5 11.6h3M9.5 11.6h2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 /** Which hero the pointer rests on, for the details card. */
 interface HoverStore {
   hero: HeroId | null;

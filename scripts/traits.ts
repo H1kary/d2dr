@@ -166,9 +166,18 @@ function grantFactor(a: DfAbility): number {
   return a.ability_is_granted_by_scepter || a.ability_is_granted_by_shard ? 0.5 : 1;
 }
 
-/** Abilities that count for traits: learnable, visible, not talents. */
+/**
+ * Heroes that swap abilities in during the game (invoked spells, the other weapon, songs, the form after the ultimate).
+ * Since 7.42 the datafeed marks those as hidden, like scepter, shard and innate extras.
+ */
+const SWAPPING_HEROES = new Set(['npc_dota_hero_invoker', 'npc_dota_hero_kez', 'npc_dota_hero_largo', 'npc_dota_hero_bex']);
+
+const swappedIn = (hero: DfHero, a: DfAbility) =>
+  SWAPPING_HEROES.has(hero.name) && !a.ability_is_granted_by_scepter && !a.ability_is_granted_by_shard && !a.ability_is_innate;
+
+/** Abilities that count for traits: learnable, visible (or swapped in), not talents. */
 export function usableAbilities(hero: DfHero): DfAbility[] {
-  return hero.abilities.filter((a) => !hasBit(a.behavior, BEH_HIDDEN) && a.name !== 'generic_hidden');
+  return hero.abilities.filter((a) => a.name !== 'generic_hidden' && (!hasBit(a.behavior, BEH_HIDDEN) || swappedIn(hero, a)));
 }
 
 export function controlParts(hero: DfHero): ControlPart[] {

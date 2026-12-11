@@ -1,9 +1,10 @@
-import { BRACKET_LABEL, ruDate, SOURCE_LABEL } from '../i18n/ru';
+import { autoStatusText, BRACKET_LABEL, ruDate, SOURCE_LABEL } from '../i18n/ru';
+import { useAuto } from '../state/autoStore';
 import { useData } from '../state/dataStore';
 import { useSettings } from '../state/settingsStore';
 import type { Bracket, Pos } from '../types';
 import { BRACKETS } from '../types';
-import { GearIcon, RefreshIcon } from './common';
+import { GearIcon, PanelIcon, RefreshIcon } from './common';
 import type { EngineResult } from './useEngine';
 
 function Tug({ engine }: { engine: EngineResult | null }) {
@@ -26,7 +27,27 @@ function Tug({ engine }: { engine: EngineResult | null }) {
   );
 }
 
-export function TopBar({ engine, onSettings }: { engine: EngineResult | null; onSettings: () => void }) {
+function AutoChip({ onSettings }: { onSettings: () => void }) {
+  const status = useAuto((s) => s.status);
+  const t = autoStatusText(status);
+  if (!t) return null;
+  return (
+    <button className={`chip auto-chip ${t.tone}`} title={t.hint} onClick={onSettings}>
+      <span className="dot" aria-hidden="true" />
+      {t.text}
+    </button>
+  );
+}
+
+interface TopBarProps {
+  engine: EngineResult | null;
+  onSettings: () => void;
+  /** The draft analysis panel at the bottom is shown. */
+  analysisShown: boolean;
+  onToggleAnalysis: () => void;
+}
+
+export function TopBar({ engine, onSettings, analysisShown, onToggleAnalysis }: TopBarProps) {
   const settings = useSettings((s) => s.settings);
   const update = useSettings((s) => s.update);
   const status = useData((s) => s.loaded?.status ?? null);
@@ -61,6 +82,7 @@ export function TopBar({ engine, onSettings }: { engine: EngineResult | null; on
       </div>
       <Tug engine={engine} />
       <div className="status">
+        <AutoChip onSettings={onSettings} />
         {status && (
           <span className="chip" title={status.notice ?? undefined}>
             <strong>{SOURCE_LABEL[status.source]}</strong>
@@ -75,6 +97,15 @@ export function TopBar({ engine, onSettings }: { engine: EngineResult | null; on
           aria-label="Обновить данные"
         >
           <RefreshIcon />
+        </button>
+        <button
+          className="icon-btn"
+          onClick={onToggleAnalysis}
+          aria-pressed={analysisShown}
+          title={analysisShown ? 'Скрыть панель анализа' : 'Показать панель анализа'}
+          aria-label="Панель анализа"
+        >
+          <PanelIcon />
         </button>
         <button className="icon-btn" onClick={onSettings} title="Настройки" aria-label="Настройки">
           <GearIcon />

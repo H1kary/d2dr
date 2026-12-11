@@ -139,6 +139,24 @@ test('settings: weights and token check', async ({ page }) => {
   await expect(dialog).toBeHidden();
 });
 
+test('settings: GSI switch and preliminary picks', async ({ page }) => {
+  await start(page);
+  await page.getByRole('button', { name: 'Настройки' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Настройки' });
+  const gsi = dialog.getByLabel('Использовать GSI');
+  const preliminary = dialog.getByLabel('Предварительные пики союзников');
+  await expect(gsi).toBeChecked();
+  await expect(preliminary).toHaveValue('use');
+  await expect(dialog.getByText('Работает только в приложении для Windows', { exact: false })).toBeVisible();
+  await preliminary.selectOption('show');
+  await gsi.uncheck();
+  await expect(preliminary).toBeDisabled();
+  await dialog.getByRole('button', { name: 'Готово' }).click();
+  await page.getByRole('button', { name: 'Настройки' }).click();
+  await expect(dialog.getByLabel('Использовать GSI')).not.toBeChecked();
+  await expect(dialog.getByLabel('Предварительные пики союзников')).toHaveValue('show');
+});
+
 for (const size of [{ width: 1360, height: 860 }, { width: 1100, height: 700 }]) {
   test(`layout fits ${size.width}x${size.height}`, async ({ page }) => {
     await page.setViewportSize(size);
@@ -152,3 +170,30 @@ for (const size of [{ width: 1360, height: 860 }, { width: 1100, height: 700 }])
     await page.screenshot({ path: `test-results/layout-${size.width}x${size.height}.png` });
   });
 }
+
+test('the analysis panel can be hidden and the choice is kept', async ({ page }) => {
+  const errors = await start(page);
+  const toggle = page.getByRole('button', { name: 'Панель анализа' });
+  const panel = page.getByRole('contentinfo', { name: 'Анализ драфта' });
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  await expect(panel).toBeVisible();
+  const before = await page.locator('.main').boundingBox();
+  await toggle.click();
+  await expect(panel).toHaveCount(0);
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  // The freed space goes to the draft, grid and suggestions.
+  expect((await page.locator('.main').boundingBox())!.height).toBeGreaterThan(before!.height);
+  await page.screenshot({ path: 'test-results/analysis-hidden.png' });
+  await page.reload();
+  await expect(page.getByRole('tablist')).toBeVisible();
+  await expect(panel).toHaveCount(0);
+  await toggle.click();
+  await expect(panel).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('the new hero is found by its Russian name', async ({ page }) => {
+  await start(page);
+  await addBySearch(page, 'бекс');
+  await expect(page.getByLabel('Драфт').getByText('Bex & Bogg')).toBeVisible();
+});

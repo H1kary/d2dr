@@ -5,7 +5,19 @@ const s = () => useDraft.getState();
 const allies = () => s().draft.ally.map((x) => x.hero);
 
 describe('draft store', () => {
-  beforeEach(() => useDraft.setState({ draft: emptyDraft(), last: null, history: [], target: 'ally' }));
+  beforeEach(() => useDraft.setState({ draft: emptyDraft(), last: null, history: [], target: 'ally', resets: 0 }));
+
+  it('counts explicit new drafts, not removals that empty the draft', () => {
+    s().add(1, 'ally');
+    s().remove('ally', 0);
+    expect(s().resets).toBe(0);
+    s().add(1, 'ally');
+    s().reset();
+    expect(s().resets).toBe(1);
+    // Resetting an already empty draft changes nothing.
+    s().reset();
+    expect(s().resets).toBe(1);
+  });
 
   it('removes the last added hero even after other slots moved', () => {
     s().add(26, 'ally'); // Lion
@@ -24,6 +36,30 @@ describe('draft store', () => {
     s().remove('ally', 0);
     s().setLastPos(4);
     expect(s().draft.ally[0]).toEqual({ hero: 14, pos: 4 });
+  });
+
+  it('relocates a hero in one undo step', () => {
+    s().add(26, 'ally');
+    s().add(14, 'ally');
+    s().add(2, 'enemy');
+    expect(s().relocate(26, 'enemy')).toBe('ok');
+    expect(allies()).toEqual([14, null, null, null, null]);
+    expect(s().draft.enemy.map((x) => x.hero)).toEqual([2, 26, null, null, null]);
+    expect(s().relocate(14, 'ban')).toBe('ok');
+    expect(allies().filter(Boolean)).toEqual([]);
+    expect(s().draft.bans).toEqual([14]);
+    s().undo();
+    expect(allies().filter(Boolean)).toEqual([14]);
+  });
+
+  it('relocate: a full target keeps the draft as it was', () => {
+    [1, 2, 3, 4, 5].forEach((h) => s().add(h, 'enemy'));
+    s().add(26, 'ally');
+    expect(s().relocate(26, 'enemy')).toBe('full');
+    expect(allies()[0]).toBe(26);
+    for (let h = 100; h < 100 + MAX_BANS; h++) s().add(h, 'ban');
+    expect(s().relocate(26, 'ban')).toBe('full');
+    expect(allies()[0]).toBe(26);
   });
 
   it('restores the last action with undo', () => {
